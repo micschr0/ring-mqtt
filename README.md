@@ -5,6 +5,8 @@ Ring LLC sells security related products such as video doorbells, security camer
 
 ## Installation and Configuration
 Video streaming requires the system `ffmpeg` executable on `PATH`, with the `libx264`, `libopus` and `aac` encoders. The Home Assistant package supplies it separately.
+
+Force Reauthentication renews the Ring login for the same account. Switching Ring accounts in a running process is not supported.
 Please refer to the [ring-mqtt project wiki](https://github.com/tsightler/ring-mqtt/wiki) for complete documentation on the various installation methods and configuration options.
 
 ## Support and Feature Discussions

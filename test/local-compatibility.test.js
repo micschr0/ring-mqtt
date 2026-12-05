@@ -53,13 +53,23 @@ test('Supervisor ingress requires trusted transport and an administrator identit
     assert.equal(ingressAdmin('127.0.0.1', admin, 'system-admin'), false)
 })
 
-test('the login UI keeps synthetic 2FA attempts independent and emits the correct token', async t => {
+test('the login UI keeps synthetic 2FA attempts independent and verifies adoption before success', async t => {
+    const accepted = []
+    const verificationStarted = Promise.withResolvers()
+    const finishVerification = Promise.withResolvers()
     const service = new WebService(({ email }) => ({
         using2fa: true,
         getCurrentAuth: async () => { throw new Error('Second factor needed') },
         getAuth: async code => ({ refresh_token: `${email}:${code}` }),
         clearTimeouts() {}
-    }))
+    }), async token => {
+        accepted.push(token)
+        if (token.startsWith('first')) {
+            verificationStarted.resolve()
+            return finishVerification.promise
+        }
+        return true
+    })
     const server = service.app.listen(0, '127.0.0.1')
     t.after(() => new Promise(resolve => server.close(resolve)))
     await once(server, 'listening')
@@ -67,25 +77,29 @@ test('the login UI keeps synthetic 2FA attempts independent and emits the correc
     const initialState = await fetch(`${address}/get-state`)
     assert.equal(initialState.headers.get('cache-control'), 'no-store')
     assert.equal((await initialState.json()).connected, false)
-    async function post(path, body) {
+    async function post(path, body, status = 200) {
         const result = await fetch(`${address}/${path}`, {
             method: 'POST',
             headers: { 'X-Ring-Mqtt-Login': '1' },
             body: new URLSearchParams(body)
         })
-        assert.equal(result.status, 200)
+        assert.equal(result.status, status)
         return result.json()
     }
 
     const first = await post('submit-account', { email: 'first@example.invalid', password: 'synthetic' })
     const second = await post('submit-account', { email: 'second@example.invalid', password: 'synthetic' })
     assert.notEqual(first.attempt, second.attempt)
-    const firstToken = once(utils.event, 'generated_token')
-    assert.deepEqual(await post('submit-code', { attempt: first.attempt, code: '123456' }), { success: true })
-    assert.deepEqual(await firstToken, ['first@example.invalid:123456'])
-    const secondToken = once(utils.event, 'generated_token')
+    let responseSent = false
+    const rejected = post('submit-code', { attempt: first.attempt, code: '123456' }, 409)
+        .finally(() => { responseSent = true })
+    await verificationStarted.promise
+    assert.equal(responseSent, false)
+    finishVerification.resolve(false)
+    assert.match((await rejected).error, /could not be verified/)
+    await post('submit-code', { attempt: first.attempt, code: '123456' }, 400)
     assert.deepEqual(await post('submit-code', { attempt: second.attempt, code: '654321' }), { success: true })
-    assert.deepEqual(await secondToken, ['second@example.invalid:654321'])
+    assert.deepEqual(accepted, ['first@example.invalid:123456', 'second@example.invalid:654321'])
 })
 
 test('Ring reauth and outage recovery use the current OAuth token and hardware ID', async t => {
@@ -99,14 +113,28 @@ test('Ring reauth and outage recovery use the current OAuth token and hardware I
     const grants = []
     const profiles = []
     const responses = ['renewed-original', 'renewed-replacement', 'renewed-after-outage', 'renewed-legacy']
+    const oldRefreshStarted = Promise.withResolvers()
+    const finishOldRefresh = Promise.withResolvers()
+    const candidateProfileSeen = Promise.withResolvers()
+    t.after(() => finishOldRefresh.resolve())
     t.mock.method(globalThis, 'fetch', async (url, { body, headers }) => {
         if (url === 'https://oauth.ring.com/oauth/token') {
-            grants.push({ token: JSON.parse(body).refresh_token, hardwareId: headers.hardware_id })
-            return Response.json({ access_token: 'synthetic-access', refresh_token: responses.shift() })
+            const token = JSON.parse(body).refresh_token
+            grants.push({ token, hardwareId: headers.hardware_id })
+            if (token === 'renewed-legacy' && !grants.slice(0, -1).some(grant => grant.token === token)) {
+                oldRefreshStarted.resolve()
+                await finishOldRefresh.promise
+            }
+            return Response.json({ access_token: token, refresh_token: responses.shift() ?? `${token}-rotated` })
         }
         if (url === 'https://api.ring.com/clients_api/profile') {
             profiles.push(headers.hardware_id)
-            return Response.json({ profile: {} })
+            if (headers.authorization === 'Bearer synthetic-denied') return Response.json({}, { status: 403 })
+            if (['Bearer synthetic-next', 'Bearer renewed-legacy'].includes(headers.authorization)) {
+                candidateProfileSeen.resolve()
+            }
+            const id = headers.authorization === 'Bearer synthetic-other-account' ? 2 : 1
+            return Response.json({ profile: { id } })
         }
         return Response.json({}, { status: 400 })
     })
@@ -141,6 +169,43 @@ test('Ring reauth and outage recovery use the current OAuth token and hardware I
         { token: 'synthetic-legacy', hardwareId: originalHardwareId }
     ])
     assert.deepEqual(profiles, grants.map(({ hardwareId }) => hardwareId))
+
+    const statuses = []
+    const onStatus = status => statuses.push(status)
+    utils.event.on('ring_api_state', onStatus)
+    t.after(() => utils.event.off('ring_api_state', onStatus))
+
+    await t.test('a refresh already running cannot overwrite the verified replacement', async () => {
+        const oldRefresh = client.restClient.getAuth()
+        await oldRefreshStarted.promise
+        let completed = false
+        const nextLogin = ring.init(saved, 'synthetic-next').then(result => {
+            completed = true
+            return result
+        })
+        await candidateProfileSeen.promise
+        await new Promise(resolve => setImmediate(resolve))
+        const completedBeforeOldRefresh = completed
+        finishOldRefresh.resolve()
+        await oldRefresh
+        assert.equal(await nextLogin, client)
+        assert.equal(completedBeforeOldRefresh, false)
+        assert.equal(JSON.parse(Buffer.from(saved.data.ring_token, 'base64')).rt, 'synthetic-next-rotated')
+        assert.equal(client.restClient.authConfig.rt, 'synthetic-next-rotated')
+        assert.equal(statuses.at(-1), 'connected')
+    })
+
+    await t.test('a rejected profile or different account cannot replace the saved token', async () => {
+        const previous = saved.data.ring_token
+        for (const token of ['synthetic-denied', 'synthetic-other-account']) {
+            assert.equal(await ring.init(saved, token), false)
+            assert.equal(statuses.at(-1), 'disconnected')
+            assert.equal(saved.data.ring_token, previous)
+            assert.equal(client.restClient.refreshToken, previous)
+        }
+        assert.equal(await ring.init(saved, 'synthetic-retry'), client)
+        assert.equal(statuses.at(-1), 'connected')
+    })
 })
 
 test('MQTT requires certificate verification and rejects unreadable TLS settings', () => {
