@@ -88,6 +88,61 @@ test('the login UI keeps synthetic 2FA attempts independent and emits the correc
     assert.deepEqual(await secondToken, ['second@example.invalid:654321'])
 })
 
+test('Ring reauth and outage recovery use the current OAuth token and hardware ID', async t => {
+    let recoverToken
+    const timer = t.mock.method(globalThis, 'setInterval', callback => { recoverToken = callback })
+    const { default: ring } = await import('../lib/ring.js')
+    timer.mock.restore()
+    t.after(() => ring.client?.restClient.clearTimeouts())
+    t.mock.method(utils, 'sleep', async () => {})
+
+    const grants = []
+    const profiles = []
+    const responses = ['renewed-original', 'renewed-replacement', 'renewed-after-outage', 'renewed-legacy']
+    t.mock.method(globalThis, 'fetch', async (url, { body, headers }) => {
+        if (url === 'https://oauth.ring.com/oauth/token') {
+            grants.push({ token: JSON.parse(body).refresh_token, hardwareId: headers.hardware_id })
+            return Response.json({ access_token: 'synthetic-access', refresh_token: responses.shift() })
+        }
+        if (url === 'https://api.ring.com/clients_api/profile') {
+            profiles.push(headers.hardware_id)
+            return Response.json({ profile: {} })
+        }
+        return Response.json({}, { status: 400 })
+    })
+
+    const saved = {
+        data: { ring_token: 'synthetic-original', systemId: 'synthetic-installation' },
+        updateToken(token) { this.data.ring_token = token }
+    }
+    const client = await ring.init(saved)
+    const originalHardwareId = grants[0].hardwareId
+    const replacement = { rt: 'synthetic-replacement', hid: 'synthetic-hardware', pnc: { config: {} } }
+    const replacementToken = Buffer.from(JSON.stringify(replacement)).toString('base64')
+    assert.equal(await ring.init(saved, replacementToken), client)
+    assert.deepEqual(JSON.parse(Buffer.from(saved.data.ring_token, 'base64')), {
+        ...replacement, rt: 'renewed-replacement'
+    })
+
+    // The SDK drops both fields when an OAuth refresh fails.
+    client.restClient.refreshToken = undefined
+    client.restClient.authConfig = undefined
+    recoverToken()
+    await client.getProfile()
+    assert.deepEqual(JSON.parse(Buffer.from(saved.data.ring_token, 'base64')), {
+        ...replacement, rt: 'renewed-after-outage'
+    })
+    await ring.init(saved, 'synthetic-legacy')
+
+    assert.deepEqual(grants, [
+        { token: 'synthetic-original', hardwareId: originalHardwareId },
+        { token: replacement.rt, hardwareId: replacement.hid },
+        { token: 'renewed-replacement', hardwareId: replacement.hid },
+        { token: 'synthetic-legacy', hardwareId: originalHardwareId }
+    ])
+    assert.deepEqual(profiles, grants.map(({ hardwareId }) => hardwareId))
+})
+
 test('MQTT requires certificate verification and rejects unreadable TLS settings', () => {
     const broker = 'mqtts://broker.example.invalid'
     assert.equal(mqttOptions(broker).rejectUnauthorized, true)
