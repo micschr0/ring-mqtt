@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
 import { createECDH, randomBytes } from 'node:crypto'
-import { once } from 'node:events'
+import { EventEmitter, once } from 'node:events'
 import { mkdtemp, rm, stat, writeFile } from 'node:fs/promises'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
@@ -19,12 +19,15 @@ const { default: webService, ingressAdmin, WebService } = await import('../lib/w
 const { streamPublishTarget } = await import('../devices/camera.js')
 await config.ready
 
-test('the Ring client resolves a receiver that decrypts multi-parameter push headers', () => {
+test('the Ring push receiver decodes a fragmented notification and decrypts it', t => {
     const ringRequire = createRequire(import.meta.resolve('ring-client-api'))
     const receiver = ringRequire.resolve('@eneris/push-receiver')
     const receiverRequire = createRequire(receiver)
     const decrypt = receiverRequire('./utils/decrypt.js').default
     const ece = receiverRequire('http_ece')
+    const Parser = receiverRequire('./parser.js').default
+    const { mcs_proto } = receiverRequire('./protos.js')
+    const { MCSProtoTag, Variables } = receiverRequire('./constants.js')
     const recipient = createECDH('prime256v1')
     const sender = createECDH('prime256v1')
     recipient.generateKeys()
@@ -35,13 +38,30 @@ test('the Ring client resolves a receiver that decrypts multi-parameter push hea
     const rawData = ece.encrypt(Buffer.from(JSON.stringify(payload)), {
         version: 'aesgcm', authSecret, salt, privateKey: sender, dh: recipient.getPublicKey()
     })
-    assert.deepEqual(decrypt({
+    const encoded = mcs_proto.DataMessageStanza.encodeDelimited({
+        from: 'synthetic-sender',
+        category: 'synthetic-category',
         rawData,
         appData: [
             { key: 'crypto-key', value: `dh=${sender.getPublicKey('base64url')}; p256ecdsa=ignored` },
             { key: 'encryption', value: `salt=${salt.toString('base64url')}; rs=4096` },
         ]
-    }, { privateKey: recipient.getPrivateKey('base64'), authSecret }), payload)
+    }).finish()
+
+    const socket = new EventEmitter()
+    const parser = new Parser(socket)
+    t.after(() => parser.destroy())
+    const incoming = []
+    parser.on('message', message => incoming.push(message))
+    const tag = MCSProtoTag.kDataMessageStanzaTag
+    socket.emit('data', Buffer.from([Variables.kMCSVersion, tag, encoded[0]]))
+    assert.equal(incoming.length, 0)
+    socket.emit('data', Buffer.from(encoded.subarray(1)))
+    assert.equal(incoming.length, 1)
+    const [{ tag: decodedTag, object }] = incoming
+    assert.equal(decodedTag, tag)
+    assert.equal(object.from, 'synthetic-sender')
+    assert.deepEqual(decrypt(object, { privateKey: recipient.getPrivateKey('base64'), authSecret }), payload)
 })
 
 test('Supervisor ingress requires trusted transport and an administrator identity', () => {
