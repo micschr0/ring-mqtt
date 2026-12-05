@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { once } from 'node:events'
-import { mkdir, mkdtemp, readFile, rm, rmdir, stat } from 'node:fs/promises'
+import { mkdir, mkdtemp, readFile, rename, rm, rmdir, stat, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import test from 'node:test'
@@ -11,7 +11,11 @@ test('2FA reports storage failure and only succeeds once fresh state can read th
     const timer = t.mock.method(globalThis, 'setInterval', () => {})
     const { default: ring } = await import('../lib/ring.js')
     timer.mock.restore()
-    t.after(() => ring.client?.restClient.clearTimeouts())
+    t.after(() => {
+        ring.client?.restClient.clearTimeouts()
+        ring.client = false
+        ring.refreshToken = undefined
+    })
     const directory = await mkdtemp(join(tmpdir(), 'ring-login-state-'))
     t.after(() => rm(directory, { recursive: true, force: true }))
     const stateFile = join(directory, 'ring-state.json')
@@ -86,4 +90,57 @@ test('a queued device snapshot keeps the new refresh token', async t => {
     const onDisk = JSON.parse(await readFile(saved.file, 'utf8'))
     assert.equal(onDisk.ring_token, 'synthetic-new')
     assert.deepEqual(onDisk.devices, { '123': { snapshot: 30 } })
+})
+
+test('a cold-start retry uses the rotated token after state storage recovers', async t => {
+    const timer = t.mock.method(globalThis, 'setInterval', () => {})
+    const { default: ring } = await import('../lib/ring.js')
+    timer.mock.restore()
+    t.after(() => ring.client?.restClient.clearTimeouts())
+    const directory = await mkdtemp(join(tmpdir(), 'ring-login-state-'))
+    t.after(() => rm(directory, { recursive: true, force: true }))
+    const stateFile = join(directory, 'ring-state.json')
+    const backup = `${stateFile}.backup`
+    await writeFile(stateFile, JSON.stringify({
+        ring_token: 'synthetic-old', systemId: 'synthetic-installation', devices: { '123': { snapshot: 30 } }
+    }), { mode: 0o600 })
+    const saved = new state.constructor()
+    saved.file = stateFile
+    await saved.loadStateData()
+    await rename(stateFile, backup)
+    await mkdir(stateFile)
+
+    const grants = []
+    t.mock.method(globalThis, 'fetch', async (url, { body }) => {
+        if (url === 'https://oauth.ring.com/oauth/token') {
+            const token = JSON.parse(body).refresh_token
+            grants.push(token)
+            if (grants.length === 1 && token === 'synthetic-old') {
+                return Response.json({ access_token: 'synthetic-access', refresh_token: 'synthetic-rotated' })
+            }
+            if (token === 'synthetic-rotated') {
+                return Response.json({ access_token: 'synthetic-access', refresh_token: 'synthetic-latest' })
+            }
+        }
+        if (url === 'https://api.ring.com/clients_api/profile') return Response.json({ profile: { id: 1 } })
+        return Response.json({}, { status: 400 })
+    })
+    const log = t.mock.method(console, 'error', () => {})
+
+    assert.equal(await ring.init(saved), false)
+    assert.equal(ring.client, false)
+    assert.equal(saved.data.ring_token, 'synthetic-old')
+    assert.deepEqual(log.mock.calls.map(call => call.arguments), [
+        ['Could not save the Ring refresh token. Check state storage.']
+    ])
+
+    await rmdir(stateFile)
+    await rename(backup, stateFile)
+    assert.ok(await ring.init(saved))
+    assert.deepEqual(grants, ['synthetic-old', 'synthetic-rotated'])
+    const restarted = new state.constructor()
+    restarted.file = stateFile
+    await restarted.loadStateData()
+    assert.equal(JSON.parse(Buffer.from(restarted.data.ring_token, 'base64')).rt, 'synthetic-latest')
+    assert.deepEqual(restarted.data.devices, { '123': { snapshot: 30 } })
 })
