@@ -9,9 +9,14 @@ const ding = {
     recording_status: 'ready',
     visualizations: { cloud_media_visualization: { media: [{ file_type: 'VIDEO', url: dingUrl }] } }
 }
+const readyWithoutVideo = { event_id: 'synthetic-motion', recording_status: 'ready' }
+const readyWithVideo = {
+    ...ding,
+    event_id: 'second-motion'
+}
 
 for (const [label, motion, dings, expected] of [
-    ['motion without video', [{ event_id: 'synthetic-motion', recording_status: 'ready' }], [ding], dingUrl],
+    ['first ready motion without video followed by playable motion', [readyWithoutVideo, readyWithVideo], [ding], dingUrl],
     ['no motion', [], [ding], dingUrl],
     ['no events', [], [], '<Recording Not Found>']
 ]) {
@@ -32,9 +37,17 @@ for (const [label, motion, dings, expected] of [
             publishEventSelectState() {}
         })
 
-        await camera.initAttributeEntities()
-        assert.ok(camera.entity.event_stream)
-        await camera.setEventSelect('Ding 1')
-        assert.equal(camera.data.event_select.recordingUrl, expected)
+        const passes = []
+        for (let pass = 0; pass < 2; pass++) {
+            await camera.initAttributeEntities()
+            const stream = Boolean(camera.entity.event_stream)
+            const select = Boolean(camera.entity.event_select)
+            if (select) await camera.setEventSelect('Ding 1')
+            passes.push({ stream, select, url: camera.data.event_select.recordingUrl })
+        }
+        assert.deepEqual(passes, [
+            { stream: true, select: true, url: expected },
+            { stream: true, select: true, url: expected }
+        ], 'initial discovery and rediscovery on the same camera')
     })
 }
