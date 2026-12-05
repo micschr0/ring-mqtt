@@ -17,6 +17,27 @@ const readyWithVideo = {
     visualizations: { cloud_media_visualization: { media: [{ file_type: 'VIDEO', url: motionUrl }] } }
 }
 
+test('camera discovery encodes the RTSP credentials as separate URL fields', async t => {
+    const username = 'viewer@site/path'
+    const password = '${RTSP_TEST_PASSWORD}:?#@%2F'
+    t.mock.method(utils, 'config', () => ({ livestream_user: username, livestream_pass: password }))
+    t.mock.method(utils, 'getHostFqdn', async () => 'camera.example.invalid')
+    const camera = Object.assign(Object.create(Camera.prototype), {
+        deviceId: '123',
+        device: { isDoorbot: false, name: 'Test Camera', getHealth: async () => null },
+        data: { motion: { events: [] }, stream: { live: {} } },
+        getDeviceHistory: async () => ({ items: [] }),
+        debug() {}
+    })
+
+    await camera.initAttributeEntities()
+    const source = new URL(camera.data.stream.live.streamSource)
+    assert.equal(source.host, 'camera.example.invalid:8554')
+    assert.equal(source.pathname, '/123_live')
+    assert.equal(decodeURIComponent(source.username), username)
+    assert.equal(decodeURIComponent(source.password), password)
+})
+
 for (const [label, motion, dings, expected] of [
     ['first ready motion without video followed by playable motion', [readyWithoutVideo, readyWithVideo], [ding], dingUrl],
     ['no motion', [], [ding], dingUrl],

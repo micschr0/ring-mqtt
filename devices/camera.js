@@ -77,6 +77,7 @@ export default class Camera extends RingPolledDevice {
                     session: false,
                     publishedStatus: '',
                     worker: new Worker('./devices/camera-livestream.js', {
+                        env: utils.mediaEnvironment(),
                         workerData: {
                             doorbotId: this.device.id,
                             deviceName: this.deviceData.name
@@ -395,10 +396,12 @@ export default class Camera extends RingPolledDevice {
         }
 
         // Set some helper attributes for streaming
-        this.data.stream.live.stillImageURL = `https://${stillImageUrlBase}:8123{{ states.camera.${this.device.name.toLowerCase().replace(" ","_")}_snapshot.attributes.entity_picture }}`,
-        this.data.stream.live.streamSource = (utils.config().livestream_user && utils.config().livestream_pass)
-            ? `rtsp://${utils.config().livestream_user}:${utils.config().livestream_pass}@${streamSourceUrlBase}:8554/${this.deviceId}_live`
-            : `rtsp://${streamSourceUrlBase}:8554/${this.deviceId}_live`
+        this.data.stream.live.stillImageURL = `https://${stillImageUrlBase}:8123{{ states.camera.${this.device.name.toLowerCase().replace(" ","_")}_snapshot.attributes.entity_picture }}`
+        const { livestream_user, livestream_pass } = utils.config()
+        const userInfo = livestream_user && livestream_pass
+            ? `${encodeURIComponent(livestream_user)}:${encodeURIComponent(livestream_pass)}@`
+            : ''
+        this.data.stream.live.streamSource = `rtsp://${userInfo}${streamSourceUrlBase}:8554/${this.deviceId}_live`
     }
 
     updateSnapshotMode() {
@@ -834,6 +837,7 @@ export default class Camera extends RingPolledDevice {
 
         this.debug(`Streaming the ${(eventNumber==1?"":eventNumber==2?"2nd ":eventNumber==3?"3rd ":eventNumber+"th ")}most recently recorded ${eventType} event`)
 
+        const options = { env: utils.mediaEnvironment(), stdio: 'ignore' }
         try {
             if (this.data.event_select.transcoded || this.hevcEnabled) {
                 // If camera is in HEVC mode, recordings are also in HEVC so transcode the video back to H.264/AVC on the fly
@@ -856,7 +860,7 @@ export default class Camera extends RingPolledDevice {
                     '-rtsp_transport', 'tcp',
                     '-f', 'rtsp',
                     rtspPublishUrl
-                ], { stdio: 'ignore' })
+                ], options)
             } else {
                 this.data.stream.event.session = spawn(defaultFfmpegPath, [
                     '-re',
@@ -871,7 +875,7 @@ export default class Camera extends RingPolledDevice {
                     '-rtsp_transport', 'tcp',
                     '-f', 'rtsp',
                     rtspPublishUrl
-                ], { stdio: 'ignore' })
+                ], options)
             }
 
             this.data.stream.event.session.on('error', () => {
@@ -919,7 +923,7 @@ export default class Camera extends RingPolledDevice {
             '-c:a', 'copy',
             '-f', 'null',
             '/dev/null'
-        ], { stdio: 'ignore' })
+        ], { env: utils.mediaEnvironment(), stdio: 'ignore' })
         this.data.stream.keepalive.session = session
         session.on('error', () => this.debug('Could not start FFmpeg for the keepalive stream'))
 

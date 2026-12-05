@@ -1,0 +1,145 @@
+diff --git a/internal/app/app.go b/internal/app/app.go
+--- a/internal/app/app.go
++++ b/internal/app/app.go
+@@ -44,4 +44,5 @@
+ 	if version {
+ 		fmt.Printf("go2rtc version %s (%s) %s/%s\n", Version, revision, runtime.GOOS, runtime.GOARCH)
++		fmt.Println("Ring-MQTT RTSP publisher: loopback only")
+ 		os.Exit(0)
+ 	}
+diff --git a/internal/rtsp/rtsp.go b/internal/rtsp/rtsp.go
+--- a/internal/rtsp/rtsp.go
++++ b/internal/rtsp/rtsp.go
+@@ -70,9 +70,10 @@
+ 			c := rtsp.NewServer(conn)
+ 			c.PacketSize = conf.Mod.PacketSize
+-			// skip check auth for localhost
+-			if conf.Mod.Username != "" && !conn.RemoteAddr().(*net.TCPAddr).IP.IsLoopback() {
++			local := conn.RemoteAddr().(*net.TCPAddr).IP.IsLoopback()
++			// Only the app's local producer can reach the exec publisher handlers.
++			if conf.Mod.Username != "" && !local {
+ 				c.Auth(conf.Mod.Username, conf.Mod.Password)
+ 			}
+-			go tcpHandler(c)
++			go tcpHandler(c, local)
+ 		}
+ 	}()
+@@ -149,3 +150,3 @@
+-func tcpHandler(conn *rtsp.Conn) {
++func tcpHandler(conn *rtsp.Conn, local bool) {
+ 	var name string
+ 	var closer func()
+@@ -274,5 +275,7 @@
+-	for _, handler := range handlers {
+-		if handler(conn) {
+-			return
++	if local {
++		for _, handler := range handlers {
++			if handler(conn) {
++				return
++			}
+ 		}
+ 	}
+diff --git a/pkg/rtsp/server.go b/pkg/rtsp/server.go
+--- a/pkg/rtsp/server.go
++++ b/pkg/rtsp/server.go
+@@ -36,3 +36,5 @@
+ func (c *Conn) Accept() error {
++	peer, _ := c.conn.RemoteAddr().(*net.TCPAddr)
++	publisher := peer != nil && peer.IP.IsLoopback()
+ 	for {
+ 		req, err := c.ReadRequest()
+@@ -67,9 +69,20 @@
++		if !publisher && (req.Method == MethodAnnounce || req.Method == MethodRecord) {
++			if err = c.WriteResponse(&tcp.Response{Status: "403 Forbidden", Request: req}); err != nil {
++				return err
++			}
++			continue
++		}
++
+ 		// Receiver: OPTIONS > DESCRIBE > SETUP... > PLAY > TEARDOWN
+ 		// Sender: OPTIONS > ANNOUNCE > SETUP... > RECORD > TEARDOWN
+ 		switch req.Method {
+ 		case MethodOptions:
++			methods := "OPTIONS, SETUP, TEARDOWN, DESCRIBE, PLAY, PAUSE"
++			if publisher {
++				methods += ", ANNOUNCE, RECORD"
++			}
+ 			res := &tcp.Response{
+ 				Header: map[string][]string{
+-					"Public": {"OPTIONS, SETUP, TEARDOWN, DESCRIBE, PLAY, PAUSE, ANNOUNCE, RECORD"},
++					"Public": {methods},
+ 				},
+ 				Request: req,
+diff --git a/pkg/tcp/textproto.go b/pkg/tcp/textproto.go
+--- a/pkg/tcp/textproto.go
++++ b/pkg/tcp/textproto.go
+@@ -71,14 +71,7 @@
+-	if val := res.Header.Get("Content-Length"); val != "" {
+-		var i int
+-		i, err = strconv.Atoi(val)
+-		if err != nil {
+-			return nil, err
+-		}
+-		res.Body = make([]byte, i)
+-		if _, err = io.ReadAtLeast(r, res.Body, i); err != nil {
+-			return nil, err
+-		}
++	res.Body, err = readBody(r, res.Header.Get("Content-Length"))
++	if err != nil {
++		return nil, err
+ 	}
+-
++
+ 	return res, nil
+ }
+@@ -162,14 +155,20 @@
+-	if val := req.Header.Get("Content-Length"); val != "" {
+-		var i int
+-		i, err = strconv.Atoi(val)
+-		if err != nil {
+-			return nil, err
+-		}
+-		req.Body = make([]byte, i)
+-		if _, err = io.ReadAtLeast(r, req.Body, i); err != nil {
+-			return nil, err
+-		}
++	req.Body, err = readBody(r, req.Header.Get("Content-Length"))
++	if err != nil {
++		return nil, err
+ 	}
+-
++
+ 	return req, nil
+ }
++
++func readBody(r io.Reader, length string) ([]byte, error) {
++	if length == "" {
++		return nil, nil
++	}
++	size, err := strconv.Atoi(length)
++	if err != nil || size < 0 || size > 64*1024 {
++		return nil, errors.New("invalid RTSP control body length")
++	}
++	body := make([]byte, size)
++	_, err = io.ReadFull(r, body)
++	return body, err
++}
+diff --git a/pkg/tcp/textproto_test.go b/pkg/tcp/textproto_test.go
+--- a/pkg/tcp/textproto_test.go
++++ b/pkg/tcp/textproto_test.go
+@@ -204,2 +204,14 @@
+ 	require.Equal(t, expected, res.String())
+ }
++
++func TestRTSPBodySizeLimit(t *testing.T) {
++	body := "\r\nContent-Length: 65537\r\n\r\n" + strings.Repeat("x", 65537)
++	_, err := ReadRequest(bufio.NewReader(strings.NewReader("SET_PARAMETER rtsp://localhost/camera RTSP/1.0" + body)))
++	if err == nil {
++		t.Error("accepted a request larger than the RTSP control body limit")
++	}
++	_, err = ReadResponse(bufio.NewReader(strings.NewReader("RTSP/1.0 200 OK" + body)))
++	if err == nil {
++		t.Error("accepted a response larger than the RTSP control body limit")
++	}
++}

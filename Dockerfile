@@ -1,3 +1,11 @@
+FROM --platform=$BUILDPLATFORM golang:1.27.4-bookworm@sha256:ce59b41415e2524ae99926fe1f37ce48ba8c194dcbd2a56a65436cdcefa2bd34 AS go2rtc-build
+WORKDIR /src
+COPY scripts/build-go2rtc.sh scripts/go2rtc-main.go scripts/go2rtc-rtsp.patch ./
+ARG TARGETARCH
+ARG TARGETVARIANT
+RUN if [ "$TARGETARCH" = arm ]; then export GOARM="${TARGETVARIANT#v}"; fi && \
+    GOOS=linux GOARCH="$TARGETARCH" sh ./build-go2rtc.sh /usr/local/bin/go2rtc
+
 FROM node:jod-alpine
 
 ENV LANG="C.UTF-8" \
@@ -9,9 +17,9 @@ ENV LANG="C.UTF-8" \
     TERM="xterm-256color"
 
 COPY . /app/ring-mqtt
+COPY --from=go2rtc-build /usr/local/bin/go2rtc /usr/local/bin/go2rtc
 RUN S6_VERSION="v3.2.2.0" && \
     BASHIO_VERSION="v0.17.5" && \
-    GO2RTC_VERSION="v1.9.14" && \
     APK_ARCH="$(apk --print-arch)" && \
     apk add --no-cache tar xz git bash curl ffmpeg jq tzdata mosquitto-clients && \
     curl -L -s "https://github.com/just-containers/s6-overlay/releases/download/${S6_VERSION}/s6-overlay-noarch.tar.xz" | tar -Jxpf - -C / && \
@@ -30,19 +38,6 @@ RUN S6_VERSION="v3.2.2.0" && \
     chmod +x /etc/cont-init.d/*.sh && \
     chmod +x /etc/services.d/ring-mqtt/* && \
     rm -Rf /app/ring-mqtt/init && \
-    case "${APK_ARCH}" in \
-        x86_64) \
-            GO2RTC_ARCH="amd64";; \
-        aarch64) \
-            GO2RTC_ARCH="arm64";; \
-        armv7|armhf) \
-            GO2RTC_ARCH="arm";; \
-        *) \
-            echo >&2 "ERROR: Unsupported architecture '$APK_ARCH'" \
-            exit 1;; \
-    esac && \
-    curl -L -s -o /usr/local/bin/go2rtc "https://github.com/AlexxIT/go2rtc/releases/download/${GO2RTC_VERSION}/go2rtc_linux_${GO2RTC_ARCH}" && \
-    chmod +x /usr/local/bin/go2rtc && \
     rm -rf /app/ring-mqtt/bin && \
     curl -J -L -o /tmp/bashio.tar.gz "https://github.com/hassio-addons/bashio/archive/${BASHIO_VERSION}.tar.gz" && \
     mkdir /tmp/bashio && \

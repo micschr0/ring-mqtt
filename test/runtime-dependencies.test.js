@@ -49,14 +49,16 @@ test('MQTT publishes and receives on a TLS broker with a verified certificate', 
 test('go2rtc YAML preserves credentials, loopback and stream command values', () => {
     const cameras = [{ deviceId: '123', deviceTopic: 'ring/site/camera/123' }]
     const script = '/opt/ring-mqtt/scripts/start-stream.sh'
-    const synthetic = { livestream_user: 'yes', livestream_pass: 'value: # text' }
-    const config = load(go2rtcConfig(cameras, synthetic, script))
+    const synthetic = { livestream_user: '${RTSP_TEST_USER}', livestream_pass: 'value: ${RTSP_TEST_PASSWORD:fallback} # text' }
+    const serialized = go2rtcConfig(cameras, synthetic, script, true)
+    const config = load(serialized)
     assert.deepEqual(config.rtsp, {
-        listen: ':8554', username: 'yes', password: 'value: # text',
+        listen: ':8554', username: synthetic.livestream_user, password: synthetic.livestream_pass,
         default_query: 'video&audio=aac&audio=opus'
     })
     assert.equal(config.streams['123_event'], `exec:${script} 123 event ring/site/camera/123 {output}#killsignal=15`)
     assert.equal(load(go2rtcConfig(cameras, {}, script)).rtsp.listen, '127.0.0.1:8554')
+    assert.ok(!serialized.includes('${'), 'go2rtc must not interpolate configured credentials')
 })
 
 test('camera-utils can invoke the system FFmpeg capability probe', async () => {
