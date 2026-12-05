@@ -51,3 +51,52 @@ for (const [label, motion, dings, expected] of [
         ], 'initial discovery and rediscovery on the same camera')
     })
 }
+
+test('selecting a ready event without a URL clears the previous clip and ID', async () => {
+    const motionHistory = Promise.withResolvers()
+    const camera = Object.assign(Object.create(Camera.prototype), {
+        entity: { event_select: { options: ['Ding 1', 'Motion 1'] } },
+        data: {
+            stream: { event: {} },
+            event_select: { state: 'Ding 1', recordingUrlExpire: 0 }
+        },
+        async getDeviceHistory({ event_types }) {
+            return { items: event_types === 'ding' ? [ding] : await motionHistory.promise }
+        },
+        debug() {},
+        updateDeviceState() {},
+        publishEventSelectState() {}
+    })
+
+    await camera.setEventSelect('Ding 1')
+    assert.equal(camera.data.event_select.recordingUrl, dingUrl)
+    assert.equal(camera.data.event_select.eventId, ding.event_id)
+    camera.data.event_select.recordingUrlExpire = Date.now() + 60_000
+    const selection = camera.setEventSelect('Motion 1')
+    assert.equal(camera.data.event_select.recordingUrl, null)
+    assert.equal(camera.data.event_select.eventId, '0')
+    motionHistory.resolve([readyWithoutVideo])
+    await selection
+    assert.equal(camera.data.event_select.recordingUrl, '<Recording Not Found>')
+    assert.equal(camera.data.event_select.eventId, '0')
+})
+
+test('on-demand playback without an initial URL publishes failed instead of remaining activating', async () => {
+    const statuses = []
+    let startup
+    const camera = Object.assign(Object.create(Camera.prototype), {
+        data: {
+            stream: { event: { status: 'inactive', session: false } },
+            event_select: { state: 'Ding 1', recordingUrl: null }
+        },
+        debug() {},
+        publishStreamState() { statuses.push(this.data.stream.event.status) },
+        startEventStream(target) { startup = Camera.prototype.startEventStream.call(this, target) }
+    })
+
+    camera.setEventStreamState(`ON-DEMAND rtsp://127.0.0.1:8554/${'a'.repeat(32)}`, 'ipc')
+    assert.ok(startup)
+    await startup
+    assert.deepEqual(statuses, ['activating', 'failed'])
+    assert.equal(camera.data.stream.event.session, false)
+})

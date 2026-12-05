@@ -823,7 +823,8 @@ export default class Camera extends RingPolledDevice {
         const eventType = eventSelect[0].toLowerCase().replace('-', '_')
         const eventNumber = eventSelect[1]
 
-        if (this.data.event_select.recordingUrl.match(/Recording Not Found|Transcoding in Progress/)) {
+        const { recordingUrl } = this.data.event_select
+        if (!recordingUrl || recordingUrl.match(/Recording Not Found|Transcoding in Progress/)) {
             this.debug(`No recording available for the ${(eventNumber==1?"":eventNumber==2?"2nd ":eventNumber==3?"3rd ":eventNumber+"th ")}most recent ${eventType} event!`)
             this.data.stream.event.status = 'failed'
             this.data.stream.event.session = false
@@ -840,7 +841,7 @@ export default class Camera extends RingPolledDevice {
                 // also be re-transcoded on-the-fly to allow streamers to join early
                 this.data.stream.event.session = spawn(defaultFfmpegPath, [
                     '-re',
-                    '-i', this.data.event_select.recordingUrl,
+                    '-i', recordingUrl,
                     '-map', '0:v',
                     '-map', '0:a',
                     '-map', '0:a',
@@ -859,7 +860,7 @@ export default class Camera extends RingPolledDevice {
             } else {
                 this.data.stream.event.session = spawn(defaultFfmpegPath, [
                     '-re',
-                    '-i', this.data.event_select.recordingUrl,
+                    '-i', recordingUrl,
                     '-map', '0:v',
                     '-map', '0:a',
                     '-map', '0:a',
@@ -941,7 +942,8 @@ export default class Camera extends RingPolledDevice {
     }
 
     async updateEventStreamUrl() {
-        const eventSelect = this.data.event_select.state.split(' ')
+        const selection = this.data.event_select.state
+        const eventSelect = selection.split(' ')
         const eventType = eventSelect[0].toLowerCase().replace('-', '_')
         const eventNumber = eventSelect[1]
         const transcoded = Boolean(eventSelect[2] === '(Transcoded)')
@@ -951,6 +953,7 @@ export default class Camera extends RingPolledDevice {
 
         try {
             const events = await(this.getRecordedEvents(eventType, eventNumber))
+            if (this.data.event_select.state !== selection) return false
             if (events.length >= eventNumber) {
                 selectedEvent = events[eventNumber-1]
                 if (selectedEvent.event_id !== this.data.event_select.eventId || this.data.event_select.transcoded !== transcoded) {
@@ -961,6 +964,8 @@ export default class Camera extends RingPolledDevice {
                 } else if (urlExpired) {
                     this.debug(`Previous ${this.data.event_select.state} URL has expired, updating the recording URL`)
                     recordingUrl = await this.getRecordingUrl(selectedEvent, transcoded)
+                } else {
+                    return false
                 }
             } else {
                 this.debug(`No event recording corresponding to ${this.data.event_select.state} was found in device event history`)
@@ -970,6 +975,7 @@ export default class Camera extends RingPolledDevice {
             this.debug(`Failed to retrieve recording URL for ${this.data.event_select.state} event`)
         }
 
+        if (this.data.event_select.state !== selection) return false
         if (recordingUrl) {
             this.data.event_select.recordingUrl = recordingUrl
             this.data.event_select.transcoded = transcoded
@@ -983,10 +989,13 @@ export default class Camera extends RingPolledDevice {
             } catch {
                 this.data.event_select.recordingUrlExpire = Date.now() + 600000
             }
-        } else if (urlExpired || !selectedEvent) {
+        } else {
+            const changed = this.data.event_select.recordingUrl !== '<Recording Not Found>' ||
+                this.data.event_select.eventId !== '0'
             this.data.event_select.recordingUrl = '<Recording Not Found>'
             this.data.event_select.transcoded = transcoded
             this.data.event_select.eventId = '0'
+            return changed
         }
 
         return recordingUrl
@@ -1038,6 +1047,7 @@ export default class Camera extends RingPolledDevice {
     }
 
     async getTranscodedUrl(event) {
+        const selection = this.data.event_select.state
         let response
         let loop = 60
 
@@ -1052,7 +1062,7 @@ export default class Camera extends RingPolledDevice {
                 }
             })
 
-            if (response?.status === 'pending') {
+            if (response?.status === 'pending' && this.data.event_select.state === selection) {
                 this.data.event_select.recordingUrl = '<Transcoding in Progress>'
                 this.publishEventSelectState()
             }
@@ -1370,6 +1380,10 @@ export default class Camera extends RingPolledDevice {
                 this.data.stream.event.session.kill()
             }
             // Set the new value and save the state
+            if (this.data.event_select.state !== message) {
+                this.data.event_select.recordingUrl = null
+                this.data.event_select.eventId = '0'
+            }
             this.data.event_select.state = message
             this.updateDeviceState()
             await this.updateEventStreamUrl()
