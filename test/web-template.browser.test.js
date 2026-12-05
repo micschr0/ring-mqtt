@@ -11,18 +11,24 @@ import { webTemplate } from '../lib/web-template.js'
 
 const chrome = process.env.CHROME_BIN
 
-test('the browser submits the current attempt ID from the other form', {
+test('the browser ignores overlapping login submissions and allows retries', {
     skip: !chrome && 'Set CHROME_BIN to run the browser test'
 }, async t => {
     const page = webTemplate.replace('</body>', `
         <script>
-            const ids = ['synthetic-first', 'synthetic-second'];
+            const responses = [];
             const attempts = [];
+            let finishFirst;
             const json = (body, ok = true) => ({ ok, json: async () => body });
             window.fetch = async (path, request) => {
                 if (path === 'get-state') return json({ connected: false });
                 if (path === 'submit-account') {
-                    return json({ requires2fa: true, attempt: ids.shift() });
+                    const account = request.body.get('email').split('@')[0];
+                    if (account === 'first') await new Promise(resolve => { finishFirst = resolve; });
+                    responses.push(account);
+                    return account === 'invalid'
+                        ? json({ error: 'Check the account and try again' }, false)
+                        : json({ requires2fa: true, attempt: 'synthetic-' + account });
                 }
                 if (path === 'submit-code') {
                     attempts.push(request.body.get('attempt'));
@@ -35,8 +41,8 @@ test('the browser submits the current attempt ID from the other form', {
 
             const tick = () => new Promise(resolve => setTimeout(resolve, 0));
             const field = id => document.getElementById(id);
-            async function submitAccount() {
-                field('email').value = 'synthetic@example.invalid';
+            async function submitAccount(account) {
+                field('email').value = account + '@example.invalid';
                 field('password').value = 'synthetic';
                 field('loginForm').requestSubmit();
                 await tick();
@@ -48,15 +54,21 @@ test('the browser submits the current attempt ID from the other form', {
             }
 
             document.addEventListener('DOMContentLoaded', async () => {
-                await submitAccount();
+                await submitAccount('invalid');
+                const loginError = !field('error').classList.contains('hidden') &&
+                    !field('loginForm').classList.contains('hidden');
+                await submitAccount('first');
+                await submitAccount('overlap');
+                finishFirst();
+                await tick();
                 await submitCode('000000');
                 field('backToLogin').click();
-                await submitAccount();
+                await submitAccount('second');
                 await submitCode('123456');
                 const result = document.createElement('output');
                 result.id = 'test-result';
                 const signedIn = !field('successMessage').classList.contains('hidden');
-                result.textContent = attempts.join(',') + ':' + signedIn;
+                result.textContent = JSON.stringify({ responses, loginError, attempts, signedIn });
                 document.body.append(result);
             });
         </script>
@@ -75,6 +87,10 @@ test('the browser submits the current attempt ID from the other form', {
         '--headless', '--disable-background-networking', `--user-data-dir=${profile}`,
         '--dump-dom', '--virtual-time-budget=1000', `http://127.0.0.1:${server.address().port}`
     ], { timeout: 15_000 })
-    assert.equal(stdout.match(/<output id="test-result">(.*?)<\/output>/)?.[1],
-        'synthetic-first,synthetic-second:true')
+    assert.deepEqual(JSON.parse(stdout.match(/<output id="test-result">(.*?)<\/output>/)?.[1] ?? 'null'), {
+        responses: ['invalid', 'first', 'second'],
+        loginError: true,
+        attempts: ['synthetic-first', 'synthetic-second'],
+        signedIn: true
+    })
 })
