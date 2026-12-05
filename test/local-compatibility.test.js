@@ -15,7 +15,7 @@ process.env.RINGMQTT_CONFIG = 'config.json'
 const { default: config } = await import('../lib/config.js')
 const { default: state } = await import('../lib/state.js')
 const { default: utils } = await import('../lib/utils.js')
-const { ingressAdmin, WebService } = await import('../lib/web-service.js')
+const { default: webService, ingressAdmin, WebService } = await import('../lib/web-service.js')
 const { streamPublishTarget } = await import('../devices/camera.js')
 await config.ready
 
@@ -117,6 +117,7 @@ test('Ring reauth and outage recovery use the current OAuth token and hardware I
     const finishOldRefresh = Promise.withResolvers()
     const candidateProfileSeen = Promise.withResolvers()
     t.after(() => finishOldRefresh.resolve())
+    const fetchLocally = globalThis.fetch
     t.mock.method(globalThis, 'fetch', async (url, { body, headers }) => {
         if (url === 'https://oauth.ring.com/oauth/token') {
             const token = JSON.parse(body).refresh_token
@@ -195,14 +196,20 @@ test('Ring reauth and outage recovery use the current OAuth token and hardware I
         assert.equal(statuses.at(-1), 'connected')
     })
 
-    await t.test('a rejected profile or different account cannot replace the saved token', async () => {
+    await t.test('failed reauthentication leaves the existing connection visible and usable', async t => {
+        const server = webService.app.listen(0, '127.0.0.1')
+        t.after(() => new Promise(resolve => server.close(resolve)))
+        await once(server, 'listening')
+        const statusUrl = `http://127.0.0.1:${server.address().port}/get-state`
         const previous = saved.data.ring_token
         for (const token of ['synthetic-denied', 'synthetic-other-account']) {
             assert.equal(await ring.init(saved, token), false)
-            assert.equal(statuses.at(-1), 'disconnected')
+            const response = await fetchLocally(statusUrl)
+            assert.equal((await response.json()).connected, true)
             assert.equal(saved.data.ring_token, previous)
             assert.equal(client.restClient.refreshToken, previous)
         }
+        assert.deepEqual((await client.getProfile()).profile, { id: 1 })
         assert.equal(await ring.init(saved, 'synthetic-retry'), client)
         assert.equal(statuses.at(-1), 'connected')
     })

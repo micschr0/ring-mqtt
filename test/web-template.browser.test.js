@@ -21,7 +21,7 @@ test('the browser ignores overlapping login submissions and allows retries', {
             let finishFirst;
             const json = (body, ok = true) => ({ ok, json: async () => body });
             window.fetch = async (path, request) => {
-                if (path === 'get-state') return json({ connected: false });
+                if (path === 'get-state') return json({ connected: true });
                 if (path === 'submit-account') {
                     const account = request.body.get('email').split('@')[0];
                     if (account === 'first') await new Promise(resolve => { finishFirst = resolve; });
@@ -54,6 +54,10 @@ test('the browser ignores overlapping login submissions and allows retries', {
             }
 
             document.addEventListener('DOMContentLoaded', async () => {
+                await tick();
+                const sameAccountNotice = !field('reauthMessage').classList.contains('hidden') &&
+                    field('reauthMessage').textContent.includes('same Ring account');
+                field('reauth').click();
                 await submitAccount('invalid');
                 const loginError = !field('error').classList.contains('hidden') &&
                     !field('loginForm').classList.contains('hidden');
@@ -68,7 +72,7 @@ test('the browser ignores overlapping login submissions and allows retries', {
                 const result = document.createElement('output');
                 result.id = 'test-result';
                 const signedIn = !field('successMessage').classList.contains('hidden');
-                result.textContent = JSON.stringify({ responses, loginError, attempts, signedIn });
+                result.textContent = JSON.stringify({ responses, loginError, attempts, signedIn, sameAccountNotice });
                 document.body.append(result);
             });
         </script>
@@ -91,6 +95,7 @@ test('the browser ignores overlapping login submissions and allows retries', {
         responses: ['invalid', 'first', 'second'],
         loginError: true,
         attempts: ['synthetic-first', 'synthetic-second'],
-        signedIn: true
+        signedIn: true,
+        sameAccountNotice: true
     })
 })
