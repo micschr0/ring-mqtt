@@ -1,10 +1,16 @@
 import RingPolledDevice from './base-polled-device.js'
 import utils from '../lib/utils.js'
-import pathToFfmpeg from 'ffmpeg-for-homebridge'
+import { defaultFfmpegPath } from '@homebridge/camera-utils'
 import { Worker } from 'worker_threads'
 import { spawn } from 'child_process'
 import { parseISO, addSeconds } from 'date-fns';
 import chalk from 'chalk'
+
+export function streamPublishTarget(message, source) {
+    if (source !== 'ipc') return
+    // go2rtc v1.10 supplies a loopback URL and a 32-digit hex stream ID.
+    return /^on-demand (rtsp:\/\/127\.0\.0\.1:8554\/[a-f0-9]{32})$/i.exec(message)?.[1]
+}
 
 export default class Camera extends RingPolledDevice {
     constructor(deviceInfo, events) {
@@ -651,7 +657,8 @@ export default class Camera extends RingPolledDevice {
         }
 
         if (Object.keys(attributes).length > 0) {
-            this.mqttPublish(this.entity.info.state_topic, JSON.stringify(attributes), 'attr')
+            const logAttributes = { ...attributes, stream_Source: '<stream_url_masked>' }
+            this.mqttPublish(this.entity.info.state_topic, JSON.stringify(attributes), 'attr', JSON.stringify(logAttributes))
             this.publishAttributeEntities(attributes)
         }
     }
@@ -844,7 +851,7 @@ export default class Camera extends RingPolledDevice {
                 // If camera is in HEVC mode, recordings are also in HEVC so transcode the video back to H.264/AVC on the fly
                 // Ring videos transcoded for download are not optimized for RTSP streaming (limited keyframes) so they must
                 // also be re-transcoded on-the-fly to allow streamers to join early
-                this.data.stream.event.session = spawn(pathToFfmpeg, [
+                this.data.stream.event.session = spawn(defaultFfmpegPath, [
                     '-re',
                     '-i', this.data.event_select.recordingUrl,
                     '-map', '0:v',
@@ -861,9 +868,9 @@ export default class Camera extends RingPolledDevice {
                     '-rtsp_transport', 'tcp',
                     '-f', 'rtsp',
                     rtspPublishUrl
-                ])
+                ], { stdio: 'ignore' })
             } else {
-                this.data.stream.event.session = spawn(pathToFfmpeg, [
+                this.data.stream.event.session = spawn(defaultFfmpegPath, [
                     '-re',
                     '-i', this.data.event_select.recordingUrl,
                     '-map', '0:v',
@@ -876,8 +883,14 @@ export default class Camera extends RingPolledDevice {
                     '-rtsp_transport', 'tcp',
                     '-f', 'rtsp',
                     rtspPublishUrl
-                ])
+                ], { stdio: 'ignore' })
             }
+
+            this.data.stream.event.session.on('error', () => {
+                this.debug('Could not start FFmpeg for the recorded event stream')
+                this.data.stream.event.status = 'failed'
+                this.publishStreamState()
+            })
 
             this.data.stream.event.session.on('spawn', async () => {
                 this.debug(`The recorded ${eventType} event stream has started`)
@@ -887,7 +900,7 @@ export default class Camera extends RingPolledDevice {
 
             this.data.stream.event.session.on('close', async () => {
                 this.debug(`The recorded ${eventType} event stream has ended`)
-                this.data.stream.event.status = 'inactive'
+                if (this.data.stream.event.status !== 'failed') this.data.stream.event.status = 'inactive'
                 this.data.stream.event.session = false
                 this.publishStreamState()
             })
@@ -904,9 +917,7 @@ export default class Camera extends RingPolledDevice {
         if (this.data.stream.keepalive.active) { return }
         this.data.stream.keepalive.active = true
 
-        const rtspPublishUrl = (utils.config().livestream_user && utils.config().livestream_pass)
-            ? `rtsp://${utils.config().livestream_user}:${utils.config().livestream_pass}@localhost:8554/${this.deviceId}_live`
-            : `rtsp://localhost:8554/${this.deviceId}_live`
+        const rtspPublishUrl = `rtsp://127.0.0.1:8554/${this.deviceId}_live`
 
         this.debug(`Starting a keepalive stream for camera`)
 
@@ -914,13 +925,15 @@ export default class Camera extends RingPolledDevice {
         // manually. It copies only the audio stream to null output just to
         // trigger rtsp server to start the on-demand stream and keep it running
         // when there are no other RTSP readers.
-        this.data.stream.keepalive.session = spawn(pathToFfmpeg, [
+        const session = spawn(defaultFfmpegPath, [
             '-i', rtspPublishUrl,
             '-map', '0:a:0',
             '-c:a', 'copy',
             '-f', 'null',
             '/dev/null'
-        ])
+        ], { stdio: 'ignore' })
+        this.data.stream.keepalive.session = session
+        session.on('error', () => this.debug('Could not start FFmpeg for the keepalive stream'))
 
         this.data.stream.keepalive.session.on('spawn', async () => {
             this.debug(`The keepalive stream has started`)
@@ -937,9 +950,7 @@ export default class Camera extends RingPolledDevice {
         while (this.data.stream.keepalive.active && Math.floor(Date.now()/1000) < this.data.stream.keepalive.expires) {
             await utils.sleep(60)
         }
-        this.data.stream.keepalive.session.kill()
-        this.data.stream.keepalive.active = false
-        this.data.stream.keepalive.session = false
+        if (this.data.stream.keepalive.session === session) session.kill()
     }
 
     async updateEventStreamUrl() {
@@ -1091,7 +1102,7 @@ export default class Camera extends RingPolledDevice {
     }
 
     // Process messages from MQTT command topic
-    processCommand(command, message) {
+    processCommand(command, message, source) {
         const entityKey = command.split('/')[0]
         if (!this.entity.hasOwnProperty(entityKey)) {
             this.debug(`Received message to unknown command topic: ${command}`)
@@ -1115,10 +1126,10 @@ export default class Camera extends RingPolledDevice {
                 this.takeSnapshot(message)
                 break;
             case 'stream/command':
-                this.setLiveStreamState(message)
+                this.setLiveStreamState(message, source)
                 break;
             case 'event_stream/command':
-                this.setEventStreamState(message)
+                this.setEventStreamState(message, source)
                 break;
             case 'event_select/command':
                 this.setEventSelect(message)
@@ -1296,16 +1307,17 @@ export default class Camera extends RingPolledDevice {
         }
 }
 
-    setLiveStreamState(message) {
+    setLiveStreamState(message, source) {
         const command = message.toLowerCase()
-        this.debug(`Received set live stream state ${message}`)
         if (command.startsWith('on-demand')) {
+            const target = streamPublishTarget(message, source)
+            if (!target) return
             if (this.data.stream.live.status === 'active' || this.data.stream.live.status === 'activating') {
                 this.publishStreamState()
             } else {
                 this.data.stream.live.status = 'activating'
                 this.publishStreamState()
-                this.startLiveStream(message.split(' ')[1]) // Portion after space is the RTSP publish URL
+                this.startLiveStream(target)
             }
         } else {
             switch (command) {
@@ -1331,16 +1343,17 @@ export default class Camera extends RingPolledDevice {
         }
     }
 
-    setEventStreamState(message) {
+    setEventStreamState(message, source) {
         const command = message.toLowerCase()
-        this.debug(`Received set event stream state ${message}`)
         if (command.startsWith('on-demand')) {
+            const target = streamPublishTarget(message, source)
+            if (!target) return
             if (this.data.stream.event.status === 'active' || this.data.stream.event.status === 'activating') {
                 this.publishStreamState()
             } else {
                 this.data.stream.event.status = 'activating'
                 this.publishStreamState()
-                this.startEventStream(message.split(' ')[1]) // Portion after backslash is RTSP publish URL
+                this.startEventStream(target)
             }
         } else {
             switch (command) {

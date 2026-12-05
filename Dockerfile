@@ -13,7 +13,7 @@ RUN S6_VERSION="v3.2.2.0" && \
     BASHIO_VERSION="v0.17.5" && \
     GO2RTC_VERSION="v1.9.14" && \
     APK_ARCH="$(apk --print-arch)" && \
-    apk add --no-cache tar xz git bash curl jq tzdata mosquitto-clients && \
+    apk add --no-cache tar xz git bash curl ffmpeg jq tzdata mosquitto-clients && \
     curl -L -s "https://github.com/just-containers/s6-overlay/releases/download/${S6_VERSION}/s6-overlay-noarch.tar.xz" | tar -Jxpf - -C / && \
     case "${APK_ARCH}" in \
         aarch64|armhf|x86_64) \

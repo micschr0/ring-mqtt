@@ -29,7 +29,7 @@ else
 fi
 
 script_dir=$(dirname "$0")
-${script_dir}/monitor-stream.sh ${1} ${2} ${3} ${4} &
+"${script_dir}/monitor-stream.sh" "$1" "$2" "$3" "$4" &
 
 # Build the MQTT topics
 [[ ${type} = "live" ]] && base_topic="${base_topic}/stream" || base_topic="${base_topic}/event_stream"

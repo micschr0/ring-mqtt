@@ -5,8 +5,8 @@ import { fileURLToPath } from 'url'
 import { readFile } from 'fs/promises'
 import writeFileAtomic from 'write-file-atomic'
 import { createHash, randomBytes } from 'crypto'
-import { RingRestClient } from '@tsightler/ring-client-api/rest-client'
-import { requestInput } from './node_modules/@tsightler/ring-client-api/lib/util.js'
+import { RingRestClient } from 'ring-client-api/rest-client'
+import { requestInput } from 'ring-client-api/util'
 
 async function getRefreshToken(systemId) {
     let generatedToken
@@ -70,7 +70,6 @@ const main = async() => {
     try {
         refresh_token = await getRefreshToken(stateData.systemId)
     } catch(err) {
-        console.log(err)
         console.log('Please re-run this tool to retry authentication.')
         process.exit(1)
     }
@@ -78,7 +77,7 @@ const main = async() => {
     stateData.ring_token = refresh_token
 
     try {
-        await writeFileAtomic(stateFile, JSON.stringify(stateData))
+        await writeFileAtomic(stateFile, JSON.stringify(stateData), { mode: 0o600 })
         console.log(`State file ${stateFile} saved with updated refresh token.`)
         console.log(`Device name: ring-mqtt-${stateData.systemId.slice(-5)}`)
     } catch (err) {
@@ -105,7 +104,7 @@ const main = async() => {
             const mqttUrl = await requestInput('MQTT URL (enter to skip and edit config manually): ')
             configData.mqtt_url = mqttUrl ? mqttUrl : configData.mqtt_url
 
-            await writeFileAtomic(configFile, JSON.stringify(configData, null, 4))
+            await writeFileAtomic(configFile, JSON.stringify(configData, null, 4), { mode: 0o600 })
             console.log('New config file written to '+configFile)
         } catch (err) {
             console.log('Failed to create new config file at '+stateFile)

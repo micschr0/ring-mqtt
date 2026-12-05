@@ -175,9 +175,9 @@ export default class RingDevice {
                     this.entity[entityKey][topic] = discoveryMessage[topic]
                     if (topic.match('command_topic')) {
                         utils.event.emit('mqtt_subscribe', discoveryMessage[topic])
-                        utils.event.on(discoveryMessage[topic], (command, message) => {
+                        utils.event.on(discoveryMessage[topic], (command, message, source) => {
                             if (message) {
-                                this.processCommand(command, message)
+                                this.processCommand(command, message, source)
                             } else {
                                 this.debug(`Received invalid or null value to command topic ${command}`)
                             }

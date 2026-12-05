@@ -5,7 +5,7 @@
   "description": "Ring Devices via MQTT",
   "main": "ring-mqtt.js",
   "dependencies": {
-    "@homebridge/camera-utils": "^3.0.0",
+    "@homebridge/camera-utils": "file:vendor/camera-utils",
     "aedes": "^1.0.0",
     "body-parser": "^2.2.2",
     "chalk": "^5.6.2",
@@ -16,10 +16,16 @@
     "js-yaml": "^4.1.1",
     "minimist": "^1.2.8",
     "mqtt": "^5.15.0",
-    "@tsightler/ring-client-api": "^14.3.1-beta.0",
+    "ring-client-api": "14.3.0",
     "rxjs": "^7.8.2",
     "werift": "^0.22.9",
     "write-file-atomic": "^7.0.1"
+  },
+  "overrides": {
+    "@homebridge/camera-utils": "$@homebridge/camera-utils",
+    "ring-client-api": {
+      "@eneris/push-receiver": "4.4.0"
+    }
   },
   "devDependencies": {
     "@eslint/js": "^9.39.1",
@@ -27,7 +33,7 @@
     "globals": "^16.5.0"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node --test",
     "start": "node ring-mqtt.js"
   },
   "keywords": [
