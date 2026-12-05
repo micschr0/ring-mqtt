@@ -941,9 +941,9 @@ export default class Camera extends RingPolledDevice {
         if (this.data.stream.keepalive.session === session) session.kill()
     }
 
-    async updateEventStreamUrl() {
-        const selection = this.data.event_select.state
-        const eventSelect = selection.split(' ')
+    async updateEventStreamUrl(requestId = Symbol()) {
+        this.eventRecordingRequest = requestId
+        const eventSelect = this.data.event_select.state.split(' ')
         const eventType = eventSelect[0].toLowerCase().replace('-', '_')
         const eventNumber = eventSelect[1]
         const transcoded = Boolean(eventSelect[2] === '(Transcoded)')
@@ -953,17 +953,17 @@ export default class Camera extends RingPolledDevice {
 
         try {
             const events = await(this.getRecordedEvents(eventType, eventNumber))
-            if (this.data.event_select.state !== selection) return false
+            if (this.eventRecordingRequest !== requestId) return false
             if (events.length >= eventNumber) {
                 selectedEvent = events[eventNumber-1]
                 if (selectedEvent.event_id !== this.data.event_select.eventId || this.data.event_select.transcoded !== transcoded) {
                     if (this.data.event_select.recordingUrl) {
                         this.debug(`New ${this.data.event_select.state} event detected, updating the recording URL`)
                     }
-                    recordingUrl = await this.getRecordingUrl(selectedEvent, transcoded)
+                    recordingUrl = await this.getRecordingUrl(selectedEvent, transcoded, requestId)
                 } else if (urlExpired) {
                     this.debug(`Previous ${this.data.event_select.state} URL has expired, updating the recording URL`)
-                    recordingUrl = await this.getRecordingUrl(selectedEvent, transcoded)
+                    recordingUrl = await this.getRecordingUrl(selectedEvent, transcoded, requestId)
                 } else {
                     return false
                 }
@@ -971,11 +971,12 @@ export default class Camera extends RingPolledDevice {
                 this.debug(`No event recording corresponding to ${this.data.event_select.state} was found in device event history`)
             }
         } catch(error) {
+            if (this.eventRecordingRequest !== requestId) return false
             this.debug(error)
             this.debug(`Failed to retrieve recording URL for ${this.data.event_select.state} event`)
         }
 
-        if (this.data.event_select.state !== selection) return false
+        if (this.eventRecordingRequest !== requestId) return false
         if (recordingUrl) {
             this.data.event_select.recordingUrl = recordingUrl
             this.data.event_select.transcoded = transcoded
@@ -1034,10 +1035,10 @@ export default class Camera extends RingPolledDevice {
         return events
     }
 
-    async getRecordingUrl(event, transcoded) {
+    async getRecordingUrl(event, transcoded, requestId) {
         let recordingUrl
         if (transcoded) {
-            recordingUrl = await this.getTranscodedUrl(event)
+            recordingUrl = await this.getTranscodedUrl(event, requestId)
         } else {
             if (event && Array.isArray(event.visualizations?.cloud_media_visualization?.media)) {
                 recordingUrl = (event.visualizations.cloud_media_visualization.media.find(e => e.file_type === 'VIDEO'))?.url
@@ -1046,8 +1047,7 @@ export default class Camera extends RingPolledDevice {
         return recordingUrl
     }
 
-    async getTranscodedUrl(event) {
-        const selection = this.data.event_select.state
+    async getTranscodedUrl(event, requestId) {
         let response
         let loop = 60
 
@@ -1062,23 +1062,26 @@ export default class Camera extends RingPolledDevice {
                 }
             })
 
-            if (response?.status === 'pending' && this.data.event_select.state === selection) {
+            if (this.eventRecordingRequest !== requestId) return false
+            if (response?.status === 'pending') {
                 this.data.event_select.recordingUrl = '<Transcoding in Progress>'
                 this.publishEventSelectState()
             }
         } catch(err) {
+            if (this.eventRecordingRequest !== requestId) return false
             this.debug(err)
             this.debug('Request to generate transcoded video failed')
             return false
         }
 
-        while (response?.status === 'pending' && loop > 0) {
+        while (response?.status === 'pending' && loop > 0 && this.eventRecordingRequest === requestId) {
             try {
                 response = await this.device.restClient.request({
                     method: 'GET',
                     url: `https://api.ring.com/share_service/v2/transcodings/downloads/${event.event_id}?file_type=VIDEO`
                 })
             } catch(err) {
+                if (this.eventRecordingRequest !== requestId) return false
                 this.debug(err)
                 this.debug('Request for transcoded video status failed')
             }
@@ -1086,6 +1089,7 @@ export default class Camera extends RingPolledDevice {
             loop--
         }
 
+        if (this.eventRecordingRequest !== requestId) return false
         if (response?.status === 'done') {
             return response.result_url
         } else {
@@ -1386,8 +1390,9 @@ export default class Camera extends RingPolledDevice {
             }
             this.data.event_select.state = message
             this.updateDeviceState()
-            await this.updateEventStreamUrl()
-            this.publishEventSelectState()
+            const requestId = Symbol()
+            await this.updateEventStreamUrl(requestId)
+            if (this.eventRecordingRequest === requestId) this.publishEventSelectState()
         } else {
             this.debug('Received invalid value for event stream')
         }

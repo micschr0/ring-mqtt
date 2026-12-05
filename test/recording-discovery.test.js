@@ -10,9 +10,11 @@ const ding = {
     visualizations: { cloud_media_visualization: { media: [{ file_type: 'VIDEO', url: dingUrl }] } }
 }
 const readyWithoutVideo = { event_id: 'synthetic-motion', recording_status: 'ready' }
+const motionUrl = 'https://recording.example.invalid/motion.mp4'
 const readyWithVideo = {
     ...ding,
-    event_id: 'second-motion'
+    event_id: 'second-motion',
+    visualizations: { cloud_media_visualization: { media: [{ file_type: 'VIDEO', url: motionUrl }] } }
 }
 
 for (const [label, motion, dings, expected] of [
@@ -99,4 +101,76 @@ test('on-demand playback without an initial URL publishes failed instead of rema
     await startup
     assert.deepEqual(statuses, ['activating', 'failed'])
     assert.equal(camera.data.stream.event.session, false)
+})
+
+test('a late Motion lookup cannot overwrite a newer Motion selection after selecting Ding', async () => {
+    const firstMotion = Promise.withResolvers()
+    const publishedUrls = []
+    let motionRequests = 0
+    const camera = Object.assign(Object.create(Camera.prototype), {
+        entity: { event_select: { options: ['Motion 1', 'Ding 1'] } },
+        data: {
+            stream: { event: {} },
+            event_select: { state: 'Motion 1', recordingUrlExpire: 0 }
+        },
+        async getDeviceHistory({ event_types }) {
+            if (event_types === 'ding') return { items: [ding] }
+            return { items: ++motionRequests === 1 ? await firstMotion.promise : [readyWithoutVideo] }
+        },
+        debug() {},
+        updateDeviceState() {},
+        publishEventSelectState() { publishedUrls.push(this.data.event_select.recordingUrl) }
+    })
+
+    const stale = camera.setEventSelect('Motion 1')
+    await camera.setEventSelect('Ding 1')
+    assert.equal(camera.data.event_select.recordingUrl, dingUrl)
+    await camera.setEventSelect('Motion 1')
+    assert.equal(camera.data.event_select.recordingUrl, '<Recording Not Found>')
+
+    firstMotion.resolve([readyWithVideo])
+    await stale
+    assert.equal(camera.data.event_select.state, 'Motion 1')
+    assert.equal(camera.data.event_select.recordingUrl, '<Recording Not Found>')
+    assert.equal(camera.data.event_select.eventId, '0')
+    assert.deepEqual(publishedUrls, [dingUrl, '<Recording Not Found>'])
+})
+
+test('a late transcoding response cannot publish progress for an old lookup of the same selection', async t => {
+    const firstTranscode = Promise.withResolvers()
+    const transcodingStarted = Promise.withResolvers()
+    const publishedUrls = []
+    t.mock.method(utils, 'sleep', async () => {})
+    let motionRequests = 0
+    const camera = Object.assign(Object.create(Camera.prototype), {
+        device: {
+            restClient: {
+                async request({ method }) {
+                    if (method === 'GET') return { status: 'done', result_url: motionUrl }
+                    transcodingStarted.resolve()
+                    return firstTranscode.promise
+                }
+            }
+        },
+        entity: { event_select: { options: ['Motion 1 (Transcoded)', 'Ding 1'] } },
+        data: {
+            stream: { event: {} },
+            event_select: { state: 'Motion 1 (Transcoded)', recordingUrlExpire: 0 }
+        },
+        async getDeviceHistory({ event_types }) {
+            if (event_types === 'ding') return { items: [ding] }
+            return { items: ++motionRequests === 1 ? [readyWithVideo] : [] }
+        },
+        debug() {},
+        updateDeviceState() {},
+        publishEventSelectState() { publishedUrls.push(this.data.event_select.recordingUrl) }
+    })
+
+    const stale = camera.setEventSelect('Motion 1 (Transcoded)')
+    await transcodingStarted.promise
+    await camera.setEventSelect('Ding 1')
+    await camera.setEventSelect('Motion 1 (Transcoded)')
+    firstTranscode.resolve({ status: 'pending' })
+    await stale
+    assert.deepEqual(publishedUrls, [dingUrl, '<Recording Not Found>'])
 })
