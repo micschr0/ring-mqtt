@@ -353,19 +353,6 @@ export default class Camera extends RingPolledDevice {
             this.data.motion.last_ding_time = lastMotionDate ? utils.getISOTime(lastMotionDate) : ''
             this.data.motion.is_person = Boolean(lastMotionEvent?.cv?.person_detected)
             this.data.motion.latestEventId = lastMotionEvent.event_id
-
-            // Try to get URL for most recent motion event, if it fails, assume there's no subscription
-            let recordingUrl = false
-            const recordingEvent = this.data.motion.events.find(e => e.recording_status === 'ready')
-            if (recordingEvent && Array.isArray(recordingEvent.visualizations?.cloud_media_visualization?.media)) {
-                recordingUrl = (recordingEvent.visualizations.cloud_media_visualization.media.find(e => e.file_type === 'VIDEO'))?.url
-            }
-
-            if (!recordingUrl) {
-                this.debug('Could not retrieve recording URL for any motion event, assuming no Ring Protect subscription')
-                delete this.entity.event_stream
-                delete this.entity.event_select
-            }
         } else {
             this.debug('Unable to retrieve most recent motion event for this camera')
         }
