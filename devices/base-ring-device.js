@@ -9,6 +9,9 @@ export default class RingDevice {
         this.deviceId = apiType === 'socket' ? deviceInfo.device.id : deviceInfo.device.data.device_id
         this.locationId = apiType === 'socket' ? deviceInfo.device.location.locationId : deviceInfo.device.data.location_id
         this.availabilityState = 'unpublished'
+        // Entity topics are generated during discovery, so anything that publishes device
+        // state must wait for this to flip true or it can emit an undefined topic
+        this.discoveryPublished = false
         this.entity = {}
         this.isOnline = () => {
             return this.availabilityState === 'online' ? true : false
@@ -30,8 +33,15 @@ export default class RingDevice {
         }
 
         if (primaryAttribute !== 'disable') {
-            this.initAttributeEntities(primaryAttribute)
+            this.attributeEntitiesReady = Promise.resolve()
+                .then(() => this.initAttributeEntities(primaryAttribute))
+                .catch(err => {
+                    this.debug(err)
+                    this.debug('Could not initialize optional attribute entities')
+                })
             this.schedulePublishAttributes()
+        } else {
+            this.attributeEntitiesReady = Promise.resolve()
         }
     }
 
@@ -43,6 +53,9 @@ export default class RingDevice {
         const debugMsg = (this.availabilityState === 'unpublished') ? 'Publishing new ' : 'Republishing existing '
         this.debug(debugMsg+'device id: '+this.deviceId, 'disc')
 
+        await this.attributeEntitiesReady
+
+        const currentTopics = new Set()
         Object.keys(this.entity).forEach(entityKey => {
             const entity = this.entity[entityKey]
             const entityTopic = `${this.deviceTopic}/${entityKey}`
@@ -164,14 +177,22 @@ export default class RingDevice {
             }
 
             const configTopic = `homeassistant/${entity.component}/${this.locationId}/${this.deviceId}_${entityKey}/config`
-            this.debug(`HASS config topic: ${configTopic}`, 'disc')
-            this.debug(discoveryMessage, 'disc')
+            currentTopics.add(configTopic)
+            if (!this.entity[entityKey].hasOwnProperty('published')) {
+                this.debug(`HASS config topic: ${configTopic}`, 'disc')
+                // Don't write the alarm disarm code to the debug log
+                this.debug(discoveryMessage.hasOwnProperty('code') ? { ...discoveryMessage, code: '********' } : discoveryMessage, 'disc')
+            }
             this.mqttPublish(configTopic, JSON.stringify(discoveryMessage), false)
 
-            // On first publish store generated topics in entities object and subscribe to command/debug topics
-            if (!this.entity[entityKey].hasOwnProperty('published')) {
-                this.entity[entityKey].published = true
-                Object.keys(discoveryMessage).filter(property => property.match('topic')).forEach(topic => {
+            // Record all published topics and, on first publish, store generated topics in entities object and subscribe to command topics
+            const isFirstPublish = !this.entity[entityKey].hasOwnProperty('published')
+            this.entity[entityKey].published = true
+            Object.keys(discoveryMessage).filter(property => property.match('topic')).forEach(topic => {
+                if (!topic.match('command_topic')) {
+                    currentTopics.add(discoveryMessage[topic])
+                }
+                if (isFirstPublish) {
                     this.entity[entityKey][topic] = discoveryMessage[topic]
                     if (topic.match('command_topic')) {
                         utils.event.emit('mqtt_subscribe', discoveryMessage[topic])
@@ -182,24 +203,22 @@ export default class RingDevice {
                                 this.debug(`Received invalid or null value to command topic ${command}`)
                             }
                         })
-
-                        // Entity uses internal MQTT broker for inter-process communications
-                        if (this.entity[entityKey]?.ipc) {
-                            const debugTopic = discoveryMessage[topic].split('/').slice(0,-1).join('/')+'/debug'
-                            utils.event.emit('mqtt_ipc_subscribe', discoveryMessage[topic])
-                            utils.event.emit('mqtt_ipc_subscribe', debugTopic)
-                            utils.event.on(debugTopic, (command, message) => {
-                                if (message) {
-                                    this.debug(message, 'rtsp')
-                                } else {
-                                    this.debug(`Received invalid or null value to debug log topic ${command}`)
-                                }
-                            })
-                        }
                     }
-                })
-            }
+                }
+            })
         })
+
+        // Remove any previously published discovery and state topics for entities that no longer exist on this device
+        const previousTopics = state.getDeviceDiscoveryTopics(this.deviceId)
+        for (const oldTopic of previousTopics) {
+            if (!currentTopics.has(oldTopic)) {
+                this.debug(`Removing stale MQTT topic: ${oldTopic}`, 'disc')
+                this.mqttPublish(oldTopic, '', false)
+            }
+        }
+        state.setDeviceDiscoveryTopics(this.deviceId, [...currentTopics])
+
+        this.discoveryPublished = true
     }
 
     // Refresh device info attributes on a sechedule
@@ -230,11 +249,19 @@ export default class RingDevice {
     }
 
     // Publish state messages with debug
-    mqttPublish(topic, message, debugType, maskedMessage) {
+    mqttPublish(topic, message, debugType, maskedMessage, retain = true) {
+        // Entity topics don't exist until discovery has been published for this device, so a
+        // state publish arriving before that carries an undefined topic.  Drop it here since
+        // the MQTT client throws on any topic which isn't a valid string.
+        if (typeof topic !== 'string' || !topic) {
+            this.debug(chalk.yellow(`Ignoring message published to invalid topic${this.discoveryPublished ? '' : ' (device has not completed discovery)'}`))
+            return
+        }
+
         if (debugType !== false) {
             this.debug(chalk.blue(`${topic} `)+chalk.cyan(`${maskedMessage ? maskedMessage : message}`), debugType)
         }
-        utils.event.emit('mqtt_publish', topic, message)
+        utils.event.emit('mqtt_publish', topic, message, retain)
     }
 
     // Gets all saved state data for device

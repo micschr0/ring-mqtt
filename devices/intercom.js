@@ -1,6 +1,6 @@
 import RingPolledDevice from './base-polled-device.js'
 
-export default class Lock extends RingPolledDevice {
+export default class Intercom extends RingPolledDevice {
     constructor(deviceInfo) {
         super(deviceInfo, 'intercom')
         this.deviceData.mdl = 'Intercom'
@@ -25,7 +25,6 @@ export default class Lock extends RingPolledDevice {
             },
             ding: {
                 component: 'binary_sensor',
-                attributes: true,
                 icon: 'mdi:doorbell'
             },
             info: {
@@ -145,25 +144,6 @@ export default class Lock extends RingPolledDevice {
         }, 5000)
     }
 
-    async getHealth() {
-        try {
-            const response = await this.device.restClient.request({
-                url: this.device.doorbotUrl('health')
-            })
-
-            if (response.hasOwnProperty('device_health')) {
-                return response.device_health
-            } else {
-                this.debug('Failed to parse response from device health query')
-                this.debug(JSON.stringify(response))
-            }
-        } catch(error) {
-            this.debug('Failed to retrieve health data for Intercom')
-            this.debug(error)
-        }
-        return false
-    }
-
     // Process messages from MQTT command topic
     processCommand(command, message) {
         switch (command) {
@@ -182,7 +162,7 @@ export default class Lock extends RingPolledDevice {
             case 'lock':
                 if (this.data.lock.state === 'UNLOCKED') {
                     this.debug('Received lock door command, setting locked state')
-                    this.data.lock.state === 'LOCKED'
+                    this.data.lock.state = 'LOCKED'
                     this.publishLockState()
                 } else {
                     this.debug('Received lock door command, but door is already locked')

@@ -2,5 +2,3 @@
 * text=auto
 *.sh text eol=lf
 *.js text eol=lf
-# Unified diff context lines prefix Go indentation with a space.
-scripts/go2rtc-rtsp.patch text eol=lf whitespace=-space-before-tab

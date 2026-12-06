@@ -1,12 +1,16 @@
-FROM --platform=$BUILDPLATFORM golang:1.27.4-bookworm@sha256:ce59b41415e2524ae99926fe1f37ce48ba8c194dcbd2a56a65436cdcefa2bd34 AS go2rtc-build
-WORKDIR /src
-COPY scripts/build-go2rtc.sh scripts/go2rtc-main.go scripts/go2rtc-rtsp.patch ./
+# Build the Go stream helper, which terminates the Ring WebRTC session and feeds
+# RTP to ffmpeg. Cross compiled from the build host rather than emulated, since
+# building under QEMU for arm is extremely slow.
+FROM --platform=$BUILDPLATFORM golang:1.27.4-bookworm@sha256:ce59b41415e2524ae99926fe1f37ce48ba8c194dcbd2a56a65436cdcefa2bd34 AS gobuilder
 ARG TARGETARCH
-ARG TARGETVARIANT
-RUN if [ "$TARGETARCH" = arm ]; then export GOARM="${TARGETVARIANT#v}"; fi && \
-    GOOS=linux GOARCH="$TARGETARCH" sh ./build-go2rtc.sh /usr/local/bin/go2rtc
+WORKDIR /src
+COPY ringstream/go.mod ringstream/go.sum ./
+RUN go mod download
+COPY ringstream/ ./
+RUN CGO_ENABLED=0 GOOS=linux GOARCH="${TARGETARCH}" \
+    go build -trimpath -ldflags "-s -w" -o /out/ringstream .
 
-FROM node:jod-alpine
+FROM node:krypton-alpine
 
 ENV LANG="C.UTF-8" \
     PS1="$(whoami)@$(hostname):$(pwd)$ " \
@@ -17,18 +21,15 @@ ENV LANG="C.UTF-8" \
     TERM="xterm-256color"
 
 COPY . /app/ring-mqtt
-COPY --from=go2rtc-build /usr/local/bin/go2rtc /usr/local/bin/go2rtc
-COPY --from=go2rtc-build /usr/local/bin/go2rtc.LICENSE /usr/local/bin/go2rtc.LICENSE
-RUN S6_VERSION="v3.2.2.0" && \
-    BASHIO_VERSION="v0.17.5" && \
+COPY --from=gobuilder /out/ringstream /app/ring-mqtt/ringstream/ringstream
+RUN S6_VERSION="v3.2.3.2" && \
+    BASHIO_VERSION="v0.19.0" && \
     APK_ARCH="$(apk --print-arch)" && \
-    apk add --no-cache tar xz git bash curl ffmpeg jq tzdata mosquitto-clients && \
+    apk add --no-cache tar xz git bash curl jq ffmpeg tzdata && \
     curl -L -s "https://github.com/just-containers/s6-overlay/releases/download/${S6_VERSION}/s6-overlay-noarch.tar.xz" | tar -Jxpf - -C / && \
     case "${APK_ARCH}" in \
-        aarch64|armhf|x86_64) \
+        aarch64|x86_64) \
             curl -L -s "https://github.com/just-containers/s6-overlay/releases/download/${S6_VERSION}/s6-overlay-${APK_ARCH}.tar.xz" | tar Jxpf - -C / ;; \
-        armv7) \
-            curl -L -s "https://github.com/just-containers/s6-overlay/releases/download/${S6_VERSION}/s6-overlay-arm.tar.xz" | tar Jxpf - -C / ;; \
         *) \
             echo >&2 "ERROR: Unsupported architecture '$APK_ARCH'" \
             exit 1;; \
@@ -46,12 +47,13 @@ RUN S6_VERSION="v3.2.2.0" && \
     mv /tmp/bashio/lib /usr/lib/bashio && \
     ln -s /usr/lib/bashio/bashio /usr/bin/bashio && \
     chmod +x /app/ring-mqtt/scripts/*.sh && \
+    chmod +x /app/ring-mqtt/ringstream/ringstream && \
     mkdir /data && \
     chmod 777 /data /app /run && \
     cd /app/ring-mqtt && \
     chmod +x ring-mqtt.js && \
     chmod +x init-ring-mqtt.js && \
-    npm install && \
+    npm ci --omit=dev && \
     rm -Rf /root/.npm && \
     rm -f -r /tmp/*
 ENTRYPOINT [ "/init" ]

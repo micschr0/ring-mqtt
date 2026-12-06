@@ -7,7 +7,6 @@ import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import test from 'node:test'
-import { defaultFfmpegPath } from '@homebridge/camera-utils'
 import { mqttOptions } from '../lib/mqtt-options.js'
 
 process.env.RUNMODE = 'standard'
@@ -16,11 +15,10 @@ const { default: config } = await import('../lib/config.js')
 const { default: state } = await import('../lib/state.js')
 const { default: utils } = await import('../lib/utils.js')
 const { default: webService, ingressAdmin, WebService } = await import('../lib/web-service.js')
-const { streamPublishTarget } = await import('../devices/camera.js')
 await config.ready
 
 test('the Ring push receiver decodes a fragmented notification and decrypts it', t => {
-    const ringRequire = createRequire(import.meta.resolve('ring-client-api'))
+    const ringRequire = createRequire(import.meta.url)
     const receiver = ringRequire.resolve('@eneris/push-receiver')
     const receiverRequire = createRequire(receiver)
     const decrypt = receiverRequire('./utils/decrypt.js').default
@@ -140,7 +138,7 @@ test('Ring reauth and outage recovery use the current OAuth token and hardware I
     const fetchLocally = globalThis.fetch
     t.mock.method(globalThis, 'fetch', async (url, { body, headers }) => {
         if (url === 'https://oauth.ring.com/oauth/token') {
-            const token = JSON.parse(body).refresh_token
+            const token = new URLSearchParams(body).get('refresh_token')
             grants.push({ token, hardwareId: headers.hardware_id })
             if (token === 'renewed-legacy' && !grants.slice(0, -1).some(grant => grant.token === token)) {
                 oldRefreshStarted.resolve()
@@ -254,15 +252,8 @@ test('existing and rewritten Ring state stays private', async t => {
     assert.equal((await stat(state.file)).mode & 0o777, 0o600)
 })
 
-test('on-demand publishing uses the local stream control channel', () => {
-    const url = `rtsp://127.0.0.1:8554/${'f'.repeat(32)}`
-    assert.equal(streamPublishTarget(`ON-DEMAND ${url}`, 'ipc'), url)
-    assert.equal(streamPublishTarget(`ON-DEMAND ${url}`), undefined)
-})
-
 test('system FFmpeg encodes H.264, AAC and Opus with the streaming encoders', () => {
-    assert.equal(defaultFfmpegPath, 'ffmpeg')
-    const result = spawnSync(defaultFfmpegPath, [
+    const result = spawnSync('ffmpeg', [
         '-v', 'error', '-f', 'lavfi', '-i', 'testsrc2=size=128x96:rate=10',
         '-f', 'lavfi', '-i', 'sine=sample_rate=48000',
         '-t', '0.2', '-map', '0:v', '-map', '1:a', '-map', '1:a',

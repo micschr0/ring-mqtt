@@ -5,8 +5,7 @@ import { fileURLToPath } from 'url'
 import { readFile } from 'fs/promises'
 import writeFileAtomic from 'write-file-atomic'
 import { createHash, randomBytes } from 'crypto'
-import { RingRestClient } from 'ring-client-api/rest-client'
-import { requestInput } from 'ring-client-api/util'
+import { RingRestClient, requestInput } from './lib/ring-client/index.js'
 
 async function getRefreshToken(systemId) {
     let generatedToken

@@ -1,8 +1,6 @@
 import assert from 'node:assert/strict'
 import { EventEmitter } from 'node:events'
-import net from 'node:net'
 import test from 'node:test'
-import { Aedes } from 'aedes'
 import Camera from '../devices/camera.js'
 import utils from '../lib/utils.js'
 
@@ -38,8 +36,6 @@ test('camera info publishes an RTSP address without credentials', async t => {
     const events = utils.event
     utils.event = new EventEmitter()
     t.after(() => { utils.event = events })
-    t.mock.method(Aedes, 'createBroker', async () => ({ handle() {} }))
-    t.mock.method(net, 'createServer', () => ({ listen() {} }))
     const { default: mqtt } = await import('../lib/mqtt.js')
     const published = t.mock.fn()
     mqtt.client = { publish: published }
@@ -122,24 +118,15 @@ test('selecting a ready event without a URL clears the previous clip and ID', as
     assert.equal(camera.data.event_select.eventId, '0')
 })
 
-test('on-demand playback without an initial URL publishes failed instead of remaining activating', async () => {
-    const statuses = []
-    let startup
+test('ringstream receives an error instead of an unavailable clip', async () => {
     const camera = Object.assign(Object.create(Camera.prototype), {
-        data: {
-            stream: { event: { status: 'inactive', session: false } },
-            event_select: { state: 'Ding 1', recordingUrl: null }
-        },
-        debug() {},
-        publishStreamState() { statuses.push(this.data.stream.event.status) },
-        startEventStream(target) { startup = Camera.prototype.startEventStream.call(this, target) }
+        data: { event_select: { state: 'Ding 1' } },
+        getDeviceHistory: async () => ({ items: [] }),
+        debug() {}
     })
-
-    camera.setEventStreamState(`ON-DEMAND rtsp://127.0.0.1:8554/${'a'.repeat(32)}`, 'ipc')
-    assert.ok(startup)
-    await startup
-    assert.deepEqual(statuses, ['activating', 'failed'])
-    assert.equal(camera.data.stream.event.session, false)
+    const result = await camera.getEventRecording()
+    assert.match(result.error, /No recording available/)
+    assert.equal(result.recordingUrl, undefined)
 })
 
 test('a late Motion lookup cannot overwrite a newer Motion selection after selecting Ding', async () => {

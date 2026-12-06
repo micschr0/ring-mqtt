@@ -26,7 +26,7 @@ test('2FA reports storage failure and only succeeds once fresh state can read th
     const localFetch = globalThis.fetch
     t.mock.method(globalThis, 'fetch', async (url, { body }) => {
         if (url === 'https://oauth.ring.com/oauth/token') {
-            const token = JSON.parse(body).refresh_token
+            const token = new URLSearchParams(body).get('refresh_token')
             return Response.json({ access_token: 'synthetic-access', refresh_token: `${token}-rotated` })
         }
         if (url === 'https://api.ring.com/clients_api/profile') return Response.json({ profile: { id: 1 } })
@@ -85,10 +85,12 @@ test('a queued device snapshot keeps the new refresh token', async t => {
     saved.file = join(directory, 'ring-state.json')
     saved.data.ring_token = 'synthetic-old'
     const tokenWrite = saved.updateToken('synthetic-new')
+    saved.data.discoveryTopics['123'] = ['homeassistant/test/config']
     saved.data.devices['123'] = { snapshot: 30 }
     await Promise.all([tokenWrite, saved.saveStateFile()])
     const onDisk = JSON.parse(await readFile(saved.file, 'utf8'))
     assert.equal(onDisk.ring_token, 'synthetic-new')
+    assert.deepEqual(onDisk.discoveryTopics, { '123': ['homeassistant/test/config'] })
     assert.deepEqual(onDisk.devices, { '123': { snapshot: 30 } })
 })
 
@@ -113,7 +115,7 @@ test('a cold-start retry uses the rotated token after state storage recovers', a
     const grants = []
     t.mock.method(globalThis, 'fetch', async (url, { body }) => {
         if (url === 'https://oauth.ring.com/oauth/token') {
-            const token = JSON.parse(body).refresh_token
+            const token = new URLSearchParams(body).get('refresh_token')
             grants.push(token)
             if (grants.length === 1 && token === 'synthetic-old') {
                 return Response.json({ access_token: 'synthetic-access', refresh_token: 'synthetic-rotated' })

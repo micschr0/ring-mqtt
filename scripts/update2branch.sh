@@ -21,26 +21,26 @@ else
     # Branch has already been initialized, run any post-update command here
     echo "The ring-mqtt-${BRANCH} branch has been updated."
 
-    APK_ARCH="$(apk --print-arch)"
-    GO2RTC_VERSION="v1.9.14"
-    case "${APK_ARCH}" in
-        x86_64)
-            GO2RTC_ARCH="amd64"
-            ;;
-        aarch64)
-            GO2RTC_ARCH="arm64"
-            ;;
-        armv7|armhf)
-            GO2RTC_ARCH="arm"
-            ;;
-        *)
-            echo >&2 "ERROR: Unsupported architecture '$APK_ARCH'"
-            exit 1
-            ;;
-    esac
-    rm -f /usr/local/bin/go2rtc
-    curl -L -s -o /usr/local/bin/go2rtc "https://github.com/AlexxIT/go2rtc/releases/download/${GO2RTC_VERSION}/go2rtc_linux_${GO2RTC_ARCH}"
-    chmod +x /usr/local/bin/go2rtc
+    HELPER_DIR="/app/ring-mqtt-${BRANCH}/ringstream"
+    if [ -x "/app/ring-mqtt/ringstream/ringstream" ] && \
+       diff -qr -x ringstream "/app/ring-mqtt/ringstream" "${HELPER_DIR}" > /dev/null 2>&1; then
+        cp -f "/app/ring-mqtt/ringstream/ringstream" "${HELPER_DIR}/ringstream"
+        chmod +x "${HELPER_DIR}/ringstream"
+    else
+        echo "Building stream helper from source, please wait..."
+        apk add --no-cache --virtual .build-deps go > /dev/null 2>&1
+        if ( cd "${HELPER_DIR}" && CGO_ENABLED=0 go build -trimpath -ldflags "-s -w" -o ringstream . ); then
+            chmod +x "${HELPER_DIR}/ringstream"
+        elif [ -x "/app/ring-mqtt/ringstream/ringstream" ]; then
+            echo "WARN: Failed to build stream helper, falling back to the one shipped in the image."
+            cp -f "/app/ring-mqtt/ringstream/ringstream" "${HELPER_DIR}/ringstream"
+            chmod +x "${HELPER_DIR}/ringstream"
+        else
+            echo >&2 "ERROR: Failed to build stream helper and no fallback binary available"
+        fi
+        apk del --no-cache .build-deps > /dev/null 2>&1
+        rm -rf /app/go /app/.cache
+    fi
 
     cp -f "/app/ring-mqtt-${BRANCH}/init/s6/services.d/ring-mqtt/run" /etc/services.d/ring-mqtt/run
     chmod +x /etc/services.d/ring-mqtt/run

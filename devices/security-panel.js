@@ -1,5 +1,5 @@
 import RingSocketDevice from './base-socket-device.js'
-import { allAlarmStates } from 'ring-client-api'
+import { allAlarmStates } from '../lib/ring-client/index.js'
 import utils from '../lib/utils.js'
 import state from '../lib/state.js'
 
@@ -14,14 +14,14 @@ export default class SecurityPanel extends RingSocketDevice {
         this.data = {
             publishedState: this.ringModeToMqttState(),
             attributes: {
-                alarmClearedBy: '',
-                alarmClearedTime: '',
+                alarmClearedBy: null,
+                alarmClearedTime: null,
                 entrySecondsLeft: 0,
                 exitSecondsLeft: 0,
-                lastArmedBy: 'Unknown',
-                lastArmedTime: '',
-                lastDisarmedBy: 'Unknown',
-                lastDisarmedTime: '',
+                lastArmedBy: null,
+                lastArmedTime: null,
+                lastDisarmedBy: null,
+                lastDisarmedTime: null,
                 targetState: this.ringModeToMqttState(this.device.data.mode),
             }
         }
@@ -114,7 +114,7 @@ export default class SecurityPanel extends RingSocketDevice {
             ).length > 0
         )
         if (armEvents.length > 0) {
-            this.updateAlarmAttributes(armEvents[0], 'Armed')
+            this.updateAlarmAttributes(armEvents[0], 'lastArmed')
         }
 
         const disarmEvents = alarmEvents.filter(e =>
@@ -124,7 +124,7 @@ export default class SecurityPanel extends RingSocketDevice {
             ).length > 0
         )
         if (disarmEvents.length > 0) {
-            this.updateAlarmAttributes(disarmEvents[0], 'Disarmed')
+            this.updateAlarmAttributes(disarmEvents[0], 'lastDisarmed')
         }
     }
 
@@ -147,10 +147,10 @@ export default class SecurityPanel extends RingSocketDevice {
             }
         }
 
-        this.data.attributes[`${attrPrefix}By`] = initiatingUser
+        this.data.attributes[`${attrPrefix}By`] = initiatingUser || null
         this.data.attributes[`${attrPrefix}Time`] = message?.context?.eventOccurredTsMs
             ? new Date(message.context.eventOccurredTsMs).toISOString()
-            : new Date(now).toISOString()
+            : new Date().toISOString()
     }
 
     async processAlarmMode(message) {

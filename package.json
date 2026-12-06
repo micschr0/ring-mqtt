@@ -1,36 +1,31 @@
 {
   "name": "ring-mqtt",
-  "version": "5.9.3",
+  "version": "6.0.0",
   "type": "module",
   "description": "Ring Devices via MQTT",
   "main": "ring-mqtt.js",
   "dependencies": {
-    "@homebridge/camera-utils": "file:vendor/camera-utils",
-    "aedes": "^1.0.0",
-    "body-parser": "^2.2.2",
+    "@eneris/push-receiver": "4.4.0",
+    "body-parser": "^2.4.0",
     "chalk": "^6.0.1",
-    "date-fns": "^4.1.0",
+    "date-fns": "^4.4.0",
     "debug": "^4.4.3",
-    "express": "^5.2.1",
+    "express": "^5.3.0",
     "is-online": "^12.0.2",
     "js-yaml": "^5.5.0",
+    "json-bigint": "^1.0.0",
     "minimist": "^1.2.8",
-    "mqtt": "^5.15.0",
-    "ring-client-api": "14.3.0",
+    "mqtt": "^5.16.1",
     "rxjs": "^7.8.2",
-    "werift": "^0.29.3",
-    "write-file-atomic": "^8.0.0"
-  },
-  "overrides": {
-    "@homebridge/camera-utils": "$@homebridge/camera-utils",
-    "ring-client-api": {
-      "@eneris/push-receiver": "4.4.0"
-    }
+    "undici": "^8.12.4",
+    "write-file-atomic": "^8.0.0",
+    "ws": "^8.22.2"
   },
   "devDependencies": {
-    "@eslint/js": "^9.39.1",
-    "eslint": "^9.39.1",
-    "globals": "^16.5.0"
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.13.0",
+    "globals": "^17.13.0",
+    "aedes": "1.2.0"
   },
   "scripts": {
     "test": "node --test",
