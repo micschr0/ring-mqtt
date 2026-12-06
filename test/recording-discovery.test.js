@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict'
+import { EventEmitter } from 'node:events'
+import net from 'node:net'
 import test from 'node:test'
+import { Aedes } from 'aedes'
 import Camera from '../devices/camera.js'
 import utils from '../lib/utils.js'
 
@@ -17,7 +20,7 @@ const readyWithVideo = {
     visualizations: { cloud_media_visualization: { media: [{ file_type: 'VIDEO', url: motionUrl }] } }
 }
 
-test('camera discovery encodes the RTSP credentials as separate URL fields', async t => {
+test('camera info publishes an RTSP address without credentials', async t => {
     const username = 'viewer@site/path'
     const password = '${RTSP_TEST_PASSWORD}:?#@%2F'
     t.mock.method(utils, 'config', () => ({ livestream_user: username, livestream_pass: password }))
@@ -25,17 +28,32 @@ test('camera discovery encodes the RTSP credentials as separate URL fields', asy
     const camera = Object.assign(Object.create(Camera.prototype), {
         deviceId: '123',
         device: { isDoorbot: false, name: 'Test Camera', getHealth: async () => null },
+        entity: { info: { state_topic: 'ring/site/camera/123/info/state' } },
         data: { motion: { events: [] }, stream: { live: {} } },
         getDeviceHistory: async () => ({ items: [] }),
         debug() {}
     })
 
     await camera.initAttributeEntities()
-    const source = new URL(camera.data.stream.live.streamSource)
-    assert.equal(source.host, 'camera.example.invalid:8554')
-    assert.equal(source.pathname, '/123_live')
-    assert.equal(decodeURIComponent(source.username), username)
-    assert.equal(decodeURIComponent(source.password), password)
+    const events = utils.event
+    utils.event = new EventEmitter()
+    t.after(() => { utils.event = events })
+    t.mock.method(Aedes, 'createBroker', async () => ({ handle() {} }))
+    t.mock.method(net, 'createServer', () => ({ listen() {} }))
+    const { default: mqtt } = await import('../lib/mqtt.js')
+    const published = t.mock.fn()
+    mqtt.client = { publish: published }
+    await camera.publishAttributes()
+
+    assert.equal(published.mock.callCount(), 1)
+    const [topic, payload, options] = published.mock.calls[0].arguments
+    assert.equal(topic, camera.entity.info.state_topic)
+    assert.equal(options.retain ?? false, false)
+    assert.equal(JSON.parse(payload).stream_Source, 'rtsp://camera.example.invalid:8554/123_live')
+    for (const secret of [username, password]) {
+        assert.ok(!payload.includes(secret))
+        assert.ok(!payload.includes(encodeURIComponent(secret)))
+    }
 })
 
 for (const [label, motion, dings, expected] of [

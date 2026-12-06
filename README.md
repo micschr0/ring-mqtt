@@ -10,6 +10,10 @@ Network RTSP playback requires both `livestream_user` and `livestream_pass` and 
 
 The build produces two files. Standalone and Greenfield packages must install both `go2rtc` and `go2rtc.LICENSE` together (the fork image installs both in `/usr/local/bin`). The notice is copied byte-for-byte from [go2rtc `v1.10.0`](https://github.com/AlexxIT/go2rtc/blob/e220416fd477324be6d4e85491b1b2903a8bf4ee/LICENSE); its SHA-256 is `b0dcf4855af5a72b4dfbd9117c207b330f4cc35658576a0b5351d6e2becac546`.
 
+The camera's MQTT `stream_Source` attribute contains the RTSP address without credentials. For Home Assistant, set up Generic Camera manually: use that address as the stream source and enter `livestream_user` and `livestream_pass` in the separate username and password fields. Clients that previously used `stream_Source` as an authenticated URL must now supply credentials separately. If an earlier version published your credentials, rotate them: republishing cannot remove copies already saved by subscribers or in backups.
+
+The fork's `main` branch and test add-on `2026.12.6` publish camera info without MQTT retain. If you previously used a build that retained camera info (such as the `dev` branch), stop that build and clear each affected retained camera `info/state` topic once by publishing a retained empty payload to that exact topic. Then start the updated build.
+
 To check the actual media server without Ring or Home Assistant, set `GO2RTC_BIN` to the built executable and run `node --test test/go2rtc-{startup,rtsp}.test.js` under Node 24. The RTSP test needs FFmpeg and a non-loopback local IPv4 interface. It exercises authenticated live and event playback with synthetic audio/video and verifies that the reader cannot publish.
 
 MQTT service credentials are consumed at discovery and are not passed to the camera worker, go2rtc or FFmpeg. This limits environment inheritance; the worker still shares the application's process, and local processes with access to private configuration files remain trusted.

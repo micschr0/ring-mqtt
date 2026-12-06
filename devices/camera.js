@@ -397,11 +397,7 @@ export default class Camera extends RingPolledDevice {
 
         // Set some helper attributes for streaming
         this.data.stream.live.stillImageURL = `https://${stillImageUrlBase}:8123{{ states.camera.${this.device.name.toLowerCase().replace(" ","_")}_snapshot.attributes.entity_picture }}`
-        const { livestream_user, livestream_pass } = utils.config()
-        const userInfo = livestream_user && livestream_pass
-            ? `${encodeURIComponent(livestream_user)}:${encodeURIComponent(livestream_pass)}@`
-            : ''
-        this.data.stream.live.streamSource = `rtsp://${userInfo}${streamSourceUrlBase}:8554/${this.deviceId}_live`
+        this.data.stream.live.streamSource = `rtsp://${streamSourceUrlBase}:8554/${this.deviceId}_live`
     }
 
     updateSnapshotMode() {

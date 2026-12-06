@@ -53,11 +53,11 @@ exec ffmpeg -hide_banner -loglevel error -re -f lavfi -i color=size=160x96:rate=
         closed.then(() => reject(new Error('go2rtc exited before starting RTSP')), reject)
     })
 
-    async function publishStatus(method, authorization) {
+    async function requestStatus(method, path, authorization = '') {
         const socket = connect({ host, port })
         try {
             await once(socket, 'connect')
-            socket.write(`${method} rtsp://${host}:${port}/role-check RTSP/1.0\r\nCSeq: 1\r\n${authorization}\r\n`)
+            socket.write(`${method} rtsp://${host}:${port}/${path} RTSP/1.0\r\nCSeq: 1\r\n${authorization}\r\n`)
             const [response] = await once(socket, 'data', { signal: AbortSignal.timeout(2000) })
             return response.toString().split('\r\n')[0]
         } finally {
@@ -65,12 +65,13 @@ exec ffmpeg -hide_banner -loglevel error -re -f lavfi -i color=size=160x96:rate=
         }
     }
     const auth = `Authorization: Basic ${Buffer.from(`${username}:${password}`).toString('base64')}\r\n`
-    assert.equal(await publishStatus('RECORD', ''), 'RTSP/1.0 401 Unauthorized')
-    assert.equal(await publishStatus('RECORD', auth), 'RTSP/1.0 403 Forbidden')
-    assert.equal(await publishStatus('ANNOUNCE', auth), 'RTSP/1.0 403 Forbidden')
+    assert.equal(await requestStatus('RECORD', 'role-check'), 'RTSP/1.0 401 Unauthorized')
+    assert.equal(await requestStatus('RECORD', 'role-check', auth), 'RTSP/1.0 403 Forbidden')
+    assert.equal(await requestStatus('ANNOUNCE', 'role-check', auth), 'RTSP/1.0 403 Forbidden')
 
     const userInfo = `${encodeURIComponent(username)}:${encodeURIComponent(password)}`
     for (const stream of ['live', 'event']) {
+        assert.equal(await requestStatus('DESCRIBE', `123_${stream}`), 'RTSP/1.0 401 Unauthorized')
         const source = `rtsp://${userInfo}@${host}:${port}/123_${stream}`
         const { stdout } = await run('ffmpeg', [
             '-hide_banner', '-loglevel', 'error', '-rtsp_transport', 'tcp',
