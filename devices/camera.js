@@ -697,7 +697,7 @@ export default class Camera extends RingPolledDevice {
 
         if (Object.keys(attributes).length > 0) {
             this.mqttPublish(this.entity.info.state_topic, JSON.stringify(attributes), 'attr', '<camera_info>', false)
-            this.publishAttributeEntities(attributes)
+            this.publishAttributeEntities(attributes, false)
         }
     }
 
@@ -1277,8 +1277,8 @@ export default class Camera extends RingPolledDevice {
                 this.debug(blocked)
                 return { error: blocked }
             }
-            this.debug(error)
-            return { error: error.message ? error.message : 'Failed to acquire a signaling ticket' }
+            this.debug('Failed to acquire a signaling ticket')
+            return { error: 'Failed to acquire a signaling ticket' }
         }
     }
 

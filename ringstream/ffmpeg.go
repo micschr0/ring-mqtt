@@ -1,34 +1,14 @@
 package main
 
 import (
-	"bufio"
-	"bytes"
 	"fmt"
 	"log"
+	"os"
 	"os/exec"
-	"strings"
 	"time"
 
 	"github.com/pion/rtp"
 )
-
-// lineBreaks holds CR and LF. ffmpeg rewrites its progress line with a carriage
-// return rather than a newline, so a newline-only scanner holds every update
-// until the process exits and then emits the whole lot at once.
-var lineBreaks = string([]byte{13, 10})
-
-func scanLinesCR(data []byte, atEOF bool) (int, []byte, error) {
-	if atEOF && len(data) == 0 {
-		return 0, nil, nil
-	}
-	if i := bytes.IndexAny(data, lineBreaks); i >= 0 {
-		return i + 1, data[:i], nil
-	}
-	if atEOF {
-		return len(data), data, nil
-	}
-	return 0, nil, nil
-}
 
 // ffmpegRelay reproduces the pipeline ring-mqtt used before this helper: RTP is
 // sent to ffmpeg over loopback UDP with Ring's own SDP on stdin, and ffmpeg
@@ -39,6 +19,13 @@ type ffmpegRelay struct {
 	cmd   *exec.Cmd
 	video *udpTrack
 	audio *udpTrack
+}
+
+// FFmpeg needs the executable search path, not ringstream's reader credentials.
+func mediaCommand(executable string, args ...string) *exec.Cmd {
+	cmd := exec.Command(executable, args...)
+	cmd.Env = []string{"PATH=" + os.Getenv("PATH")}
+	return cmd
 }
 
 // startFfmpegListen runs ffmpeg waiting for an RTSP publish from this process
@@ -76,27 +63,12 @@ func startFfmpegListen(lg *log.Logger, ffmpegPath, publishURL string, usingOpus,
 		publishURL,
 	)
 
-	cmd := exec.Command(ffmpegPath, args...)
-	stderr, err := cmd.StderrPipe()
-	if err != nil {
-		return nil, "", fmt.Errorf("ffmpeg stderr: %w", err)
-	}
+	cmd := mediaCommand(ffmpegPath, args...)
 	if err := cmd.Start(); err != nil {
 		return nil, "", fmt.Errorf("start ffmpeg: %w", err)
 	}
 
-	go func() {
-		sc := bufio.NewScanner(stderr)
-		sc.Buffer(make([]byte, 0, 64*1024), 1024*1024)
-		sc.Split(scanLinesCR)
-		for sc.Scan() {
-			if line := strings.TrimSpace(sc.Text()); line != "" {
-				lg.Printf("ffmpeg: %s", line)
-			}
-		}
-	}()
-
-	lg.Printf("ffmpeg listening on %s, publishing to %s", listenURL, publishURL)
+	lg.Printf("ffmpeg listening on %s", listenURL)
 	return &ffmpegRelay{cmd: cmd}, listenURL, nil
 }
 
@@ -156,34 +128,17 @@ func startFfmpegRelay(lg *log.Logger, ffmpegPath, publishURL, answerSDP string, 
 		publishURL,
 	)
 
-	cmd := exec.Command(ffmpegPath, args...)
+	cmd := mediaCommand(ffmpegPath, args...)
 
 	stdin, err := cmd.StdinPipe()
 	if err != nil {
 		return nil, fmt.Errorf("ffmpeg stdin: %w", err)
-	}
-	stderr, err := cmd.StderrPipe()
-	if err != nil {
-		return nil, fmt.Errorf("ffmpeg stderr: %w", err)
 	}
 	if err := cmd.Start(); err != nil {
 		return nil, fmt.Errorf("start ffmpeg: %w", err)
 	}
 
 	relay := &ffmpegRelay{cmd: cmd}
-
-	go func() {
-		sc := bufio.NewScanner(stderr)
-		sc.Buffer(make([]byte, 0, 64*1024), 1024*1024)
-		sc.Split(scanLinesCR)
-		for sc.Scan() {
-			line := strings.TrimSpace(sc.Text())
-			if line == "" {
-				continue
-			}
-			lg.Printf("ffmpeg: %s", line)
-		}
-	}()
 
 	if _, err := stdin.Write([]byte(sdp)); err != nil {
 		_ = cmd.Process.Kill()
@@ -201,8 +156,8 @@ func startFfmpegRelay(lg *log.Logger, ffmpegPath, publishURL, answerSDP string, 
 		return nil, fmt.Errorf("dial audio port: %w", err)
 	}
 
-	lg.Printf("ffmpeg relay: video rtp/%d audio rtp/%d, publishing to %s",
-		videoPort, audioPort, publishURL)
+	lg.Printf("ffmpeg relay: video rtp/%d audio rtp/%d",
+		videoPort, audioPort)
 	return relay, nil
 }
 

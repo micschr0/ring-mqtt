@@ -50,6 +50,34 @@ test('camera info publishes an RTSP address without credentials', async t => {
         assert.ok(!payload.includes(secret))
         assert.ok(!payload.includes(encodeURIComponent(secret)))
     }
+    camera.discoveryPublished = true
+    camera.entity.snapshot = { topic: 'snapshot/image', json_attributes_topic: 'snapshot/attributes' }
+    camera.data.snapshot = { cache: Buffer.from('synthetic image') }
+    camera.entity.event_select = { state_topic: 'select/state', json_attributes_topic: 'select/attributes' }
+    camera.data.event_select = { state: 'Ding 1', recordingUrl: dingUrl }
+    camera.publishSnapshot()
+    camera.publishEventSelectState()
+    camera.mqttPublish('homeassistant/example/config', '{"name":"example"}', false)
+    camera.mqttPublish('homeassistant/old/config', '', false)
+    assert.deepEqual(published.mock.calls.slice(1).map(({ arguments: [topic, , options] }) => [topic, options.retain]), [
+        ['snapshot/image', false], ['snapshot/attributes', false],
+        ['select/state', true], ['select/attributes', false],
+        ['homeassistant/example/config', true], ['homeassistant/old/config', true]
+    ])
+})
+
+test('person recordings continue through the next page when motion history is incomplete', async () => {
+    const pages = []
+    const camera = Object.assign(Object.create(Camera.prototype), {
+        async getDeviceHistory(query) {
+            pages.push(query)
+            return query.pagination_key
+                ? { items: [{ ...ding, cv: { person_detected: true } }] }
+                : { items: [readyWithoutVideo], pagination_key: 'next==' }
+        }
+    })
+    assert.deepEqual((await camera.getRecordedEvents('person', 1)).map(event => event.event_id), [ding.event_id])
+    assert.deepEqual(pages, [{ event_types: 'motion', limit: 50 }, { pagination_key: 'next', event_types: 'motion', limit: 50 }])
 })
 
 for (const [label, motion, dings, expected] of [

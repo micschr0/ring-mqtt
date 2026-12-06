@@ -5,10 +5,15 @@ import (
 	"fmt"
 	"log"
 	"net"
+	"os"
 	"strings"
 	"sync/atomic"
 	"testing"
 	"time"
+
+	"github.com/bluenviron/gortsplib/v5"
+	"github.com/bluenviron/gortsplib/v5/pkg/base"
+	"github.com/bluenviron/gortsplib/v5/pkg/description"
 )
 
 // describe opens a raw RTSP connection and sends a DESCRIBE, returning the
@@ -34,6 +39,91 @@ func describe(t *testing.T, addr, path string) string {
 		t.Fatalf("read: %v", err)
 	}
 	return strings.SplitN(string(buf[:n]), "\r\n", 2)[0]
+}
+
+func TestReaderAndPublisherBoundaries(t *testing.T) {
+	addrs, err := net.InterfaceAddrs()
+	if err != nil {
+		t.Fatal(err)
+	}
+	var lan string
+	for _, addr := range addrs {
+		if ip, ok := addr.(*net.IPNet); ok && ip.IP.To4() != nil && !ip.IP.IsLoopback() {
+			lan = ip.IP.String()
+			break
+		}
+	}
+	if lan == "" {
+		t.Fatal("test requires a local non-loopback IPv4 interface")
+	}
+	for _, pair := range [][2]string{{"", ""}, {"reader", ""}, {"", "synthetic"}} {
+		s := newStreamServer(nil, ":0", pair[0], pair[1], nil)
+		if err := s.start(); err != nil {
+			t.Fatal(err)
+		}
+		addr := s.srv.NetListener().Addr().(*net.TCPAddr)
+		if !addr.IP.IsLoopback() {
+			t.Fatalf("bound to %s", addr)
+		}
+		c, err := net.DialTimeout("tcp", fmt.Sprintf("%s:%d", lan, addr.Port), time.Second)
+		if err == nil {
+			c.Close()
+			t.Fatal("LAN listener with incomplete credentials")
+		}
+		s.close()
+	}
+	s := newStreamServer(nil, ":0", "reader", "synthetic", nil)
+	s.addForTest("cam_event")
+	if err := s.start(); err != nil {
+		t.Fatal(err)
+	}
+	defer s.close()
+	port := s.srv.NetListener().Addr().(*net.TCPAddr).Port
+	local := fmt.Sprintf("rtsp://127.0.0.1:%d/cam_event", port)
+	remote := fmt.Sprintf("rtsp://reader:synthetic@%s:%d/cam_event", lan, port)
+	medias := &description.Session{Medias: testMedias()}
+	pub := &gortsplib.Client{}
+	if err := pub.StartRecording(local, medias); err != nil {
+		t.Fatal(err)
+	}
+	defer pub.Close()
+	readerURL, err := base.ParseURL(remote)
+	if err != nil {
+		t.Fatal(err)
+	}
+	reader := &gortsplib.Client{Scheme: readerURL.Scheme, Host: readerURL.Host}
+	if err := reader.Start(); err != nil {
+		t.Fatal(err)
+	}
+	defer reader.Close()
+	desc, _, err := reader.Describe(readerURL)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := reader.SetupAll(desc.BaseURL, desc.Medias); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := reader.Play(nil); err != nil {
+		t.Fatal(err)
+	}
+	other := &gortsplib.Client{}
+	if err := other.StartRecording(remote, medias); err == nil {
+		other.Close()
+		t.Fatal("LAN reader obtained publication rights")
+	} else if !strings.Contains(err.Error(), "403") {
+		t.Fatal(err)
+	}
+}
+
+func TestMediaChildEnvironment(t *testing.T) {
+	t.Setenv("RING_RTSP_PASS", "synthetic-only")
+	out, err := mediaCommand("env").Output()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if string(out) != "PATH="+os.Getenv("PATH")+"\n" {
+		t.Fatal("unexpected media environment")
+	}
 }
 
 func startTestServer(t *testing.T, addr, user, pass string, activated *atomic.Int32) *streamServer {

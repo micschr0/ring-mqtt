@@ -510,7 +510,7 @@ collect:
 	}
 
 	if cfg.publishURL != "" {
-		cfg.lg.Printf("publishing to %s", cfg.publishURL)
+		cfg.lg.Print("publishing RTSP stream")
 	} else {
 		cfg.lg.Printf("serving readers directly, nothing is published upstream")
 	}

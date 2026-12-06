@@ -71,6 +71,26 @@ test('Supervisor ingress requires trusted transport and an administrator identit
     assert.equal(ingressAdmin('127.0.0.1', admin, 'system-admin'), false)
 })
 
+test('failed account attempts are limited per ingress user and expire', async t => {
+    let contacts = 0
+    const service = new WebService(() => ({
+        async getCurrentAuth() { contacts++; throw new Error('Rejected') },
+        clearTimeouts() {}
+    }))
+    const request = { ingressUser: 'admin-a', body: { email: 'test@example.invalid', password: 'synthetic' } }
+    const response = { status(code) { this.code = code; return this }, json() {} }
+    for (let i = 0; i < 10; i++) await service.handleAccountSubmission(request, response)
+    await service.handleAccountSubmission(request, response)
+    assert.equal(response.code, 429)
+    assert.equal(contacts, 10)
+    await service.handleAccountSubmission({ ...request, ingressUser: 'admin-b' }, response)
+    assert.equal(contacts, 11)
+    const later = Date.now() + 300001
+    t.mock.method(Date, 'now', () => later)
+    await service.handleAccountSubmission(request, response)
+    assert.equal(contacts, 12)
+})
+
 test('the login UI keeps synthetic 2FA attempts independent and verifies adoption before success', async t => {
     const accepted = []
     const verificationStarted = Promise.withResolvers()

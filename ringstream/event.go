@@ -1,10 +1,8 @@
 package main
 
 import (
-	"bufio"
 	"fmt"
 	"net"
-	"os/exec"
 	"strings"
 	"sync"
 	"time"
@@ -13,7 +11,6 @@ import (
 	"github.com/bluenviron/gortsplib/v5/pkg/base"
 	"github.com/bluenviron/gortsplib/v5/pkg/description"
 	"github.com/bluenviron/gortsplib/v5/pkg/format"
-	"github.com/bluenviron/gortsplib/v5/pkg/liberrors"
 	"github.com/pion/rtp"
 )
 
@@ -84,29 +81,11 @@ func (s *streamServer) runEvent(ss *servedStream) {
 		"-f", "rtsp",
 		publishURL)
 
-	cmd := exec.Command(info.ffmpegPath, args...)
-	stderr, err := cmd.StderrPipe()
-	if err != nil {
-		ss.finish(fmt.Errorf("ffmpeg stderr for %s: %w", ss.path, err))
-		return
-	}
+	cmd := mediaCommand(info.ffmpegPath, args...)
 	if err := cmd.Start(); err != nil {
 		ss.finish(fmt.Errorf("start ffmpeg for %s: %w", ss.path, err))
 		return
 	}
-
-	// ffmpeg's output was previously discarded, so a recording that failed to
-	// play gave no clue why.
-	goSafe(lg, "event ffmpeg output", func() {
-		sc := bufio.NewScanner(stderr)
-		sc.Buffer(make([]byte, 0, 64*1024), 1024*1024)
-		sc.Split(scanLinesCR)
-		for sc.Scan() {
-			if line := strings.TrimSpace(sc.Text()); line != "" {
-				lg.Printf("ffmpeg: %s", line)
-			}
-		}
-	}, nil)
 
 	what := info.description
 	if what == "" {
@@ -176,11 +155,7 @@ func (s *streamServer) loopbackURL(path string) string {
 	if err != nil || port == "" {
 		port = "8554"
 	}
-	auth := ""
-	if s.user != "" || s.pass != "" {
-		auth = s.user + ":" + s.pass + "@"
-	}
-	return fmt.Sprintf("rtsp://%s127.0.0.1:%s/%s", auth, port, path)
+	return fmt.Sprintf("rtsp://127.0.0.1:%s/%s", port, path)
 }
 
 func isEventPath(path string) bool {
@@ -189,10 +164,15 @@ func isEventPath(path string) bool {
 
 // --- publisher side of the server -------------------------------------------
 
+func localPublisher(conn *gortsplib.ServerConn) bool {
+	addr, ok := conn.NetConn().RemoteAddr().(*net.TCPAddr)
+	return ok && addr.IP.IsLoopback()
+}
+
 // OnAnnounce accepts the tracks ffmpeg is about to publish for an event.
 func (s *streamServer) OnAnnounce(ctx *gortsplib.ServerHandlerOnAnnounceCtx) (*base.Response, error) {
-	if !s.authorized(ctx.Conn, ctx.Request) {
-		return &base.Response{StatusCode: base.StatusUnauthorized}, liberrors.ErrServerAuth{}
+	if !localPublisher(ctx.Conn) {
+		return &base.Response{StatusCode: base.StatusForbidden}, nil
 	}
 
 	path := streamPath(ctx.Path)

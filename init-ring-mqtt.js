@@ -68,7 +68,7 @@ const main = async() => {
 
     try {
         refresh_token = await getRefreshToken(stateData.systemId)
-    } catch(err) {
+    } catch {
         console.log('Please re-run this tool to retry authentication.')
         process.exit(1)
     }

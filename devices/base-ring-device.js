@@ -231,7 +231,7 @@ export default class RingDevice {
         }
     }
 
-    publishAttributeEntities(attributes) {
+    publishAttributeEntities(attributes, retain = true) {
         // Find any attribute entities and publish the matching subset of attributes
         Object.keys(this.entity).forEach(entityKey => {
             if (this.entity[entityKey].hasOwnProperty('attributes') && this.entity[entityKey].attributes !== true) {
@@ -242,7 +242,7 @@ export default class RingDevice {
                         return filteredAttributes
                     }, {})
                 if (Object.keys(entityAttributes).length > 0) {
-                    this.mqttPublish(this.entity[entityKey].json_attributes_topic, JSON.stringify(entityAttributes), 'attr')
+                    this.mqttPublish(this.entity[entityKey].json_attributes_topic, JSON.stringify(entityAttributes), 'attr', retain ? undefined : '<camera_metadata>', retain)
                 }
             }
         })

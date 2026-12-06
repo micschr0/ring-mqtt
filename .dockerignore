@@ -3,3 +3,6 @@ npm-debug.log
 config.json
 .DS_Store
 ringstream/ringstream
+.git
+ring-state.json
+test

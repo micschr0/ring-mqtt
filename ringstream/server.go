@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"log"
+	"net"
 	"strings"
 	"sync"
 	"time"
@@ -87,6 +88,15 @@ type servedStream struct {
 }
 
 func newStreamServer(lg *log.Logger, addr, user, pass string, activate activateFunc) *streamServer {
+	if user == "" || pass == "" {
+		_, port, err := net.SplitHostPort(addr)
+		if err == nil {
+			addr = net.JoinHostPort("127.0.0.1", port)
+		} else {
+			addr = "127.0.0.1:invalid"
+		}
+		user, pass = "", ""
+	}
 	s := &streamServer{
 		lg:           orDefault(lg),
 		activate:     activate,
@@ -333,17 +343,19 @@ func (s *streamServer) OnDescribe(ctx *gortsplib.ServerHandlerOnDescribeCtx) (*b
 }
 
 func (s *streamServer) OnSetup(ctx *gortsplib.ServerHandlerOnSetupCtx) (*base.Response, *gortsplib.ServerStream, error) {
-	if !s.authorized(ctx.Conn, ctx.Request) {
-		return &base.Response{StatusCode: base.StatusUnauthorized}, nil, liberrors.ErrServerAuth{}
-	}
-
 	// SETUP arrives from publishers as well as readers. gortsplib requires a nil
 	// stream for a publisher and panics inside its own session goroutine if it
 	// gets one, which no recover of ours can catch. It also must not go through
 	// obtain: the publisher is ffmpeg feeding a playback that is already
 	// running, not somebody asking for one to start.
 	if ctx.Session.State() == gortsplib.ServerSessionStatePreRecord {
+		if !localPublisher(ctx.Conn) {
+			return &base.Response{StatusCode: base.StatusForbidden}, nil, nil
+		}
 		return &base.Response{StatusCode: base.StatusOK}, nil, nil
+	}
+	if !s.authorized(ctx.Conn, ctx.Request) {
+		return &base.Response{StatusCode: base.StatusUnauthorized}, nil, liberrors.ErrServerAuth{}
 	}
 
 	ss, err := s.obtain(streamPath(ctx.Path))
