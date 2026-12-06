@@ -878,17 +878,17 @@ export default class Camera extends RingPolledDevice {
             if (this.eventRecordingRequest !== requestId) return false
             if (events.length >= eventNumber) {
                 selectedEvent = events[eventNumber-1]
-                if (selectedEvent.event_id !== this.data.event_select.eventId || this.data.event_select.transcoded !== transcoded) {
+                const newSelection = selectedEvent.event_id !== this.data.event_select.eventId ||
+                    this.data.event_select.transcoded !== transcoded
+                if (!newSelection && !urlExpired) return false
+                if (newSelection) {
                     if (this.data.event_select.recordingUrl) {
                         this.debug(`New ${this.data.event_select.state} event detected, updating the recording URL`)
                     }
-                    recordingUrl = await this.getRecordingUrl(selectedEvent, transcoded, requestId)
-                } else if (urlExpired) {
-                    this.debug(`Previous ${this.data.event_select.state} URL has expired, updating the recording URL`)
-                    recordingUrl = await this.getRecordingUrl(selectedEvent, transcoded, requestId)
                 } else {
-                    return false
+                    this.debug(`Previous ${this.data.event_select.state} URL has expired, updating the recording URL`)
                 }
+                recordingUrl = await this.getRecordingUrl(selectedEvent, transcoded, requestId)
             } else {
                 this.debug(`No event recording corresponding to ${this.data.event_select.state} was found in device event history`)
             }
@@ -958,15 +958,9 @@ export default class Camera extends RingPolledDevice {
     }
 
     async getRecordingUrl(event, transcoded, requestId) {
-        let recordingUrl
-        if (transcoded) {
-            recordingUrl = await this.getTranscodedUrl(event, requestId)
-        } else {
-            if (event && Array.isArray(event.visualizations?.cloud_media_visualization?.media)) {
-                recordingUrl = (event.visualizations.cloud_media_visualization.media.find(e => e.file_type === 'VIDEO'))?.url
-            }
-        }
-        return recordingUrl
+        if (transcoded) return this.getTranscodedUrl(event, requestId)
+        const media = event?.visualizations?.cloud_media_visualization?.media
+        if (Array.isArray(media)) return media.find(item => item.file_type === 'VIDEO')?.url
     }
 
     async getTranscodedUrl(event, requestId) {
