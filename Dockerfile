@@ -18,6 +18,7 @@ ENV LANG="C.UTF-8" \
 
 COPY . /app/ring-mqtt
 COPY --from=go2rtc-build /usr/local/bin/go2rtc /usr/local/bin/go2rtc
+COPY --from=go2rtc-build /usr/local/bin/go2rtc.LICENSE /usr/local/bin/go2rtc.LICENSE
 RUN S6_VERSION="v3.2.2.0" && \
     BASHIO_VERSION="v0.17.5" && \
     APK_ARCH="$(apk --print-arch)" && \

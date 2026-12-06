@@ -12,10 +12,9 @@ import debug from 'debug'
 import { connect } from 'mqtt'
 import config from '../lib/config.js'
 import go2rtc from '../lib/go2rtc.js'
-import { mqttOptions } from '../lib/mqtt-options.js'
 import utils from '../lib/utils.js'
 
-const username = 'synthetic-user%2F'
+const username = 'synthetic-user:%2F@/'
 const password = 'synthetic-password%2F@:/'
 const mediaSecrets = {
     HAMQTTUSER: username,
@@ -138,10 +137,14 @@ test('discovered MQTT credentials authenticate an initial connection and reconne
         await new Promise(resolve => broker.close(resolve))
     })
     await once(server, 'listening', { signal: t.signal })
-    config.data = { mqtt_url: `mqtt://auto_username:auto_password@127.0.0.1:${server.address().port}` }
-    config.doMqttDiscovery()
-    const url = config.data.mqtt_url
-    mqtt = connect(url, { ...mqttOptions(url, '--reconnectPeriod=50,--connectTimeout=1000'), socksProxy: '' })
+    const url = `mqtt://127.0.0.1:${server.address().port}`
+    config.data = {
+        mqtt_url: url.replace('://', '://auto_username:auto_password@'),
+        mqtt_options: '--reconnectPeriod=50,--connectTimeout=1000'
+    }
+    config.configureMqtt(true)
+    assert.equal(config.data.mqtt_url, url)
+    mqtt = connect(config.data.mqtt_url, { ...config.data.brokerOptions, socksProxy: '' })
     await once(mqtt, 'connect', { signal: t.signal })
     const connected = once(mqtt, 'connect', { signal: t.signal })
     brokerSocket.destroy()

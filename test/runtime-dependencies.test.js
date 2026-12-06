@@ -11,6 +11,7 @@ import { Aedes } from 'aedes'
 import { load } from 'js-yaml'
 import { connectAsync } from 'mqtt'
 import { MediaStreamTrack, RTCPeerConnection, RtpHeader, RtpPacket } from 'werift'
+import config from '../lib/config.js'
 import { go2rtcConfig } from '../lib/go2rtc.js'
 import { mqttOptions } from '../lib/mqtt-options.js'
 import { WeriftPeerConnection } from '../lib/streaming/peer-connection.js'
@@ -24,6 +25,11 @@ test('MQTT publishes and receives on a TLS broker with a verified certificate', 
         '-subj', '/CN=ring-mqtt-test', '-addext', 'subjectAltName=IP:127.0.0.1',
         '-keyout', keyFile, '-out', certFile, '-days', '1'], { stdio: 'ignore' })
     const broker = await Aedes.createBroker()
+    const username = 'tls:user%2F'
+    const password = 'tls:pass@/%2F'
+    broker.authenticate = (_client, user, pass, done) => {
+        done(null, user === username && pass?.toString() === password)
+    }
     const server = createServer({ key: await readFile(keyFile), cert: await readFile(certFile) }, broker.handle)
     server.listen(0, '127.0.0.1')
     await once(server, 'listening')
@@ -32,7 +38,15 @@ test('MQTT publishes and receives on a TLS broker with a verified certificate', 
     try {
         await assert.rejects(connectAsync(url, mqttOptions(url, '--reconnectPeriod=0')),
             { code: 'DEPTH_ZERO_SELF_SIGNED_CERT' })
-        client = await connectAsync(url, mqttOptions(url, `--ca=${certFile},--reconnectPeriod=0`))
+        await config.ready
+        const previous = config.data
+        t.after(() => { config.data = previous })
+        config.data = {
+            mqtt_url: `mqtts://${encodeURIComponent(username)}:${encodeURIComponent(password)}@127.0.0.1:${server.address().port}`,
+            mqtt_options: `--ca=${certFile},--reconnectPeriod=0`
+        }
+        config.configureMqtt(false)
+        client = await connectAsync(config.data.mqtt_url, config.data.brokerOptions)
         await client.subscribeAsync('ring/test')
         const received = once(client, 'message', { signal: AbortSignal.timeout(2000) })
         await client.publishAsync('ring/test', 'synthetic-state', { qos: 1 })
@@ -59,6 +73,19 @@ test('go2rtc YAML preserves credentials, loopback and stream command values', ()
     assert.equal(config.streams['123_event'], `exec:${script} 123 event ring/site/camera/123 {output}#killsignal=15`)
     assert.equal(load(go2rtcConfig(cameras, {}, script)).rtsp.listen, '127.0.0.1:8554')
     assert.ok(!serialized.includes('${'), 'go2rtc must not interpolate configured credentials')
+})
+
+test('go2rtc generates a loopback-only listener unless both RTSP credentials are nonempty strings', () => {
+    const script = '/opt/ring-mqtt/scripts/start-stream.sh'
+    for (const field of ['livestream_user', 'livestream_pass']) {
+        for (const value of [undefined, null, '', true, 123, [], ['viewer'], {}]) {
+            const settings = { livestream_user: 'viewer', livestream_pass: 'synthetic', [field]: value }
+            const { rtsp } = load(go2rtcConfig([], settings, script, true))
+            assert.deepEqual(rtsp, {
+                listen: '127.0.0.1:8554', default_query: 'video&audio=aac&audio=opus'
+            }, `${field}: ${JSON.stringify(value)}`)
+        }
+    }
 })
 
 test('camera-utils can invoke the system FFmpeg capability probe', async () => {

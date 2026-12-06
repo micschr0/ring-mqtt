@@ -17,3 +17,4 @@ cd "$build"
 git apply "$script_dir/go2rtc-rtsp.patch"
 cp "$script_dir/go2rtc-main.go" main.go
 CGO_ENABLED=0 go build -mod=readonly -trimpath -buildvcs=false -o "$output" .
+cp LICENSE "$output.LICENSE"
