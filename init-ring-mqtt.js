@@ -5,7 +5,7 @@ import { fileURLToPath } from 'url'
 import { readFile } from 'fs/promises'
 import writeFileAtomic from 'write-file-atomic'
 import { createHash, randomBytes } from 'crypto'
-import { RingRestClient, requestInput } from './lib/ring-client/index.js'
+import { RingApi, RingRestClient, requestInput } from './lib/ring-client/index.js'
 
 async function getRefreshToken(systemId) {
     let generatedToken
@@ -18,23 +18,27 @@ async function getRefreshToken(systemId) {
         systemId: systemId
     })
     try {
-        await restClient.getCurrentAuth()
+        generatedToken = await restClient.getCurrentAuth()
     } catch(err) {
         if (restClient.using2fa) {
             console.log('Username/Password was accepted, waiting for 2FA code to be entered.')
         } else {
-            throw(err.message)
+            throw err
         }
     }
 
-    while(!generatedToken) {
+    if (!generatedToken) {
         const code = await requestInput('2FA Code: ')
-        try {
-            generatedToken = await restClient.getAuth(code)
-            return generatedToken.refresh_token
-        } catch {
-            throw('Failed to validate the entered 2FA code. (error: invalid_code)')
-        }
+        generatedToken = await restClient.getAuth(code)
+    }
+    restClient.clearTimeouts()
+    const client = new RingApi({ systemId, refreshToken: generatedToken.refresh_token })
+    try {
+        const { profile } = await client.getProfile()
+        if (!Number.isSafeInteger(profile?.id)) throw new Error('Missing Ring profile ID')
+        return client.restClient.refreshToken
+    } finally {
+        client.restClient.clearTimeouts()
     }
 }
 
@@ -79,9 +83,10 @@ const main = async() => {
         await writeFileAtomic(stateFile, JSON.stringify(stateData), { mode: 0o600 })
         console.log(`State file ${stateFile} saved with updated refresh token.`)
         console.log(`Device name: ring-mqtt-${stateData.systemId.slice(-5)}`)
-    } catch (err) {
-        console.log('Saving state file '+stateFile+' failed with error: ')
-        console.log(err)
+    } catch {
+        console.error('Could not save credentials to '+stateFile)
+        process.exitCode = 1
+        return
     }
 
     if (!fs.existsSync(configFile)) {
