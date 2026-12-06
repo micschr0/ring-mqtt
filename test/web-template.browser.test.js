@@ -72,7 +72,10 @@ test('the browser ignores overlapping login submissions and allows retries', {
                 const result = document.createElement('output');
                 result.id = 'test-result';
                 const signedIn = !field('successMessage').classList.contains('hidden');
-                result.textContent = JSON.stringify({ responses, loginError, attempts, signedIn, sameAccountNotice });
+                const icon = new Image();
+                icon.src = document.querySelector('link[rel="icon"]').href;
+                await icon.decode();
+                result.textContent = JSON.stringify({ responses, loginError, attempts, signedIn, sameAccountNotice, hasIcon: icon.naturalWidth > 0 });
                 document.body.append(result);
             });
         </script>
@@ -80,7 +83,7 @@ test('the browser ignores overlapping login submissions and allows retries', {
     const server = createServer((request, response) => {
         response.writeHead(200, {
             'Content-Type': 'text/html; charset=utf-8',
-            'Content-Security-Policy': "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'"
+            'Content-Security-Policy': "default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'"
         }).end(page)
     }).listen(0, '127.0.0.1')
     t.after(() => new Promise(resolve => server.close(resolve)))
@@ -96,6 +99,7 @@ test('the browser ignores overlapping login submissions and allows retries', {
         loginError: true,
         attempts: ['synthetic-first', 'synthetic-second'],
         signedIn: true,
-        sameAccountNotice: true
+        sameAccountNotice: true,
+        hasIcon: true
     })
 })

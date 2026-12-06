@@ -18,5 +18,5 @@ Adapt Ring devices and location modes into Home Assistant MQTT entities. The ada
 
 ## Integration
 
-- [`lib/ring.js`](../lib/ring.js) handles enumeration and hub connection changes. [`lib/mqtt.js`](../lib/mqtt.js) bridges the shared event bus to the external broker and the loopback IPC broker; [`lib/state.js`](../lib/state.js) persists device settings such as camera snapshot mode.
-- [`lib/go2rtc.js`](../lib/go2rtc.js) configures live and event streams that use [`start-stream.sh`](../scripts/start-stream.sh) to send on-demand commands over IPC. `Camera.startLiveStream()` requests a Ring signaling ticket and starts [`camera-livestream.js`](camera-livestream.js), a worker that uses [`WebrtcConnection`](../lib/streaming/webrtc-connection.js) and [`StreamingSession`](../lib/streaming/streaming-session.js) to publish RTSP. `Camera.updateEventStreamUrl()` resolves the selected recording; `Camera.startEventStream()` sends it to go2rtc with FFmpeg.
+- [`lib/ring.js`](../lib/ring.js) handles enumeration and hub connection changes. [`lib/mqtt.js`](../lib/mqtt.js) bridges the event bus to the external broker. [`lib/state.js`](../lib/state.js) persists device settings and the inventory of topics to remove on rediscovery.
+- [`Camera`](camera.js) owns event selection, history pagination and URL expiry. Each lookup has a request ID so late URL or transcoding results cannot overwrite a newer selection. [`lib/streamer.js`](../lib/streamer.js) requests the selected recording or a live signaling ticket for ringstream and receives playback state over a loopback WebSocket.
