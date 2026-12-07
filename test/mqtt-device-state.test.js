@@ -44,12 +44,14 @@ test('alarm discovery replaces a retained code and only dispatches valid disarm 
     assert.equal(discovery.retain, false)
     assert.equal(discovery.command_topic, commandTopic)
     assert.equal(discovery.unique_id, 'panel')
-    assert.match(discovery.command_template, /to_json/)
+    // Home Assistant passes `action` and `code`; arm actions stay plain MQTT commands.
+    const expectedTemplate = "{% if action == 'DISARM' %}{{ {'action': action, 'code': code} | to_json }}{% else %}{{ action }}{% endif %}"
+    assert.equal(discovery.command_template, expectedTemplate)
     assert.ok(!retained.get(configTopic).includes(config.disarm_code))
 
     for (const payload of ['DISARM', 'null', '{"action":', '{"action":"DISARM","code":42}',
         '{"action":"DISARM","code":"wrong"}', '{"action":"DISARM","code":"0042"}', 'ARM_HOME']) {
-        utils.event.emit(commandTopic, 'mode/command', payload)
+        utils.event.emit(discovery.command_topic, 'mode/command', payload)
     }
     assert.deepEqual(panel.processCommand.mock.calls.map(call => call.arguments.slice(0, 2)), [
         ['mode/command', 'DISARM'], ['mode/command', 'ARM_HOME']
@@ -61,6 +63,7 @@ test('alarm discovery replaces a retained code and only dispatches valid disarm 
     await textPanel.publishDiscovery()
     const textConfig = JSON.parse(retained.get('homeassistant/alarm_control_panel/site/text_mode/config'))
     assert.equal(textConfig.code, 'REMOTE_CODE_TEXT')
+    assert.equal(textConfig.command_template, expectedTemplate)
     utils.event.emit(textConfig.command_topic, 'mode/command', JSON.stringify({ action: 'DISARM', code: config.disarm_code }))
     assert.deepEqual(textPanel.processCommand.mock.calls[0].arguments.slice(0, 2), ['mode/command', 'DISARM'])
     assert.ok(logs.every(message => !message.includes('synthetic')))
