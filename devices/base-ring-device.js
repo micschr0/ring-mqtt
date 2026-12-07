@@ -55,10 +55,12 @@ export default class RingDevice {
 
         await this.attributeEntitiesReady
 
+        const disarmCode = String(utils.config().disarm_code || '')
         const currentTopics = new Set()
         Object.keys(this.entity).forEach(entityKey => {
             const entity = this.entity[entityKey]
             const entityTopic = `${this.deviceTopic}/${entityKey}`
+            const requireDisarmCode = entity.component === 'alarm_control_panel' && Boolean(disarmCode)
 
             // If this entity uses state values from the JSON attributes of a parent entity use that topic,
             // otherwise use standard state topic for entity ('image' for camera, 'state' for all others)
@@ -123,9 +125,11 @@ export default class RingDevice {
                 ...entity.component === 'alarm_control_panel'
                     ? { supported_features: ['arm_home', 'arm_away'],
                         code_arm_required: false,
-                        code_disarm_required: Boolean(utils.config().disarm_code),
-                        ...utils.config().disarm_code
-                            ? { code: utils.config().disarm_code.toString() }
+                        code_disarm_required: requireDisarmCode,
+                        retain: false,
+                        ...requireDisarmCode
+                            ? { code: /^[0-9]+$/.test(disarmCode) ? 'REMOTE_CODE' : 'REMOTE_CODE_TEXT',
+                                command_template: "{% if action == 'DISARM' %}{{ {'action': action, 'code': code} | to_json }}{% else %}{{ action }}{% endif %}" }
                             : {}
                         }
                     : {},
@@ -180,8 +184,7 @@ export default class RingDevice {
             currentTopics.add(configTopic)
             if (!this.entity[entityKey].hasOwnProperty('published')) {
                 this.debug(`HASS config topic: ${configTopic}`, 'disc')
-                // Don't write the alarm disarm code to the debug log
-                this.debug(discoveryMessage.hasOwnProperty('code') ? { ...discoveryMessage, code: '********' } : discoveryMessage, 'disc')
+                this.debug(discoveryMessage, 'disc')
             }
             this.mqttPublish(configTopic, JSON.stringify(discoveryMessage), false)
 
@@ -197,11 +200,20 @@ export default class RingDevice {
                     if (topic.match('command_topic')) {
                         utils.event.emit('mqtt_subscribe', discoveryMessage[topic])
                         utils.event.on(discoveryMessage[topic], (command, message, source) => {
-                            if (message) {
-                                this.processCommand(command, message, source)
-                            } else {
+                            if (!message) {
                                 this.debug(`Received invalid or null value to command topic ${command}`)
+                                return
                             }
+                            if (requireDisarmCode && !/^(ARM_HOME|ARM_AWAY)$/i.test(message)) {
+                                try {
+                                    const payload = JSON.parse(message)
+                                    if (payload?.action !== 'DISARM' || payload.code !== disarmCode) return
+                                } catch {
+                                    return
+                                }
+                                message = 'DISARM'
+                            }
+                            this.processCommand(command, message, source)
                         })
                     }
                 }

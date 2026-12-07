@@ -10,6 +10,10 @@ For LAN playback, configure **both** `livestream_user` and `livestream_pass`. Wi
 
 Discovery and ordinary states are retained. Camera info, sensitive attributes, snapshot images and signed recording URLs are not. Non-retained updates do not erase older retained payloads. Before migrating, stop the old producer and publish an **empty retained payload to each exact affected topic**: camera `info/state`, `wireless/attributes`, `motion/attributes`, `ding/attributes`, `event_select/attributes`, `snapshot/image` and `snapshot/attributes` under the camera's configured device prefix. Leave discovery and other devices' topics intact. Rotate any credentials previously published; broker cleanup cannot erase subscriber backups.
 
+With `disarm_code` configured, Home Assistant still prompts for the code. Retained discovery describes the prompt and replaces the old discovery payload on the same topic. Ring-MQTT checks the code from Home Assistant's non-retained disarm command. Other MQTT clients must send JSON with `action` set to `DISARM` and `code` set to the configured code as a string, without retaining the message. Without a configured code, plain `DISARM` still works. Change codes previously stored in retained discovery and remove any obsolete alarm discovery topic the upgrade does not republish or clean up. Non-retained commands can still appear in MQTT debug logs.
+
+Ring-MQTT always opens a clean MQTT session, restores its subscriptions on reconnect, and ignores retained command deliveries. Before rolling back to a version that processes retained commands, clear any retained payloads on the affected command topics. Device filters still remove stale MQTT discovery and state topics; local device settings are kept even when the device is absent from discovery.
+
 Force Reauthentication renews the login for the same Ring account. For the fork's migration gates, pins and rollback, see [the v6 trunk handoff](docs/v6-trunk.md). The [upstream wiki](https://github.com/tsightler/ring-mqtt/wiki) covers general installation and configuration.
 
 ## Support and Feature Discussions
