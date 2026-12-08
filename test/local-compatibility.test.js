@@ -7,6 +7,7 @@ import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import test from 'node:test'
+import vm from 'node:vm'
 import { mqttOptions } from '../lib/mqtt-options.js'
 
 process.env.RUNMODE = 'standard'
@@ -15,6 +16,7 @@ const { default: config } = await import('../lib/config.js')
 const { default: state } = await import('../lib/state.js')
 const { default: utils } = await import('../lib/utils.js')
 const { default: webService, ingressAdmin, WebService } = await import('../lib/web-service.js')
+const { webTemplate } = await import('../lib/web-template.js')
 await config.ready
 
 test('the Ring push receiver decodes a fragmented notification and decrypts it', t => {
@@ -138,6 +140,70 @@ test('the login UI keeps synthetic 2FA attempts independent and verifies adoptio
     await post('submit-code', { attempt: first.attempt, code: '123456' }, 400)
     assert.deepEqual(await post('submit-code', { attempt: second.attempt, code: '654321' }), { success: true })
     assert.deepEqual(accepted, ['first@example.invalid:123456', 'second@example.invalid:654321'])
+})
+
+test('the 2FA step shows the Ring sign-in prompt as text', async t => {
+    const hint = 'Please enter the code sent to +1 (555) 010-0000 via sms'
+    const longHint = `${hint} ${'x'.repeat(200)}`
+    let prompt = longHint
+    const service = new WebService(() => ({
+        using2fa: true,
+        get promptFor2fa() { return prompt },
+        getCurrentAuth: async () => { throw new Error('Second factor needed') },
+        getAuth: async () => ({ refresh_token: 'synthetic' }),
+        clearTimeouts() {}
+    }), async () => true)
+    const server = service.app.listen(0, '127.0.0.1')
+    t.after(() => new Promise(resolve => server.close(resolve)))
+    await once(server, 'listening')
+    const address = `http://127.0.0.1:${server.address().port}`
+    async function signIn(email) {
+        const response = await fetch(`${address}/submit-account`, {
+            method: 'POST',
+            headers: { 'X-Ring-Mqtt-Login': '1' },
+            body: new URLSearchParams({ email, password: 'synthetic' })
+        })
+        assert.equal(response.status, 200)
+        return response.json()
+    }
+
+    const capped = await signIn('hint@example.invalid')
+    assert.equal(capped.requires2fa, true)
+    assert.match(capped.attempt, /^[0-9a-f-]{36}$/)
+    assert.equal(capped.prompt, longHint.slice(0, 120))
+    prompt = ''
+    assert.equal((await signIn('empty@example.invalid')).prompt,
+        'Enter the verification code Ring sent you.')
+
+    const [, script] = webTemplate.match(/<script>([\s\S]*)<\/script>/)
+    const elements = new Map()
+    const context = vm.createContext({
+        document: {
+            addEventListener() {},
+            querySelector(selector) {
+                if (!elements.has(selector)) {
+                    elements.set(selector, {
+                        textContent: '',
+                        classList: { hidden: false, toggle(_name, force) { this.hidden = force } },
+                        addEventListener() {}
+                    })
+                }
+                return elements.get(selector)
+            }
+        }
+    })
+    vm.runInContext(script, context)
+    const hintElement = context.document.querySelector('#twoFactorHint')
+    assert.ok(webTemplate.indexOf('id="twoFactorHint"') < webTemplate.indexOf('id="code"'))
+    assert.doesNotMatch(webTemplate, /innerHTML/)
+
+    vm.runInContext(`UIState.setTwoFactorHint(${JSON.stringify(hint)})`, context)
+    assert.equal(hintElement.textContent, hint)
+    assert.equal(hintElement.classList.hidden, false)
+    vm.runInContext("UIState.setTwoFactorHint('')", context)
+    assert.equal(hintElement.textContent, '')
+    assert.equal(hintElement.classList.hidden, true)
+    assert.match(script, /UIState\.setTwoFactorHint\(data\.prompt \|\| ''\)/)
 })
 
 test('Ring reauth and outage recovery use the current OAuth token and hardware ID', async t => {
