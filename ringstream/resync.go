@@ -406,4 +406,3 @@ func sharesGridBoundary(frameAddrs, kfAddrs []uint) bool {
 	}
 	return false
 }
-

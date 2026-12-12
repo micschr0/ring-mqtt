@@ -379,4 +379,3 @@ func TestResyncAllowsDynamicSliceCountWhenNotFixedGrid(t *testing.T) {
 	})
 	eqSeq(t, got, 1, 2, 3, 4, 5)
 }
-

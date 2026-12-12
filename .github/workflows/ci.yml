@@ -73,6 +73,9 @@ jobs:
           go-version-file: ringstream/go.mod
           cache-dependency-path: ringstream/go.sum
 
+      - name: Format
+        run: test -z "$(gofmt -l .)"
+
       - name: Vet
         run: go vet ./...
 
