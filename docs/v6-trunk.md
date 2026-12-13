@@ -1,5 +1,7 @@
 # Ring-MQTT 6: local trunk candidate
 
+> **Historical handoff (2026-12-06).** The v6 integration was merged to `main` in `406f924`; `feat/v6-main-trunk` no longer exists. The branch and refs below are a snapshot from that date, not the current state.
+
 The candidate is on `feat/v6-main-trunk`. `main` remains at its published version. No branch, package, release, add-on pin or installation needs to change to review this work.
 
 ## What was merged
