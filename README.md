@@ -1,5 +1,7 @@
 ![ring-mqtt-logo](images/ring-mqtt-logo.png)
 
+> **Fork preview.** This repository is a fork of [tsightler/ring-mqtt](https://github.com/tsightler/ring-mqtt). It carries the fork's v6 preview used for Home Assistant app builds, not an official ring-mqtt release. Use the [upstream project](https://github.com/tsightler/ring-mqtt) for stable releases, support and discussions.
+
 ## About
 Ring LLC sells security related products such as video doorbells, security cameras, alarm systems and smart lighting devices.  The ring-mqtt project uses the Ring API (the same one used by Ring official apps) to act as a bridge between these devices and an local MQTT broker, thus allowing any automation tools that can leverage the open standards based MQTT protocol to effectively integrate with these devices.  The project also supports video streaming by providing an RTSP gateway service that allows any media client supporting the RTSP protocol to connect to a Ring camera livestream or to play back recorded events (Ring Protect subscription required for event recording playback).  Please review the full list of [supported devices and features](https://github.com/tsightler/ring-mqtt/wiki#supported-devices-and-features) for more information on current capabilities.
 
@@ -22,10 +24,14 @@ Ring-MQTT opens a clean MQTT session, restores its subscriptions on reconnect, a
 
 **Rollback:** Do not start a version that retains the literal `disarm_code`, including `55a4fa1`, with a code configured. It would store even a newly rotated code again. If you must roll back to such a version, stop the upgraded producer, unset the code before starting the old version, and keep the affected alarm controls out of use, since they will no longer require a code. Before starting any version that processes retained commands, clear retained payloads only on the exact affected command topics.
 
-Force Reauthentication renews the login for the same Ring account. For the fork's migration gates, pins and rollback, see [the v6 trunk handoff](docs/v6-trunk.md). The [upstream wiki](https://github.com/tsightler/ring-mqtt/wiki) covers general installation and configuration.
+Force Reauthentication renews the login for the same Ring account. For the fork's migration gates, pins and rollback, see [the v6 trunk handoff](docs/v6-trunk.md). Logging guidance for contributors is in [docs/logging-best-practices.md](docs/logging-best-practices.md). The [upstream wiki](https://github.com/tsightler/ring-mqtt/wiki) covers general installation and configuration.
 
 ## Support and Feature Discussions
 Due to ongoing challenges with poor quality, AI written Issues and Pull Requests, with little to no human insight or understanding, I've decided to restrict those to collaborators only for now.  If you are seeking help or have a feature request or suggestion, please use the appropriate [discussion group](https://github.com/tsightler/ring-mqtt/discussions).
 
 #### IMPORTANT NOTE - Please read
 Ring devices are sold as cloud based devices and this project uses the same cloud based API used by the Ring apps, it does not enable local control of Ring devices as there is no known facility to do so.  While using this project does not technically require a Ring Protect subscription, many capabilities are not possible without a subscription and this project is not intended as a way to bypass this requirement.  If you don't like cloud powered devices my suggestion is to not purchase them.
+
+## License
+
+MIT, see [LICENSE](LICENSE). Upstream copyright and license notices are retained.
