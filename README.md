@@ -24,7 +24,7 @@ Ring-MQTT opens a clean MQTT session, restores its subscriptions on reconnect, a
 
 **Rollback:** Do not start a version that retains the literal `disarm_code`, including `55a4fa1`, with a code configured. It would store even a newly rotated code again. If you must roll back to such a version, stop the upgraded producer, unset the code before starting the old version, and keep the affected alarm controls out of use, since they will no longer require a code. Before starting any version that processes retained commands, clear retained payloads only on the exact affected command topics.
 
-Force Reauthentication renews the login for the same Ring account. For the fork's migration gates, pins and rollback, see [the v6 trunk handoff](docs/v6-trunk.md). The [upstream wiki](https://github.com/tsightler/ring-mqtt/wiki) covers general installation and configuration.
+Force Reauthentication renews the login for the same Ring account. For the fork's migration gates, pins and rollback, see [the v6 trunk handoff](docs/v6-trunk.md). Logging guidance for contributors is in [docs/logging-best-practices.md](docs/logging-best-practices.md). The [upstream wiki](https://github.com/tsightler/ring-mqtt/wiki) covers general installation and configuration.
 
 ## Support and Feature Discussions
 Due to ongoing challenges with poor quality, AI written Issues and Pull Requests, with little to no human insight or understanding, I've decided to restrict those to collaborators only for now.  If you are seeking help or have a feature request or suggestion, please use the appropriate [discussion group](https://github.com/tsightler/ring-mqtt/discussions).
