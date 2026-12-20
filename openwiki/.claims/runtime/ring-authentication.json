@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:9eff258464a5b6c22a2e7b706442bb7266a0359ca7aafd1c50828dc87367cd28",
+  "claims": [
+    {
+      "id": "claim_296828f5c5614d8790bb870074a1a87e",
+      "statement": "Quelle: The bundled RingRestClient parses wrapped/legacy refresh tokens and derives hardware ID from token hid or systemId; refresh-with-token sends OAuth grant_type=refresh_token with hardware_id, updateTokens rewrites the base64 auth config with new rt/hid and emits onRefreshTokenUpdated, getAuth falls back to email/password PKCE (with 2FA) when refresh fails, and RingApi.getProfile requests the profile endpoint.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ring-client/api.js#L495-L499",
+          "version": "repo-lines-v1:sha256:43476c4c9edadaf53943b98cbc000dc0877897e509e3d4559ce48e730be6ada3:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzMwYzMwZjM1ZDEyZjJiYjczMmU0ZjlkM2U0ZWJiNzZmMjBjYTEzOTk3NjQwMzM2N2I1MjU2Mjg1ZjFlYTNiNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmYwZDc1OTUwZGYwZmY5YTNlZTk2NjM5ZGNjOGZmNWVhZWRiNDBkNjgyYmVhOTI2MjJiNTIwZGQ4ODdkOTNlOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzlhMTljMzQ5YTE4YzIwNDg1YzE0OTYwZGI3OWU2YTQ5Yjg4ZGZiYzcwOTBlZDk4OGMzNWZkNmJhMmQ5N2VjNiJ9"
+        },
+        {
+          "resource": "repo://lib/ring-client/api.js#L64-L76",
+          "version": "repo-lines-v1:sha256:80ddd412d9e44ed5bd1d5c324f71af2fb9f019ce59a9852fbb550039baf9d44e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1OGU3NzEyNGVjNDVjNzhkOTU4NjEzNDQ3ZjYwYThkMGE1ZTU5YzkwNzdmYzcyZDFhNTliODEwMmJlYTZhNmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJmOTU1MzUyMjliZjg0ZTY1ODZiYjlkM2FkNjJhMWUzZDg4NjVmM2UxYThhYzBlMGYxMTFlZGQwODhhZTIyOTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ1YzZjYzMwNGRlMGE3ZTZmZjMzNjJmMTkyZjM4MWRiYzNjZjg1NzA5ZTBkMGZmZTA0NDNhMjgwZmIxYjA4MDYifQ"
+        },
+        {
+          "resource": "repo://lib/ring-client/rest-client.js#L237-L291",
+          "version": "repo-lines-v1:sha256:20e69de9e443999d64da921d62f72366cfc7ed0fd98ef349a9ca9c794e75e431:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5YzIzNGRmOGFkMjg2ZWEzNjFhZTEwN2RkZDQ1MjBmODFjMmE3MDA5MTEwMmRiMTc0ZDBmZjFiNGE3YzRlZGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5ZTc2MzU1Y2YxMTk5NDgwYzNmOTk4MzZiMTQ4NmM4NDFkODkxZmFhZDkwNGM2MDhlMDkzMDIyZDM3NTdhZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA2NTY5NmYxNzE4MDQ3NDE2MDJhMjM5ZTI2NTdjY2NkYzNlYzAyNDIzOWU1NDVjMzU1OGEwMDNjYTEzNmNjZmQifQ"
+        },
+        {
+          "resource": "repo://lib/ring-client/rest-client.js#L616-L636",
+          "version": "repo-lines-v1:sha256:4a07d77cef28cc785ac13a95fee34cc103e164488f718c90e320bc6d3b81279a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1NmE4MjRhM2RiNGM0NmZlNGM0ZmJjM2Y0NzRiMWI5ZDU1YWQ1OTc4YjhiODg4ODViOGFlMWIxMjk2ZWRkNzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIzNTk1NjY5YmIxMzNjNTE2NWRjMmU2MGNmYzJjMDVmN2MyMDc4MDAzZDJiZTJjZTE5Y2YxOTJhZWU3MmVhMGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIwYmFkODU4ZjU1MTQyZGVhMjM4YTlmZWEwOTQ5ZDMxZDlmMGE5NmI4NWM0MmQ3NGExY2M5Njc4NTYyOThlZGUifQ"
+        },
+        {
+          "resource": "repo://lib/ring-client/rest-client.js#L676-L718",
+          "version": "repo-lines-v1:sha256:11bd815dbd2c374bcdee3b476a1c7d5a03a2e7c7c6660ec28ba3223dc0b459d4:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlZTRlMzQwMDc0YjQzNTQzM2ZkZTU1MjBmNDE2NWJiMjVhYzE2YzM0MjUwODk0MWFmMDNiNDA3YWEwYjQ4YTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5OWJkZWZlZWFjYTYzNDBlMDI5MGRjODZlODg5Yzg5ZDVlMTg5YWE1YmE0NGI1ODViM2I3MDczNGY0YTYyZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3YzRmY2JkNmE4MjJlMzJjMjBhNDY1YmNhY2YyZGE2NDhmNzA3ZDBjMTdkNTAyODFlMzQ1ZmJkNDFmN2FlOTIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ef490317097b42eda37874434854a2c3",
+      "statement": "main.js waits for config, initializes state if invalid, always starts the web UI in add-on mode, starts the UI without a saved token (or logs add-on guidance), otherwise waits for network access with isOnline checks every 10 seconds and calls ring.init(state).",
+      "evidence": [
+        {
+          "resource": "repo://lib/main.js#L19-L60",
+          "version": "repo-lines-v1:sha256:f297584055014e1c9a24caf5db5b8663e75de2eada276a95385473b106c1936d:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUzNDVkNzBmM2I1MTFiZWU0MTYzMWM2MGI0NWEyN2MwYzU1ZTBkOTgyNWExZGNmNGNhY2MzYzMzYjg4M2EzYjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYyYzZlZDVlODkzNGI5YTY4OWRjMTNiMDBlNWExNzJkYzlhNDBjNjVkMGZkZGNkMGQ3NjNkYWJmMzZkYjk0NjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY3MDJjZTU2NTQ5ODM0ZjA1Zjk5ZmQ0ODg4OGNiYjAyZDU1MWEyZWRjZmI2OTA0N2VkZGNmNDdiN2RiYjcxYTcifQ"
+        },
+        {
+          "resource": "repo://lib/main.js#L76-L84",
+          "version": "repo-lines-v1:sha256:f4f9fc545d674b44ab5bfd968269c562a40fc9f50660485087af62101c1e54dd:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDA5ZDE3ZWU5NDc3ZjM5NzNmNWM0MzBhOTQzNmQ3YWZhYTVkMzc4NTBkN2RkMDQ2NzdmZDUzMTQ4ZDhhNzNiNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTk5YmRlZmVlYWNhNjM0MGUwMjkwZGM4NmU4ODljODlkNWUxODlhYTViYTQ0YjU4NWIzYjcwNzM0ZjRhNjJkOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c7e522aa88ef432b951b346a2e96dc39",
+      "statement": "ring.init enforces a single connect attempt and 30-second profile verification deadline, builds RingApi with refresh token, systemId, addon/standard display name, optional 20s camera/mode polling and locationIds, requires a safe-integer profile ID, persists rotated tokens via state.updateToken, records accountId, and emits ring_api_state connected/disconnected; failed saved-token startup in main starts the UI and retries after 60 seconds.",
+      "evidence": [
+        {
+          "resource": "repo://lib/main.js#L62-L74",
+          "version": "repo-lines-v1:sha256:f00276c2a1554a4d145e885947c6046b9bec4b8bf90b0fee4f886e346b65b00d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEwMTc0MDk1NzI2OGI1ZWFhNTljNzYwY2EyM2NjNmY0NTU5Y2EyNTIwYTM5ZDcxODU5MWQ3NmIzMzE4ZGQzYmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5OWJkZWZlZWFjYTYzNDBlMDI5MGRjODZlODg5Yzg5ZDVlMTg5YWE1YmE0NGI1ODViM2I3MDczNGY0YTYyZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImExMTI5NTNiMDkwYTVkNTAxOTEyMTVlNmI0ODZlOWMzOWY0OTMxNWUxYTI4Yjc0NDA3YjY1ODcyYjVhMWQ4ZmYifQ"
+        },
+        {
+          "resource": "repo://lib/ring.js#L96-L168",
+          "version": "repo-lines-v1:sha256:d9a747565c8f5562bf49a9f3fb35de9ada42eb23dd81e8afcd6f6ebeda099448:eyJzZWxlY3RlZExpbmVDb3VudCI6NzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmNTcyOTZkNGUxYzgwNGNkYWM4M2JmYzliYzQwYjBmYTVkY2M4M2E3Nzk3ZmMwNmJlNGM4NGFjMzhmMjAwMDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjczMjFlYjc3ZWQ3NmU1ZGU3ZGQ4NmYyMTg0OTI3NzBhMGMyYTcyZDBkNDUyMzg5Mzk4ZWY1MjI4NDIzMmZlNjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI5NzE5NTI0NGI2NWI3YzMxYWFkMDAxZWJkMTIyYjc0ZDhjOGU3MmU1ZGFiZjEyOWQyYWIwOWZmNGJjMGNmNzEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f266a167b6254996a030977b6bb32403",
+      "statement": "Same-account reauthentication constructs a candidate RingApi, verifies its profile before the deadline, rejects a different account ID, waits for in-flight getAuth promises to settle, applies the verified candidate credentials to the existing client's restClient, and awaits state.updateToken. A 60-second watchdog restores the latest saved token when the SDK has dropped its refresh token after an OAuth outage; tests verify old-refresh isolation, outage recovery, and failed reauth preserving the live connection.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ring.js#L170-L185",
+          "version": "repo-lines-v1:sha256:379a67ddc5e8b19feb6c3e345595e1d99a5fc48a2af8f2ecc0fd955c0eb0ae73:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjYjQzMTFjZDVhM2YwNWVjMWE0NmFkYzY4N2Y0YWE4ZWY3NTZmZDVkZWI2ZTY1NDY5YWE2ZmRkMmE3OGQ0ODQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImViOWEwOGJjMjlmNmViZWJlOWE1ZjAxOTAzZDk4NDVkYmNiNTg0MmE0NTVmMDdkNWY0MDAyZGFjMzJhNWM2MDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg3MTUwYWNhOGNkMmExNjRjNDg2NGRiODcyMTczNjM2ODRlN2E1Njk5YTdmNmJjYTY1NmFkN2E1MTI2NDgwYWYifQ"
+        },
+        {
+          "resource": "repo://lib/ring.js#L72-L94",
+          "version": "repo-lines-v1:sha256:8e63c17ab799c52e7bfe276b508fc1342028eea82057a2fe962c661bc829c652:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZjZGNhOWI0ZjA1ZWE4Mjg2NjEyMjRhYTg1ZDk3YjllNTI1N2VhZjdiMjU2MGQyZWFlMzVkMGFkMzZhOTM3ZjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc3NDAwYjQ3MzU2ZTRiMzJkYTA4Y2ZhMGNmODhhZWYxYzZhZDZjMWVhZmE5NGNjMmNhYzc0ZmNlOGI0MDM1NDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM0NTUyMDYyNWIyZDEwODQ5M2FhNGY1NjEzNmY2MTBiMTQ1YzA0MzAxNzUwMTQzM2I2MzQ2ZDE5ZmRiYzEyMTcifQ"
+        },
+        {
+          "resource": "repo://test/local-compatibility.test.js#L209-L320",
+          "version": "repo-lines-v1:sha256:9252224c1687d54e1e21a848255fc3dd3a8d55b1cd12ee14473dd5fc2370ef92:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEyLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJjNTk3NjBjOGZjODE4MDU3NmY3NWU4MzJjNDAzYzJmZmRiYzc0ODNiNDBiZjE4Y2M2MDIyOGRkMTJkZThhZjMxIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI4NTgwYjc2NTE4ZGFlOTc5ZmFlYmQwMjM2N2EyOTI5MmE1MGQ5NzYwOTIyNTFhMzhhNmNlMzA4ODBiYTQyODI1IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIxNDQ4YjZmZjI5Mjg2ZDhmYjFmYzhlZWZlYWM1YWI1YmFiMGMyZjZkZjVmOGEzZGJlNmY1OWVhZDMxNzc0OWRlIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI1Nzg4YzYzZGIxM2U0MGQ4ZGYzOTdlMGEzOTc0NTk0ZDQ2OGViYThjNjVkZmY0MDZmOTgyZjI2YTFkZWQyNGMwIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_da083b8f207c492babcb0eee4ecef413",
+      "statement": "WebService starts on port 55123 and stops itself when ring_api_state becomes connected outside add-on mode; it stores at most 16 concurrent in-memory 2FA attempts expiring after five minutes, limits login requests per owner to 10 per five-minute window (max 256 tracked owners), requires 6-digit codes bound to the same ingress-user attempt, validates sign-in tokens via acceptToken (409 on verification failure, 503 on StateWriteError), and trims 2FA prompts to 120 chars.",
+      "evidence": [
+        {
+          "resource": "repo://lib/web-service.js#L18-L137",
+          "version": "repo-lines-v1:sha256:eea518528367df98dc7c7534cac22ad92e2c82b444bc9fa619066b5ab7d8df3f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJmMzQ5MDJkMzVlNWEzNmNkYjBkYzU3OTEwNDkyMWRlNmU0NDM5N2FmNzYxNTE4YTIwMjYzYTQ0ZjgwMzY3MmFjIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0ODkzZjQwZTM3ODFlYjg5NmM4MmQwNDZhMDgwNjdhMTFlMzVjZGYyZjFkZmFmMjZmZWE5MGI4ZGI2Njc2NDEzIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJhNjVhMDc3MjE2NjNkMGJhMjlkNDgyY2FkMGFlMWI1MWQwODVjZWNlNjI5M2FiOGFmMmJkNTI0MGU4NmJiNmRmIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI3MjcxNjZhNTc4YWFiNWVlZTNmY2MzMjVhZmFiNDU0MmIyNDY0OTU5YmI2NTQ1MjJkNTI4YTBlOTA2Y2M5N2MyIn0"
+        },
+        {
+          "resource": "repo://lib/web-service.js#L182-L201",
+          "version": "repo-lines-v1:sha256:cb882af12b57b3e6fb202156139ff32f074890c4af903802e9cddb50cce9d030:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyMTE1YjU5YzM3ZmE4YmE1Yzk5MmU3NDIwZGFmNzRlOTA5OTg2ODliZTdjMzA5NjE3YWZjNjhlYzM0NmQxZDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImViOWEwOGJjMjlmNmViZWJlOWE1ZjAxOTAzZDk4NDVkYmNiNTg0MmE0NTVmMDdkNWY0MDAyZGFjMzJhNWM2MDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI5NzVlZWE1YTY1ZDM0Y2U2OWUxZjBiNmI5YWMyNjk5MGNiNmNlMDJmMTI5MzQyMGI5NDZkYzAwOTlhNmYyMTEifQ"
+        },
+        {
+          "resource": "repo://test/login-persistence.test.js#L10-L79",
+          "version": "repo-lines-v1:sha256:183235ce7b978c0edf7acaf1cff61ab51cd3538b2c702d1b447114724a181912:eyJzZWxlY3RlZExpbmVDb3VudCI6NzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ0MjU5NTBmOTI4OGY5MmMwYTY0OGE3YWMyZDdjYTVkZWE3NTVkZTY3NWIzNzEwMjBhNzMzMzE2YzI0MjA3M2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1ODBiNzY1MThkYWU5NzlmYWViZDAyMzY3YTI5MjkyYTUwZDk3NjA5MjI1MWEzOGE2Y2UzMDg4MGJhNDI4MjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFiYTNlOWY5ZjMxNmVhOGIzZjY0ZWJlMWY5YzQ0M2M5NjRhZWY2MDQ4MGZmMjFmZDM0ZDEyZGY3MjZkMWFlMjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY5M2IyM2Y5YmE4OGQwZTk5ODk0ZWUxNjg4YzYzMzUyNTBkNzY1N2U0OTM1MzNjOTY2ZWRkZDU3YzlhN2EzOGMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bca38ab6581c44f7b17d1be84f80c4f1",
+      "statement": "Add-on requests are restricted to Supervisor's trusted loopback proxy addresses (172.30.32.2 / ::ffff:172.30.32.2) with a 32-hex X-Remote-User-Id and system-admin in X-Remote-User-Groups; every request gets Cache-Control no-store, every POST requires X-Ring-Mqtt-Login: 1, body size is limited to 8kb, and errors map to 413/400.",
+      "evidence": [
+        {
+          "resource": "repo://lib/web-service.js#L12-L16",
+          "version": "repo-lines-v1:sha256:e5f102bdfba98780f96c00a94defff4bf137fbc0dc20caeedfb0209bf9307332:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzhmMzEwMmQ4YTJiNjJkZjBlZmNkYTIyZDBiNTQ0OTdjMjZjYjhlZTBjYjAxOTI2NDIyZmZlYjc0ODMzOTQ1NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDg0NTFlYWM4NzZmZTg1MmRlNmE0MjlmOGI1NzM2ZmVlNWU5NDg5ZTdhMDE4MGI4NDBhMGQyYTg0NGExNGQzMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2M3YzNmZTMwNDliYmZlNWExZjJhYjEyMWQyODE5YmU1YjYxYzY2ODYzYmVlNzI4MGM0ZTQ0YzQ4YmYxYTFkMCJ9"
+        },
+        {
+          "resource": "repo://lib/web-service.js#L139-L180",
+          "version": "repo-lines-v1:sha256:7a841e868382c1df857979762390961da1cd069810da5174e72a3a3b6df6788c:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2MjZiN2Q4YzdlNWJkNDc4MjJhNWZlMzc0MmQzZWFmMWE0OTRkZTQ4OTc4YzFmZjkwZTQ3MmRjZTlhZmQ1ZTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5OWJkZWZlZWFjYTYzNDBlMDI5MGRjODZlODg5Yzg5ZDVlMTg5YWE1YmE0NGI1ODViM2I3MDczNGY0YTYyZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc3MGRiMmVmNDFkMjRhYmFiNDMyOWNhMjIwMWZmZjk0NDQ2MWRkNTVjNGMzNjY1ODQwM2E2YzJiNDk3YjllYmEifQ"
+        },
+        {
+          "resource": "repo://test/local-compatibility.test.js#L67-L74",
+          "version": "repo-lines-v1:sha256:195d0d2e9685d2c15f5d4c9fa404302144f99ff95cdc32e2d949c836fe465384:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWY4ZTdmOTMwYTFkMDA5MTQxZDMxYTQwMGI2ZDcyYTYzMDBkYTZiMjAxMzgwMzkzNGUwMTRjNWI0YmE0MzU0NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODU4MGI3NjUxOGRhZTk3OWZhZWJkMDIzNjdhMjkyOTJhNTBkOTc2MDkyMjUxYTM4YTZjZTMwODgwYmE0MjgyNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODA1OTI5Y2NjNjllYzRiM2U5ZTc2NzE1NDg0Njc4NjU5NTViNDlhOWMzYzQ2Mjc5YTIwYjYzZmE1NjMyODU4ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjNiZDIxMjhjNTY0M2UwM2JlNGFhNWJkNTc3ZGRiODEzZjcxY2VhNzFkZTM4MjM1NDFjODQxZTQzNzk1NWJmZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d1b5f0a215f34632854a63c1c5eb76ad",
+      "statement": "The web template posts account/code forms with the login header, suppresses overlapping account submissions, shows the Ring 2FA prompt via textContent (no innerHTML), allows retry/back navigation, and exposes a reauthentication form that keeps the current connection visible; browser and Node tests cover these flows and independent 2FA attempts with delayed adoption verification.",
+      "evidence": [
+        {
+          "resource": "repo://lib/web-template.js#L410-L575",
+          "version": "repo-lines-v1:sha256:bd2e626c0eadaa684bc76538171c56cf9ce154cc0cb3085bf4ae6f740963d5b8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTY2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJiZmJhMWJiMTExZDRkYzUwOGJjMzg0M2E5ZjcwZWEwYjk4NDkwNjgzZjQ1YTRiYmMxNGFjOWE2NmQ3ODAxN2Q2IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI1OWMxMzU5MDY2NTYzMjNkMWM1ZWE0MTY1NGVlNjZhZmI1ODVhY2RjZmFlYWNhMTIxZDVlMzBiZjE5M2VlZGQ3IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJkYTlmODZkMjhlNzg0ZjlmZDMxZmI3MmQxNWY2MGNiY2VhYWZkZDY2OWNiZDViNmRhNzg4OGEwMjMzMjFlYmI5IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI4YzFmNmQ5ZTc1ZjFlODc1OTgyMTY2OWIzYTc3NGU2YjkxNGU3ODgwYzkyZjEzZWIzNmJkODM0ZjZkMmY0MTQ4In0"
+        },
+        {
+          "resource": "repo://test/local-compatibility.test.js#L96-L207",
+          "version": "repo-lines-v1:sha256:8c322e705da402951fd6adf8b88ea7280665c419a111e0ba32cdc2c0eefe26b8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEyLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJlODEyYTJlMTY1OGU2YWU1Y2MxNDkyYmE5NWI1Y2U0ZjgwM2MwNDRkMDQ4ZjA5MmRmYmI5NTNhNWI0MGRiOWQwIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI4NTgwYjc2NTE4ZGFlOTc5ZmFlYmQwMjM2N2EyOTI5MmE1MGQ5NzYwOTIyNTFhMzhhNmNlMzA4ODBiYTQyODI1IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI0MzVhZjg5YWUxZDEyYmMxZDZkY2ViYmQ2MjZkOThlOTRkMzdmMmJlY2FiMjQxYjBlMzEzMGZkMjUwZGM1OTkwIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI5M2I0OGJmNjNhMDExZWMzYTE4NzllYzk0YmQyODZhOGNmNGYyMzZiZjllZDI1ZGRlM2VkNWY0ZjM2MDg5OWEzIn0"
+        },
+        {
+          "resource": "repo://test/web-template.browser.test.js#L14-L105",
+          "version": "repo-lines-v1:sha256:21065e29987b5cc517a890ba0fc898e2f450291a6de05dc089cac191f44fc77a:eyJzZWxlY3RlZExpbmVDb3VudCI6OTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJjZTkyOTRiNWJlOGIyNWZiZjFjNzA2YTU5MzNlMWU4OGJmNGMwZGUwN2U4MDNjM2Q1ZjgwMTI4NzRiODZjYTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1ODBiNzY1MThkYWU5NzlmYWViZDAyMzY3YTI5MjkyYTUwZDk3NjA5MjI1MWEzOGE2Y2UzMDg4MGJhNDI4MjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkzNjE1NWNhYjMxYWU1NWU2ZWE4ZWVhZjdjNzdjYTIxYzNlY2M2NmY0N2FlZGZhMzJiZTAwOGQyODdiNDdkNmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.10.1",
+    "at": "2026-12-20T07:47:39.358Z"
+  }
+}

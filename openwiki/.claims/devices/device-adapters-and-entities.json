@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:e76708f665909db97ad0e58f312fa74fb105349e828ed361be9da5d2372eef66",
+  "claims": [
+    {
+      "id": "claim_baeb948b1bd14179bdd450261c581386",
+      "statement": "RingDevice derives the device topic as `${ring_topic}/${locationId}/${category}/${deviceId}` with availability topic `<deviceTopic>/status`, and drops state publishes whose entity topic is not yet a non-empty string (for example before discovery).",
+      "evidence": [
+        {
+          "resource": "repo://devices/base-ring-device.js#L24-L25",
+          "version": "repo-lines-v1:sha256:7e97e13451ceaf82b51babb8345066e9cceb361d8596c019e73458c4e4ef0b90:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGJmNDVmMTYyZmFiNTgzMWM5NmQxYjZmNWI0YjkwNDQ3ZmNhNDRmZDQ2NmU3Yzg4ZmI1OGMyMGJjYTc3OWIzZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmVkZGUzOGVkMTNkN2QxZWQxMTdiN2NlN2E3YWQyMWVhYzQ3M2Q5NTAwOGZjM2Y0MGIzNGQ0ZTg0MTcyNjk3YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmZiMmMxYjU0NWU0MDM2NjZkZDEzMDBjMTJiNjU5MGVjY2I4MTM4ZThmNjRlOTQ2NDY5YjFmMmU1NTc5NDQ0NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDI0MDAxMGFkMTVjZjUzMWVlYThjY2IxMmI3NDNmNDg1NTQyYmM3M2YxZTMwMGJlMTdjZjJmZGEwNTRmMDVhMyJ9"
+        },
+        {
+          "resource": "repo://devices/base-ring-device.js#L265-L272",
+          "version": "repo-lines-v1:sha256:193d58e857d6d2c2b2287b30d09571bcbeb65ba7dcf691d22e3be7ac1dd3395d:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWJjZmMwMzA1MDUwNDNmNjhlNzE1Mjg4YTQ1ZWJjZmU3NGQyYjc1YzBmZGRhMmIxZTY4NzlhNDczYTNjYWVjMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZiMDQ0OTE0Njk3MjJlODM2M2E5NGU0MDQ0NTM4ZTAxM2EyYTIxN2UzNmIxZTU2OGJhNjBhY2I3YjRjOGYyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzY5ZDhlODQzZDNjYjIyODgxNjRhOTRmZTdjYWY2OTM3NGQ5NmI0NmUzZDg3MDNiZWRjYzZkMGY2NDI5OTgzMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWM4ZjNlZmI3YzJkNmZjMDk0OWJlMWEyNWM2NGUzNjQyOWU1ZTlkNGQ5Njk3NjVjZDUzZmUyY2RiZjEwNmQ4YyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d512548f86f24e4fbd80f9d37fabafee",
+      "statement": "publishDiscovery publishes non-retained Home Assistant discovery configs to `homeassistant/<component>/<locationId>/<deviceId>_<entityKey>/config`, records generated topic properties and subscribes command topics on first publish, routes payloads via utils.event to processCommand, and clears previously persisted topics no longer present.",
+      "evidence": [
+        {
+          "resource": "repo://devices/base-ring-device.js#L184-L205",
+          "version": "repo-lines-v1:sha256:748654955b397c55e23eda21ea69f4c76215a28feaafbe407e539ffa6e264b02:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI4NmFiY2Q3MjllNDNkOWQ0Nzc4NTUwOTBkZDU2NGUyMGUyM2MxMGZiYjliZTQ0OWI2YWVkYzZkOTYzY2MxODQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM5OTJmNTA4YWI0NDY1N2JiOTg2NDUxMWJiYTRlZjE5YjBkNTk1ZmY5MWRlOTg1MWZmOGU1ZTIyZjBkMDE0ZjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdhYjYyYTVjNDYzODlmNzU5YWI0MDgyZmU1Y2IyNzU0NTQxZDRiZTc0OWY1YmEwOGM3NjBiMjhjZWM2NWU5NDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBkOWU1MmRhNmRlYTBjY2EzMjJkNWM2NzE5MGJiNTY1NjVkMzY5MTQxMWIwMjQ4NDcwMmQ4NWRmNTdlMjA1MjAifQ"
+        },
+        {
+          "resource": "repo://devices/base-ring-device.js#L224-L234",
+          "version": "repo-lines-v1:sha256:0afe98cf70aaf6ea100ecf6bc25d8dc5e6a9fc09dd19c0896768b48c6f0ad3d9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmNTRhODJlNmYzMzY0NzRlNGEzNTU1ODc3MTc5ZTA0MDg2MjdiOWY2NTgyNzA2M2RkMmE0YzYxNGRlODViMTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdhYzUyYTcwMjM1MWJkNzM4NDhlMjk1NTliMmNhNmI5OTA4ZTY4NzAwNWExZTM0MzkxMWY5Mzc3OWRlOTc4NTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc3NDAwYjQ3MzU2ZTRiMzJkYTA4Y2ZhMGNmODhhZWYxYzZhZDZjMWVhZmE5NGNjMmNhYzc0ZmNlOGI0MDM1NDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZlODk0NzVhOGJkZjJhMmQ0YTZkYzIzOWFiMDcyZmQxOWNkNjU0YjJjOGZiMWVhMjY0YmNlZjMzMzMxYmQwZDgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5aec6813832b4830aff6aaa11881a627",
+      "statement": "For alarm_control_panel entities with a configured disarm_code, discovery uses REMOTE_CODE or REMOTE_CODE_TEXT, requires a code for disarm via command_template, and the adapter only forwards arm commands or JSON disarm payloads whose code exactly matches the configured code.",
+      "evidence": [
+        {
+          "resource": "repo://devices/base-ring-device.js#L126-L134",
+          "version": "repo-lines-v1:sha256:3ac8e680face5a117dd388ec8c2141384c262ec81734411ab416d0164dbb98df:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDkyNWZlNzhmMjRjYTljODJkOGZhMzMzMGY0NWE5OWQwNjNjYTAwMDY1NTE3YTE5NDBkZTdhYmQ1NmI1YWYxYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWM3MTRmZDBkOTFiZTRmMzYzNjcyM2MwMDUxMDBhZGJiOWRjMTRlMDYwYzAyNGY1NjA1NGQzY2YzMmFiZWFkYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDIxMzJkNGE1ZmE3NWNhNTVlZmY4M2E1ZTk1MjQ3Y2RhOTU3MDcyN2EzNzc5MzMyYTI3NjA3ZGU4MzQ4MGZlYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDE1ZDkzZDRlNjlhZGRhNWEyNWM0NWU2YWZmZmJmYjFkNTM4YTcwYjEyMTJiNzQxNDdiNjJkYjdjMmQ5MWZkNiJ9"
+        },
+        {
+          "resource": "repo://devices/base-ring-device.js#L210-L218",
+          "version": "repo-lines-v1:sha256:8c063e3a9fbb0ca8e2ca1992e6c8300edaef8cce3061a929561e3361365d6728:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjVlMzg3OWFiMTE3MmJiN2IwOTZmZTdjNTg4MzA5OThmNWJmM2QyYmJmNGQ5ODI0MWMwYmZlNjI3NzBjOThjMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGRiMzM5YzE3ZDRjYzU0ZTcwYzRmY2ZlY2I2MTFiYjllN2QzNjNmMjViMThlMDkyM2ExZDMwNmNjOTU5MjRlNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTVhMThmNGQ2MGNjZDBlNTFhMzQ2ODEyOGNlYTQ0ZTAyNmQ3ODYxN2Y1ZGI5ZTE3MDYyM2ZlN2IyY2RiZTc0NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTgxNDE3ZjBiNjQwMjUzMDUxYTRmZTc0NDgxNTdjMmFlOTg1NjJiOWY5MGQ2YjJkMTVlNWZlOTNkMDM0YmI3YyJ9"
+        },
+        {
+          "resource": "repo://devices/base-ring-device.js#L58-L64",
+          "version": "repo-lines-v1:sha256:550db7bf581b2c5baf61b2bcd02a38a71126c6952127ce55fee72facb740cb4e:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzZkZmZlYTJlZWU1YmNhNTMyYjIzMGMwYTEzODhiYTQ2NzBkYzE1NjllNDc5YmQwMjA1MDMwYjMwZTY5NzIwYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjJhOGNhY2IxYjYzZmI0MDNkNWViZDc0N2NjMTc5NmZmOTUwYzU4NTcyOGVmYWEwN2NhNDVhNzkxZjBhN2ZiOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzk4OTYxOWMzYzVmODVkOGYwMzY3ODNiYzM0NWRlZjViY2I2Mjc4NWEzODVmODM5NThkNTY0ODUxYTQ3MzM4NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWRmMjY4MDg2NjU4MGUzNDk4MTcxMDRlMGEzZmQ2OTI2MTE3N2YwZjExMDhkM2RjYTVhOWY3OTQ3MTAyN2Y5NyJ9"
+        },
+        {
+          "resource": "repo://test/mqtt-device-state.test.js#L13-L80",
+          "version": "repo-lines-v1:sha256:edaf7440d18be97bee55d72a30509055354e2c554f718e0cbe23066355051294:eyJzZWxlY3RlZExpbmVDb3VudCI6NjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM5OTgzMTZmYTVlYjdiNDcyM2M2ZTI3ZTgxYzNjYjFmMGZjYWI1YTdiODczZTQ4NWFjZWE3OWE4NDRjZDgxMTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1ODBiNzY1MThkYWU5NzlmYWViZDAyMzY3YTI5MjkyYTUwZDk3NjA5MjI1MWEzOGE2Y2UzMDg4MGJhNDI4MjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI4MzAyMWRlMDAzNTIzMzAwYzBmZWYyNWJiODI2ZDcyNGIxNmZhMWQzMDdhNmE2YmViMzEyMzEzMTFjM2Y2MGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ2ZWE1MTAzNjU4NTk4MDNmOTc5YjgzMWMwOTQ4ZjY0Y2Y2OGYzNGFkZmMzOTczNDQ0ZDI3ZjM4OGVhODEzM2MifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_27e43aaed7ce4cc6953260bd1f56ba3c",
+      "statement": "RingPolledDevice tracks availability with a heartbeat of 3 decremented every 20 seconds, resets it on every device.onData and publishes state only after discovery while online, and its publish() sequence is discovery, 2-second wait, online, then publishState().",
+      "evidence": [
+        {
+          "resource": "repo://devices/base-polled-device.js#L18-L34",
+          "version": "repo-lines-v1:sha256:8a3c260df5f4903090a2931135cda7f2165a05b04ea3543e670a152aa59fabb9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhNzY5ZWQzODhhMjdmNzBjOGNiZjEyNWJhNGZhODNjMGFlY2EwNzZlZTNmZTkwN2UyZjczNjdlOTNkMjljOTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYyNjI3YzM3ODU0ZDUzOGU2ZGNiZjA2OWY4ZTY0NzEyODI4NGRiMGY4YWIxZDA2ODdmY2EzZDlmNjA1NDdiNjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNkZGFiYzE4ODU3MTRiZjA1NGExNDUxZWU4OTE0ZmRjM2JmMDU4MzQ4MGIzZDdiMTQzOTdhOWRiYTQ1NGNlMzEifQ"
+        },
+        {
+          "resource": "repo://devices/base-polled-device.js#L43-L64",
+          "version": "repo-lines-v1:sha256:5643ec24bb9012ca855a88074b730d60e52fd052cd17c1269317c85d30adfcb7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2NjViNmJhNjU5NmVhMDNlNjgwYjYxNWMwNjM4NTA4MTE5ZTJmNjkxMjRkZTQ3ZTI0YTdjYTE2ZmEwZTJhMmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgyNDkwYjczNDEzZGZkMzEwZmE1MWEwYTM0ZTJjNGQxMmU4N2RjYWFkNTkwMTM0MGRhMTBjZWRiNDc4OGJmMmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJjOTRkYjRmNmMwODU4NzM2MTRlYzM4NGIzZmIzZDEzZGI0ZTUyNDQwYzFkZDZkNzdlMGM4YzgxMmQ5N2RlOTIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c5f1553ec62c45f6b3fcc2e50b7a7c48",
+      "statement": "RingSocketDevice only publishes discovery when the location hub connection is reported connected, publishes state on onData only while online, and derives its diagnostic info/battery/tamper/wireless entities and JSON attribute snapshot from fields on device.data.",
+      "evidence": [
+        {
+          "resource": "repo://devices/base-socket-device.js#L10-L30",
+          "version": "repo-lines-v1:sha256:d5ed414539e072dbe78a3e57e03b7d7d6a8e4970765b3b22606495e2dbfbf93d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkYmQ4ODdmOTkxYTA3OTE4YTU5OGUyNzMwZGE0YjA2YjA2ZmIzZTliYTUwNTNmODE2OWYzZGFmOTE4MWE4ZWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEwNGUwNmE1MWIzY2ViYjhlNmNiY2QyYTc0ODUyMzhhMmYxNjk1NjQ4Y2Q4MDRkMjc2ZTg2YTc3MjgxOTc4MGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUxYjZmODY2MmMzMDg1Mjc2YmUyMTZmOTcyMDI4YmRkN2M2ZmJiNDNhNGU2MzA4OTUyMGExYzIzYmY3NTZmMDgifQ"
+        },
+        {
+          "resource": "repo://devices/base-socket-device.js#L34-L77",
+          "version": "repo-lines-v1:sha256:98c5b46d4cfc5927c6230f48a27c622fc61e8fa89277ce1f812b594bf4c50cf7:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhNjlkZTg4ZDI0NTk4MzkwNjZmYjRkZDZjMjNkNjdhOTVhYjU5NzQ5NDJlMDgyNDJjOWEwNmEzZDE4MTU2ZWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUxYjZmODY2MmMzMDg1Mjc2YmUyMTZmOTcyMDI4YmRkN2M2ZmJiNDNhNGU2MzA4OTUyMGExYzIzYmY3NTZmMDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg2NTEwNzllYjMwODBjZmY3MjM0MTk3MTdlNDg3Yjc3NDU2ZjNlZjI1OWQyNWQ3NWMwMTRmYzI5ODk0YjAzMTAifQ"
+        },
+        {
+          "resource": "repo://devices/base-socket-device.js#L81-L126",
+          "version": "repo-lines-v1:sha256:1bedd4883e1fb540c13399a777c353e91e3f7bbb02dddc4939cd909eacc5df23:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViMWIzNTcxNjc3MzBhNzcwM2M0MGFhZjRiMzljN2YyZTdhYWNiZmFjMTMwOGFjMzI3ODg5ZGU5ZjczZGQ2YmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhN2Y3NTg1ZmNhM2E5ODNjOGJlOGVhN2JlNDFkMmUzNzVjNTFlNWNkY2MyZTdhYTQ3M2FhZGNhYTljZTgxODEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg2NTEwNzllYjMwODBjZmY3MjM0MTk3MTdlNDg3Yjc3NDU2ZjNlZjI1OWQyNWQ3NWMwMTRmYzI5ODk0YjAzMTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3OTRkMDJhODEyMTk0NGQxNzZkMjY1ZTliYjljYzU5ZjZhYjg5MGJjYWRmOGFlZmRlYmRiYmI0ZjJlYTg0NDQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e6696578f57548f99c4468533fadf42e",
+      "statement": "RingMqtt.getDevice() is the central mapping from RingCamera/RingChime/RingIntercom instances and Ring deviceType values to concrete adapters, attaches childDevices/parentDevice via parentZid, adds security-panel or bypass-capable context for alarm devices, and returns ignore or not-supported for excluded types.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ring.js#L354-L457",
+          "version": "repo-lines-v1:sha256:4de12660defbf36cde0f49585e0f30464c87d6a834a0eeab2c5d915fd339e4be:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA0LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIwYmViNGIxZjFiOWI4NGNkYjA1NzJmNGMxNmQ0YzJhZWY3MWNiMjhlMTM2OGFiODJmNTAwNmM0ZGM0Nzk3YzI5IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0ODkzZjQwZTM3ODFlYjg5NmM4MmQwNDZhMDgwNjdhMTFlMzVjZGYyZjFkZmFmMjZmZWE5MGI4ZGI2Njc2NDEzIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI1NzkwMjliNzhlMmNmNzliOWY3NGYzM2NlOTA1OTM0Yzc1NDQ2N2UwMjhkODFhNDI4MmUwYzliZDhlMDA5NGM1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIyNTRmZDdhZDVmYWY5OTE4Y2I5YzAwZDMxMTYzNzIyOTViMjcwOWU2MTdhOGQ0MzAxOGQ2OTgxYTJjNjgzYjk5In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_cf99217e5ddf444494547a50d6fda567",
+      "statement": "Thermostat consumes its thermostat-operating-status and temperature-sensor child devices via their onData streams and ignores a standalone temperature sensor whose parent is a thermostat during discovery.",
+      "evidence": [
+        {
+          "resource": "repo://devices/thermostat.js#L10-L47",
+          "version": "repo-lines-v1:sha256:c4992050edc1cf9d4a0df09f0b30db5afcea3972dadd40885b7be2de039ad031:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhYzcwYzg0MDg1N2VkNWZhZDdhZTQ0MTc4OWY1ZGJiZGY5ZTNlYTg5N2M4OWRkMzhkMzJmMTc2NjUwYzcwZDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA4YzdlOTQyNDk2NmE5MWQxYjcxMTgzMTg2YWFlOGE5NmQyOTRkNGQ3OWRlZmRlZmY5MTA4M2YyMmZkYzZjYTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFlYWQ4YTZhMTllYzcyZWYzOGI1ZjU3M2I5M2FmZmViMWI5NGZjY2E1MjIwNzE0MWQzNGMyODBjZjBmYTA5ZDYifQ"
+        },
+        {
+          "resource": "repo://lib/ring.js#L436-L441",
+          "version": "repo-lines-v1:sha256:9fa6c2b5cde9109bbf911cda11f05eecca9bb3f359a6961244fb94c0a67d5fdd:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmMwNGIyNjE3NzI3N2MzN2EyMzJmMzEwZDNhMTdhNTI2NjA0MmYyOTRhZjBhMWI0YTAxMGMzMmI2NDlmNmI5MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGM2NDc5Y2MyMzA0NDBmZDQxZTgyMjQyMTg2Nzk2OTg1NTlkMjg5M2JkNjdiNDM4MGFmYWI4MTFiMzhhNTVhYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmJiZWIyOWVkNjZjMjA0M2Y4NmExMTA5NWIwZjk0ZTk5ODg4ODJkM2EwNTYwMTJmNjNkNzY2NGUzNzg3YWJkNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWExMmMzYTk2YjI4MmQ2NjdiMmRkZGJhMGIzMTg4MjU4NDkxZDNmZWJhMDk4Zjc0ODlmYWFiZjlhOWU3N2I5MCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7c5c85d64e8646b8889c135de0a2a88a",
+      "statement": "When enable_modes is set and the location supports mode switching, ring.js adds a synthetic location.mode device handled by ModesPanel, a polled alarm-category adapter exposing one alarm_control_panel entity that maps Ring modes to MQTT alarm states and retries mode commands.",
+      "evidence": [
+        {
+          "resource": "repo://devices/modes-panel.js#L20-L53",
+          "version": "repo-lines-v1:sha256:53b88f2c2e272712fdceec49b554c68910fbf5ebd508735e26424200ec8e37dc:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwZDI2OTAxOTRlNjU5NzRhOWVkMjIwYjdiNTlmMzk4OWFhOTM4MmYyYTA3NTAyODY5OTI5Y2M4MWRmOWMzYTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5OWJkZWZlZWFjYTYzNDBlMDI5MGRjODZlODg5Yzg5ZDVlMTg5YWE1YmE0NGI1ODViM2I3MDczNGY0YTYyZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAyNDdmYmUxMzcyYjQ5MWUyY2Q2MzNjOGRjY2IwOGNiYmQ4YjQzNjBkMmQyZmY2OGViYzg0ZGU4ZDk0NjcyYmYifQ"
+        },
+        {
+          "resource": "repo://devices/modes-panel.js#L4-L18",
+          "version": "repo-lines-v1:sha256:82d7473c8241f624756b40dc7e79f65a4bcf3a17601bbf20d66e9285d34e5305:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhNzg2MDUwOThlZDgxMWQ5YjBiNWRhMjFlODE2NmM4MDhkZjdlYTVmMDljMmRiNDA3OTFhMzcyNjA0MjZhMDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE4MzE0MmE1NmY3YWMyNzE3MjdlNDAxNTY0YzdlYmMwZmM2ZDNkZjhjNDAwZjgyNTM2OWJiMDg4ZmMzOWI2NDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA4ZDNhMWYyMjRlYTg5ZmRmMDRjNWIyNThjYjA4OGFiNzRjNjA5ODJjNWY5NTczMmJiNjVkZmMzNzE5ZjBhMDMifQ"
+        },
+        {
+          "resource": "repo://devices/modes-panel.js#L56-L75",
+          "version": "repo-lines-v1:sha256:a4bbb8e76547cd9872c4c43fa1d3206a277d8f3bf283d48f2f8d03542f65970d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBlYWI4ZGQ3OWJlYzQ5MWE5YWNmZWI2NmJlZGMxODliNTU0OWM3NWU0MDY2NTE2MjAzMWY2ZDFmMzMxODNmMGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5M2QzNGZiZjRkZWI3NjQxZWUyMTg5YzQ4YjFkMmFmMTExMTFjYmJhMTVhZjJlZDI3MDJjNDE0OWZmNzdmMjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjllZWZkZTExMGVhOGUxN2ExNDk1MjU3ZTYzMDc0YjhlMzE0ZDI0YmE2MjE2Y2JhOGE3NmIzOWE2YmU1ZTc0MzkifQ"
+        },
+        {
+          "resource": "repo://lib/ring.js#L283-L294",
+          "version": "repo-lines-v1:sha256:a0f2f5a8753c14142603529d6f370e8a7ce1641427ee14d1f257c82c39a83893:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0MmViNTFjOTZhODRmNzRiZjE0ZDNkZjZhNjYyZDQyMmFmZmE2MTFiOGExNDI0Mzc1MmE3ZGQyMWRiYTIyZDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MjJjNDJjZDE5YzZkMDNkODA4YzQ1MjcyMDU1MjgyNWI3ZWExYzViNDkxYjIxODUxMWNhYzc0MTVjZjlkOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEzODQzOTEyYmM0ODA4MDAxMjU4MTlkYTkxMWY0ZWFkNjlmNDlhODdhMTA1OTA0Yzc1ZGVjYzBmZjYxYzM4M2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA5ZTk2YjQxZDNkM2U4N2YxNTY5Y2M2Y2E4NGJjMjNmYzMwM2MwOGNhNDc2NGIwZTNiNjgxMDU4MmQxNjQ3NzcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9f8ff42717bc46c68c9381fe5ebfa9df",
+      "statement": "Command listeners forward the entity-relative path to adapter processCommand handlers, which validate payloads locally before calling Ring SDK operations; Lock sends lock.lock/lock.unlock, and Thermostat validates mode/temperature range and debounces paired auto setpoint updates.",
+      "evidence": [
+        {
+          "resource": "repo://devices/base-ring-device.js#L200-L220",
+          "version": "repo-lines-v1:sha256:2cbdaac1ff53f8fad49f56bec440957ae7a574300bee676c675fa2be8d2d15c5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlmYzQ1NjE1NmRiMzBlMjBjMTgwZDYyNjkwY2VlZTJkZDIzZmEzZmQ3YzY5MzdmY2FiZGJkZmUyOGM2MDljZmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJlMGQ2YjQwZGZlYTQyNmVhNWZiZDE3OWRhNmZlMDBkYjQ3ZjcyYzcxMDczZDU3YzMzYjhlNDA5ODBhOGJhZDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk0MzEzYjU0YWVjYWRmMDM5ODY4MjEzOWY1ZGRjMGRkMWVkZjBlYjE1YTc2NzZlMWY5MTU1NjYxYzc2NzNkOWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc3NDAwYjQ3MzU2ZTRiMzJkYTA4Y2ZhMGNmODhhZWYxYzZhZDZjMWVhZmE5NGNjMmNhYzc0ZmNlOGI0MDM1NDkifQ"
+        },
+        {
+          "resource": "repo://devices/lock.js#L30-L54",
+          "version": "repo-lines-v1:sha256:b2e36acb4cc2448863f657dab4f642386fb79509f33c9171ac85d239e8276495:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkNmExZTZiNjk5MDc5YWU1M2JhMDM2MWRhNDdhMTg5MjQ5NWUzOTVjYTlmZmU1ZTc3NmVmMGE2N2U3N2JmMTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk1NTFhZGQ2ZTgzZjJhYWZlMDViOGU1MzBkODc2M2RmOTBmNDAzYTJlN2EwZWExZTIyNTAzYjZjZTMxNWUxOWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://devices/thermostat.js#L141-L165",
+          "version": "repo-lines-v1:sha256:5318d6f71034e0fe26ba7d305e14e7a02f3ac5a70db4fd750b6266a584ad600a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkNmExZTZiNjk5MDc5YWU1M2JhMDM2MWRhNDdhMTg5MjQ5NWUzOTVjYTlmZmU1ZTc3NmVmMGE2N2U3N2JmMTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI4MGNmMjRiNDQxZTg1MDE3MmU5MmQ4OWI2NjlhZmJmZTdkZWE0YTJhMGZkNWYxOTE1YzIyYzBmNjZmYTJkNTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjljNDQxOTZmYzYyZWNkYzcxNTRjZDRkYzk4YjA2NjE2ODAwOGE5NTUxZDAzMzliOGYyMmZhNzk2MTA2NmU1MTkifQ"
+        },
+        {
+          "resource": "repo://devices/thermostat.js#L188-L253",
+          "version": "repo-lines-v1:sha256:1b6d4afdf962443f107b67c7702226153466cd320fda40c2993839ac3dde919d:eyJzZWxlY3RlZExpbmVDb3VudCI6NjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzZmVmMzBlY2MwNTc3NTFkODRhMzdkYmFjZjkzNjE3OWJhZTZmNzNmN2Q4ZmJkNGE1NWYwMThhZmE0ZGE3NmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5OWJkZWZlZWFjYTYzNDBlMDI5MGRjODZlODg5Yzg5ZDVlMTg5YWE1YmE0NGI1ODViM2I3MDczNGY0YTYyZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZkZTgwNmQ1NGQ3MWYzYjg1OWYxYTU5Y2RlODYxNTQzMGFlYmU3NzdjMjYxMjgwZGQxMmMzZTVlMzA5ODBhNTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c267cb09a3c6453785e3c06e116d34a0",
+      "statement": "cleanupInactiveDeviceTopics clears MQTT discovery/state topics and removes discovery-topic inventory for devices absent from the current active device list while leaving saved device settings intact, including saved settings for filtered/inactive devices.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ring.js#L501-L514",
+          "version": "repo-lines-v1:sha256:d4e66f0e7c42dfceeeac15a60c04b4de2cb86854cae213ebd332c95c19bf9b51:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1MDIzMzRiZGQ5MDQ4Y2VjOGFlMmMwZjk0ODE5M2NmMWIwYjczMTE3NDQ1ODdkZTAzMDQ2MTdiYjg4MzQ0ZWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5OWJkZWZlZWFjYTYzNDBlMDI5MGRjODZlODg5Yzg5ZDVlMTg5YWE1YmE0NGI1ODViM2I3MDczNGY0YTYyZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE1ZDY1ODhmYjJlOTM5MzViZGJmODdlMDI0NzIzNGNjNzExZmYxNmVmZDYxYjMwMWY3YWJlZDM0NTZlM2U1OWEifQ"
+        },
+        {
+          "resource": "repo://test/mqtt-device-state.test.js#L126-L183",
+          "version": "repo-lines-v1:sha256:676987c8da332e1be99d4420c2a5e2e08c34eb85e4ee93c296113567d7842537:eyJzZWxlY3RlZExpbmVDb3VudCI6NTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2ZGEzYjcxOGFlOWNkOTEyYTk2M2NhNTlhNjE5YjE0NjRjNWFlZDQxODIxNGY3ODkyYTRhOGNiYzhiZTU1ZjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1ODBiNzY1MThkYWU5NzlmYWViZDAyMzY3YTI5MjkyYTUwZDk3NjA5MjI1MWEzOGE2Y2UzMDg4MGJhNDI4MjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFhMjJjNGJjZWRkZGUzNjdhNjZjYzJkNjc1N2ZkNDkzMGU4NmQ4ZGE2MmQwZjk4OWIwMmY1MmJhODNkMjQxZGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.10.1",
+    "at": "2026-12-20T07:47:39.358Z"
+  }
+}

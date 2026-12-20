@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:036bb3f117a275e72048daf8ca3601b26a460c8d1905d26eb992027a978721bb",
+  "claims": [
+    {
+      "id": "claim_b4f5a0beb6654c468913a4c7a8276f98",
+      "statement": "Camera extends RingPolledDevice and persists snapshot mode/interval, event selection, video mode, and motion/ding durations through device saved state while exposing camera, stream, event-select, snapshot, and motion/ding entities.",
+      "evidence": [
+        {
+          "resource": "repo://devices/camera.js#L275-L298",
+          "version": "repo-lines-v1:sha256:310e31c54b76e80128c6bd442f6c7c4009019a5ce4a35480fa8eb835b9095668:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0ZGY1MjkwY2IyY2VkYzM3OTAyYTQ5ZWVlNjdlMjY5ZjQ4ZTQzYjAzMmU5ZjYzY2RlMDYyYzU2MGE0YmE1ZWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI1ZjQ3MWMzNmVhMjk1NjQ4MThkM2Y0Mjk2NWEwZjM3MzA1ZTBjN2E4NDUyMDJiMzM0M2E5NTM0MWQzMzEyZTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNhMDEyM2ZjNzMxZGFlM2YxZTI2YjVhMTc4NGJmZGI5MmQ4ZDQ2MDc1MGEwOWEyZTA4YzhjYTg2OWZkZGUxNTgifQ"
+        },
+        {
+          "resource": "repo://devices/camera.js#L35-L133",
+          "version": "repo-lines-v1:sha256:8d89f12c5f428c856aa66fbedec43205950619838fe07160e123cb78368ae657:eyJzZWxlY3RlZExpbmVDb3VudCI6OTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4NDg2OWVjY2JjOGExNDk3MGQyMDE0MmIzNWE5YmI0NDMyMDMxYmIxNTAwMGUxYWM2MzQyMDM3NGUwOGY2MjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEwNjIzNDQyM2QwNDRkMGZlMTBiNjg2M2I3MjI1YTI5ODc4YTA5MTA5MDJkN2U5MDMyNzZkMTQ1YTY5MjE4NTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg2NjRmMzQ0MjAwNzQ4ZDE0OWQyZWFjMmQyMWY2N2NmNGVjYmY3NWExYWFhM2Y3ZTYwYjUwMzkxZmEzNDQyZjQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3bd86e7ed5674daaa8ab847fb7fb47d7",
+      "statement": "Camera snapshot refreshes skip blocked snapshots, retry failures up to three times, cache the retrieved image/type/timestamp, publish non-retained image and attribute topics after discovery, and rate-limit on-demand snapshots to one per 10 seconds.",
+      "evidence": [
+        {
+          "resource": "repo://devices/camera.js#L1192-L1204",
+          "version": "repo-lines-v1:sha256:42a856f5b695f4cf3be49fd02255444a32ca29449dfe7678d0f10c20c0448bee:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIxYjc2NmNiOGEwZjcxOTkwMGY3MTQ1NjZmNjRiZjllZjNiNDYzN2NkYTAwMmEzYTQ3NGJmN2YwN2Q0Njc0ZDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5OWJkZWZlZWFjYTYzNDBlMDI5MGRjODZlODg5Yzg5ZDVlMTg5YWE1YmE0NGI1ODViM2I3MDczNGY0YTYyZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY3Njc4YjQ4NDg5YmMyZGE5MmIyZjJlNDNlNjdiYmQwMTMwMjg4NTUzMDk2YmUyOGZkYjhhMDk2ZGJlZjA5ZWIifQ"
+        },
+        {
+          "resource": "repo://devices/camera.js#L796-L869",
+          "version": "repo-lines-v1:sha256:b529f89ee48b88d7491c77e788e17ab2f4575890f94675ba75b0896596366a11:eyJzZWxlY3RlZExpbmVDb3VudCI6NzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEyZjExNjQ0Y2I4NTZhOGNlZmRhNTE0N2ViOGVkNzA2ZWQ5ZjQ5NzA0ZDRhMGUxN2Y2YmVkZWY3ZGVmMTMxNmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImViOWEwOGJjMjlmNmViZWJlOWE1ZjAxOTAzZDk4NDVkYmNiNTg0MmE0NTVmMDdkNWY0MDAyZGFjMzJhNWM2MDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMzNmRlMDE2NjUxYzFkNDFmYjA2M2Q1Yzk1YTcxYzY0MzQ3NzJmM2NjODMwZDYyZjhiNWQ2ZjBkYjU3YWY5OTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0f5030a16d1f496aa766340d52bc15cc",
+      "statement": "Event selection parses numbered Ding/Motion/Person/On-demand choices with optional Transcoded suffix, resolves history in pages (person filters motion history across up to four pages of 50 for ready person events), polls Ring transcode downloads, and sets URL expiry to two-thirds of X-Amz-Expires or ten minutes.",
+      "evidence": [
+        {
+          "resource": "repo://devices/camera.js#L155-L176",
+          "version": "repo-lines-v1:sha256:984b43915cb8b88acaf3c30471b16f7248a383373e13c3f5f321614f5aa74a44:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4YTQ0NjgxOWIyMTViYTQ1MTQ3NzIyMDY0Y2VlYTU3NTYyZGZjNjNkOTdlYmYyNmIwYmJlNDIxNDA5ZDEyMjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQwOTNkY2UwMmZhM2U1YzBiOGMxYzg2YWM2N2U4NzYzZTNhMjQ5YWFhZDAxZjlhOGVkZTJkNjcyNzE1MGJkNzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3ZDFlMGExMWU3MTkwODFlZWQyYjYzNWQ2ZDBjOWE2YmJkYTJkZjRhM2Y4ZjkwZTJmZjgyMTQwOTdhOGNmYjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVjMDg5ZjI2NTJhYWVkMzE3MjhhZWY4ZDQxZTllN2JmOGFiYTQyNTc0MGI0ZDQ3ZWQzZTgyYjM5NzQxZTRiMjQifQ"
+        },
+        {
+          "resource": "repo://devices/camera.js#L871-L1020",
+          "version": "repo-lines-v1:sha256:99df89855d574753eaca551a108302136d233bf58ca0e64698e9c8f86e022905:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJjODdhMzlhNTI3MTc3ZjIxYzc5ZDA5ZTUyZjcyMGM0MjcwYTc1NGFiYTI0OTkxY2FhYzc1MDczM2FhYzA2ZGY2IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0ODkzZjQwZTM3ODFlYjg5NmM4MmQwNDZhMDgwNjdhMTFlMzVjZGYyZjFkZmFmMjZmZWE5MGI4ZGI2Njc2NDEzIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI5OTliZGVmZWVhY2E2MzQwZTAyOTBkYzg2ZTg4OWM4OWQ1ZTE4OWFhNWJhNDRiNTg1YjNiNzA3MzRmNGE2MmQ4IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIwY2FiOGIzOTVlYjkwNzk5MDU3MjIxMWFkYWZkOGEwZjQ1ZWNiMjNkZjNhYzgyZTY1ZDkzZWZhMmE2MmFhMzUxIn0"
+        },
+        {
+          "resource": "repo://test/recording-discovery.test.js#L69-L81",
+          "version": "repo-lines-v1:sha256:36f182966d69b9e4788c090045e189b09ed0d283596408e2acb64968ab7cd422:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVjOWJmMWM2ZDNhODM0YmI5ZTIzNDE4YzE5NWI1OTM2YzQ2ZjRkNmI2NTkwMDE3ZjczNzM3YmU0NGFiYzdhOGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1ODBiNzY1MThkYWU5NzlmYWViZDAyMzY3YTI5MjkyYTUwZDk3NjA5MjI1MWEzOGE2Y2UzMDg4MGJhNDI4MjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFhMjJjNGJjZWRkZGUzNjdhNjZjYzJkNjc1N2ZkNDkzMGU4NmQ4ZGE2MmQwZjk4OWIwMmY1MmJhODNkMjQxZGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY3ODkxN2IyZmJjNTdiN2VhZmMwOWRlMzNiMzk5YmRlOTczMzVlMjc4OGRjNDlmMjkwOThmYjg2ZmY4M2Y0MjIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d979c1f2e6f94a91a5020662df59fc73",
+      "statement": "Asynchronous recording lookups use a per-request Symbol token so stale history/transcode results cannot overwrite a newer selection; selecting a new event stops any active event stream and clears the old URL/event ID.",
+      "evidence": [
+        {
+          "resource": "repo://devices/camera.js#L1342-L1365",
+          "version": "repo-lines-v1:sha256:7027f2c8b88de9389251da34efe4853299df02c824168873538c0de3c88e6ec0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyMDdmMDE2ZWEzZTJmMjkxZTZmNTYyM2RiMDA4NjVkYTAxMGZkODA4ODdjZGE5NzlkMjI5N2ZjZmE0YzYzODciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5OWJkZWZlZWFjYTYzNDBlMDI5MGRjODZlODg5Yzg5ZDVlMTg5YWE1YmE0NGI1ODViM2I3MDczNGY0YTYyZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY5ZTVhMmY5MmI2NmI2NGMzMTM0NTc2NzhmZGIxODdkYTE5ZjE1MzgzNDM4OWZkYzg4NzhkY2U1ZTJmODBkZDgifQ"
+        },
+        {
+          "resource": "repo://devices/camera.js#L871-L925",
+          "version": "repo-lines-v1:sha256:0ce86864d117c257d621e008a3dcdb1df7110a87c5f9c8646b3e0615b963d7d6:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4N2EzOWE1MjcxNzdmMjFjNzlkMDllNTJmNzIwYzQyNzBhNzU0YWJhMjQ5OTFjYWFjNzUwNzMzYWFjMDZkZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5OWJkZWZlZWFjYTYzNDBlMDI5MGRjODZlODg5Yzg5ZDVlMTg5YWE1YmE0NGI1ODViM2I3MDczNGY0YTYyZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZjZjdiYTdmNGZlMjAwODg5NjRjNWZlODhkNTg1YjhmNTI3ZGM3NDAxNjM5MzkxNWI3ZmM0ZTdmNzY5YTI4OTUifQ"
+        },
+        {
+          "resource": "repo://test/recording-discovery.test.js#L160-L230",
+          "version": "repo-lines-v1:sha256:6d58855b29d783bd9fcaf7c28558b2a4dc78044cc73c2a7e5c01a3ec5103b01b:eyJzZWxlY3RlZExpbmVDb3VudCI6NzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2N2UzYTNlZTUwNTY3NjNlNjQ5OWZmM2Q1MzZmMGVkZWM0NzhkMTE4YjA3NWE2YzdmNTMwOTM4Mjc1MGUwNTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1ODBiNzY1MThkYWU5NzlmYWViZDAyMzY3YTI5MjkyYTUwZDk3NjA5MjI1MWEzOGE2Y2UzMDg4MGJhNDI4MjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRmMWQyMTNkNzFhZmI1ZTZhNTIzNDgyNzAzN2FkMGYzNzQwYTMyZWFhZTc5MTQ5YWE3ZDUyZDZlNGZhZTU3NzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f577ae55f0e7474caa0effdda3b61a6c",
+      "statement": "The Node Streamer binds a WebSocket control server on 127.0.0.1:51883 path /ringstream, spawns the Go ringstream helper with -daemon, -control-url, -rtsp-listen :8554 and -ffmpeg ffmpeg, passes only PATH plus optional RTSP credentials via environment, restarts the helper five seconds after unexpected exit, and stops it on shutdown.",
+      "evidence": [
+        {
+          "resource": "repo://lib/streamer.js#L11-L15",
+          "version": "repo-lines-v1:sha256:558ec21b2ed010e1275e2a379104e6153d24b527888e56259faf24fbd094ed58:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTk0Zjk1NGQyM2FkYTg5ZDZlZTdiMTI2MjVkMjJlMzVlYWNiZmQzZDM2Yjg4YWQ2OGQyMTljZWVmODBlMTQwNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGNmZDgzNTE3NTE1MGRmODFmODFhNWMzZjhkYTY5ZGNkY2VjNTRkMDM2NGVlMDRhYjUyMWM0YmUxMWM5MDE3MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmU0YWU0YjllZWUwZjE2ZjFkM2NkNjViMDIwZDNlNzY2ZjA5NTIzOTQ2ZDIzMGNkMjliZTBmZjk3ZjQ3ZjEyMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWEwMTMyNWNlMGYyODI5Njg3YjBmNmQ2ODljYTZmMzZkMjQzNzhhODhhYmY1MDAyZGE5YjlkNzhiNjI0YTQxZSJ9"
+        },
+        {
+          "resource": "repo://lib/streamer.js#L171-L226",
+          "version": "repo-lines-v1:sha256:dea0b7815345064fe9119c351beeeb816db3df727c21c9fc7bc952885d5fab5b:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2NGZhZjZiM2ZlNWIxODI3Mzc3OWYxMDFjZDE1ZGZhNGViYjQxMzgxOTQ5ZTEwMzU4YzBkYzlkN2MwZjAyZDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlmOGY3MWE4NmEwOWQ0OTNkYjg0NTE2YmNjZTkwMzA4MDI5MzVlZTI4MWU3ZTgxYzAwMzQwM2EzMzRjOGI3ZmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://lib/streamer.js#L33-L77",
+          "version": "repo-lines-v1:sha256:f639181694a3e6f845dd29cb94042d59296babccd36e7d260364b46bff8fe110:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYxY2VmODExMmNhOTU0MjZmNzFiZTlkMzZlZDdlOWIwODc0YTkzOWE1N2FlMjEzMTM3YWEzOGM0MTRjYmMwYTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUxMzA5MWJlOTk3ZDE1YTEzZTBkMGIyZmVlZGVhZDdmOTNlYTBlZWYwMDY1ZDRhMThjYmIxYzc1MGIyNWNkMWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ0M2E4NGIxZDdiYWY4MDE3ZThjMzhiZjIwYjAwMzdkNWUyYzAyMmQxYjI4NzMwYzc0YTY1MzJmNzMzZjZjYzAifQ"
+        },
+        {
+          "resource": "repo://lib/utils.js#L33-L35",
+          "version": "repo-lines-v1:sha256:31810a7cc71e646d086f1d4790aa7f52ea975148180493756136b1b30582b695:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmUyYWNhMDJiMjMzZWRkMzBmZTNmODY0ODJhNDhjN2QzOTNmOTM0ZWM4MTE5MTcwMTEyYzQwNjc5ZWVjMmExOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjhmMWE3NjAxYzM1NDg5NDczY2M5NTMwMWIwNmJlN2UzNzM5NTYzODM5YTA4MWU1Y2MwOGRkNDE5ZTY2M2RhOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjg3ZGEwZTMzMzM4Y2Q1Zjk2OWQ3ZDc4YmNhNDNiODVlNjUxNDgzYTI2OTI4Y2NjMGI4ODVhZThmMWFmNmJkNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_81a1e62ca1ef4fd08480c06096db42b4",
+      "statement": "The loopback JSON protocol exchanges hello/cameras, ticket_request/ticket, recording_request/recording, state, and start/stop messages; Node keys cameras by `<deviceId>_live` and `<deviceId>_event`, sends the camera list on every helper connection, and forwards ticket/recording errors.",
+      "evidence": [
+        {
+          "resource": "repo://lib/streamer.js#L85-L169",
+          "version": "repo-lines-v1:sha256:6198d57587a03a459b592bfa980bb77c4c0e9a861faf0f752b534e2dd461471c:eyJzZWxlY3RlZExpbmVDb3VudCI6ODUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MzliNTFlOWRiZjZkOWZkYzA4ODZmOTg0YTc5ZDFmYjM0ZmEwMDNiZTliZjBjNjYzOTQyNzM2YTExZTAxNjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM4MDU1NTIyN2IxNGM1ZmEwYTQ0NTA1NjhmM2U0N2RmNzAxMDg1NjFlZDU4NjM3ZTZiODlkZDc5ZmVhOGE3NzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdiNjczNDI5MjRmODcwMGZjOGFjMDFkNDMzOGJhNjc1NjM2MDMwODc4NTdiY2QzNzcyNmY1OGRkMjg0ZDA1OTEifQ"
+        },
+        {
+          "resource": "repo://ringstream/control.go#L156-L202",
+          "version": "repo-lines-v1:sha256:2388a64af0c30137c386e7bcd5972c527e221e8505f1930dc5ffd0cc49f69aec:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3ZWU4MDM2ZGY1NzUwZmVhOTVhYjI1NDZlN2UwNjlhMDY5MDQ4ZmVjZDgyZWU3MGNhYzE3NTBjN2Q3OWI5MjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI5Yjk4MjBkN2FkNzQyMjU4MGFiNWEyZTJlZWM3YTJlZDRjMjA2OGRiNWMyN2JmYTQ1NDA1ZjE4N2I3NzJiMWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU2NzQ3YTM4NWE3YzQwODBjZjdkOGE5NGJiNWI0OWQ2NDFmN2YyN2QwNDZhY2NlMDFhNDNiNDBmY2IwNGM4MmEifQ"
+        },
+        {
+          "resource": "repo://ringstream/control.go#L17-L47",
+          "version": "repo-lines-v1:sha256:6f35555ec8e1a4fb19305458d9efcf78b2d8e767a9bd314efd095e49eba82df2:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjNDQzY2UwN2E2ZDZmZmIzOWViYzFjMmI0YWFmMmY4Y2NjZmU5YmQ3ZTFmMjQyNDQxYTExNTZjMzNlYTU3NzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ5ZWQ4ZWY4ZWE2MTA0OGY1NTBiMWJmNTlmZWJjYjI1OTZkMDBiYmE3NTM1YjhjMTY5ZTdjYmYzN2VkYzQ4MWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM2MDIzNzVhODgxYmZmYTg1NGIwNGI0YTgzZWFhMWM4Yzg4Yjc2OTk0ODZkYWVmYjI5NzFiOGVjZTQzMjljNDAifQ"
+        },
+        {
+          "resource": "repo://ringstream/control.go#L211-L291",
+          "version": "repo-lines-v1:sha256:02770f6035e570991ec45bdf4e0ff90b8ba2a8efec2b6187e3c94f55280df753:eyJzZWxlY3RlZExpbmVDb3VudCI6ODEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiMjJjYTU4NTg3ZWZkOTdiZGYxZjEwODY3ODg3NDIxNjdmOGNhNmQ4NzFiYWJlNjY1ZGQzNTRhNGU2MzJlZWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI5MGUxMWMzZGZiMzFjMDY3NzgyZDM4ZmU5NzdiOGRhOWMyN2QxNWMwYmExOGFhOWEyNjQ4MTA4ZDU2YjdkNTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk0NDRhMTlmNTgwNGNiM2VmZTFlZjRjMjI1M2VlZjM0MjY2ODM5Y2EwMjQxYmQwYTE0Yjg0NDk2N2ZjMzBlODkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_262eba6152be488d9c031628141f73a5",
+      "statement": "Only Node mints Ring live signaling tickets via POST /api/v1/clap/ticket/request/signalsocket, maps 403 responses to a live-streaming-blocked-by-Modes explanation, and resolves event recordings from the current selection with a transcode flag; unavailable recordings return an error to the helper instead of a URL.",
+      "evidence": [
+        {
+          "resource": "repo://devices/camera.js#L1258-L1278",
+          "version": "repo-lines-v1:sha256:8b6cfaa4b20c82516c4b19ef1fe391b72a51840dea30b03a169626957f84d609:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2MzI4MmI3MjE3Zjc5NzM4MDBhZmI3NzZhYmI5YmM3NjU3NjMxNzY5YTgxMDU0MmU1NWFjYmJhNWQ4YWZlNGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUwOGU1ODUyNDc2NTA0ZTIzYzU3ZGE5ZjdhNGE0MTY1OGU0OGViMjAxNzMxMTkxMDM4MmQ1NDUzOTAyM2MzMDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk3NTk5ZDNhNDBkZGQ0NzhmZjYwOTk4YTU3OTQ2Yzc1MDc5NjU0NzQ2MDk1MWQ0ZGZjYzI1YzVkYzY4ZGEzZjEifQ"
+        },
+        {
+          "resource": "repo://devices/camera.js#L1311-L1340",
+          "version": "repo-lines-v1:sha256:ed52712d50ebc1e9588fa67ca21d2a911131ac77aa58883c9cfd5656d5b81f71:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ0NmE0MDZlNzlmNTZiMDZkZWJhZDc2ZGRhYmYxYWExOWZhNTI4ZTUxYTVhYjg0NGYwM2VkM2VlM2ZjMzU5NmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwODMxMTUzYjU1ZjU5NmRjNGQ4NGFjM2EwNGI2NjI2NzEyZjBkYTMxNWIyMWY3ODE1NzlmZDhhMzQyY2VjMmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxYWUyZjBkOWI5ZDJkNzgxZjU5NjY2M2I1ZjFhYzM4NTIwNzMxZDIyMWYzOTlhYjEyOGU5Njg5MWE2NTQ1MTcifQ"
+        },
+        {
+          "resource": "repo://test/recording-discovery.test.js#L149-L158",
+          "version": "repo-lines-v1:sha256:12a2b3bfa1ef0aab9280d9fcece475a507f6df0e06d8d6696619c234f3d88490:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI2NDg2MzhhZmNmYmJlYTc1OTJjNjM4NDRkMjE3OTdjYTRlMTNlNTdiNjE2Nzc0ZWRhM2RlZTQ3OTEyMTljMzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1ODBiNzY1MThkYWU5NzlmYWViZDAyMzY3YTI5MjkyYTUwZDk3NjA5MjI1MWEzOGE2Y2UzMDg4MGJhNDI4MjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg1OWFkMDk3ZTQ2ODAzNjRiMWMwNGU5YmQ3MTExM2MxODNmZjVkYzg2MTg1MzJkZWMxMTNkMDc2NDEyZDk1NmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUyOWJiMTllNjg4M2IzYmI5M2ExMzNkZmM0NDA4NDhjZGVhNGRkNTU5YzAwMzQxMzlkMTdkMzlmZGU4MTQ4MzcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_22e74dded5354df3b3a375f83c511a29",
+      "statement": "Live stream video codec is h265 only when video_mode is Optimal and HEVC is enabled, otherwise h264; changing video mode pushes the updated camera list to the helper. The MQTT live/event stream switches pin/unpin streams via start/stop, while stream status reported by the helper maps activating/active to ON and other statuses to OFF.",
+      "evidence": [
+        {
+          "resource": "repo://devices/camera.js#L1231-L1307",
+          "version": "repo-lines-v1:sha256:7401fe1e11a1c8eb9141f985bae56c0570123ef5fb6df5d27b00a3c7f77c335c:eyJzZWxlY3RlZExpbmVDb3VudCI6NzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJlOGQ4Njc3ZDEwYmMwY2IyMWM1ZTBhODQ5YTZlOWY0OTlmMWUxN2ZhZGJhNzAwZjVjOWQ2ZmYwYjllOTM4MGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5OWJkZWZlZWFjYTYzNDBlMDI5MGRjODZlODg5Yzg5ZDVlMTg5YWE1YmE0NGI1ODViM2I3MDczNGY0YTYyZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYwODMxMTUzYjU1ZjU5NmRjNGQ4NGFjM2EwNGI2NjI2NzEyZjBkYTMxNWIyMWY3ODE1NzlmZDhhMzQyY2VjMmIifQ"
+        },
+        {
+          "resource": "repo://devices/camera.js#L732-L753",
+          "version": "repo-lines-v1:sha256:be4daa384c9019d14a36b3f3b9f3e68ea8be6ae6fa005f888c7af768bd43e4cd:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4MGY0MmU1ZjI4N2VmMjFmNTU2YWMxNzRmMzMwOWQwYzQyN2MzZTY4YWFhMzFiMDg4ZTYzNjZlNDQxYjdmODgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYyMDY4MTE5YjgxNmZhZGRiNTVjYzYwNTg4MGYyNTI1MzQ3ZjI4OWQwZGRhODQ5ODE4ODBjZjE2NTBlMzg0M2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVjOWRjODRhY2M3ZjY2ZWFiMmRhNzgzNDUwODMzN2FhOTI4ODgxNGE0ZTE1YjQ1MWYzMGJkZWNmMzI5ZDBhZDcifQ"
+        },
+        {
+          "resource": "repo://devices/camera.js#L755-L772",
+          "version": "repo-lines-v1:sha256:9c60c452b69288d7b5160a97d8f24881c77acd7001e7d7a553eac77c89e2ba39:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhOTVjZWM5NWUwOWM4MmMxNzA1ODJiN2M1NjMwMzliMTQ3NTc0OTVmM2ZmZTVmN2M1NTdiMjExMzJmZDAyNjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5OWJkZWZlZWFjYTYzNDBlMDI5MGRjODZlODg5Yzg5ZDVlMTg5YWE1YmE0NGI1ODViM2I3MDczNGY0YTYyZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYwZTgyMDhmYzU3NzliYTkxMjI0M2VkNGU1MThkNTU3NTJjNTc1ZjgzNmJiNzIzYzVhMTg1ZjE4YTVjN2Q2YzQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_640595d937f2404ab47efd1a388412eb",
+      "statement": "The camera info attributes advertise `rtsp://<host>:8554/<deviceId>_live` (host chosen by addon/Docker/standalone deployment) and intentionally omit RTSP credentials from the published payload.",
+      "evidence": [
+        {
+          "resource": "repo://devices/camera.js#L376-L394",
+          "version": "repo-lines-v1:sha256:959bb426c860ea39d219e2a9344fa3a5be7c93ea85cf2f4c3d984297629890d3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyY2E0OTFjYTYyMDQzMjY4ZjY5ZDgwNTZhY2YxMWY5OWM5ODQzNDA4NmY3YzViNmI2ZjcyZGMyNDI0YTRkZTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhMzA1MjUzODkwZjQyNGZlYzk2OTVkODBiMjcwNWQyOWQxODA5ZjY5ZGJlMDY0NjNjNjdlZjFjMTNlMjBjMDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQwOTVlMGUxY2ZhMjcwZDMyNTYyNmEyNTM4ZjUyM2QzMGQ4YzQxYTBhNzQwY2EwZjZiZmY2ZTVlNDFmOTcxNDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg1NDE3YjgxOWY5ZjY5ZTA4MWM1ZmNlMjNhNDBmNjZjM2Q3ZWY3YjljMWExZThkNjBhM2U1NDQ1NGE4NTJmZjAifQ"
+        },
+        {
+          "resource": "repo://test/recording-discovery.test.js#L21-L67",
+          "version": "repo-lines-v1:sha256:360f5fe7afd1e627eafd9baf8a243ded24228adf5a6ed27c12c4ba1c6a902e0b:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJhZWY3NDA2OWVlY2MzNjRlM2M0YTFjY2Y2ZmQ3Yjg2NzE2Nzk4M2RiNTUzYWQwY2U0OGJkOWRhOGU5MGIxYzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1ODBiNzY1MThkYWU5NzlmYWViZDAyMzY3YTI5MjkyYTUwZDk3NjA5MjI1MWEzOGE2Y2UzMDg4MGJhNDI4MjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU0M2IyODI5ZTQ0ZjgwMTRiMTliZDlkOTgxYjY5MWIxZGRlOGRhN2RmZTgxNDczYzcxNGQ0Mzc4NzYyYWE4MjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY1OWNjYTcyYTQ5ZWNkYmU0NDNlNGNjMmM3ZTg0YmQ2ZTMyN2EwMmQ2ZmZiN2Q4YjVlODA3NDM2YWIwMDY0NWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_45a740eeb99f4f369fd41ef2bf46bf7a",
+      "statement": "ringstream bounds control requests with a 20-second reply timeout, correlates replies by UUID, fails pending requests when the socket drops, rejects unregistered camera paths, defaults missing codecs to h264, and reports activating/failed/active/inactive states back to Node; Go tests exercise the handshake and error propagation over real WebSockets.",
+      "evidence": [
+        {
+          "resource": "repo://ringstream/control.go#L192-L252",
+          "version": "repo-lines-v1:sha256:976a4ca746d54a1ba9f1641f082412f3025cf16312af5f10e882a1604bc06bc2:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJkYjM4MWU4YWI5MGUzZjA2ZTgwNDlkMjgzZmYzZWU0MDkxMGY3MTIyZWUxMGIzODc3YmZmNjdlMjhlMzhkODciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYyOTY0MDc5YzNjNWM4MTUyMGVmMzNhMmI5ZDJlMTVhMWI4NGQ3MjgwZGI4NTkwZGNkNjU3NDdlM2UwMTJhNDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcwOTkxMmVhZTQ1NmMxYWYyMmU5ZTk4MjFkNTU2NjhjYmEwMWI5OTg4OTUwOWYxNDZhOTE2YmEyMzQ3MGE5YmQifQ"
+        },
+        {
+          "resource": "repo://ringstream/control.go#L254-L323",
+          "version": "repo-lines-v1:sha256:01113e2df22623d9816a636b0b72e601d4df53dc972dec527260bfa65fafc1b4:eyJzZWxlY3RlZExpbmVDb3VudCI6NzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0NjNmZjJjZWE4ZDQ3NWQ4NGVjOGE3OGIyYjZhNWZkNjY1M2M0OTg5NGY2OWI2MDcwZmYyMzNkNjRjOWY4ZGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQzZDk4NDk4YjU4M2I0ZDZkYWZhZDRhODkyZmYxYTJlYWJhNTBmZjRlYWI1OWRiOWYxMzVmNTliNjRkYzEzZGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://ringstream/control_test.go#L68-L213",
+          "version": "repo-lines-v1:sha256:8858ff628e70d629a3b6ce3a3308650e5f530f892867d16e057accc55ef846c4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQ2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIxNWQxNzczYzU3ODlhMGYzMDZhYTNlNGFjMzZhNGI0MzczOTUxYjM5Y2U4MGE3MGJiY2IzMzY3MmRhNzE0YTVmIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJkOGIxZjExYjdkNWQ0ZmYxM2RjNDc2Mjc1N2JmZWVkYmZhOGQzNmY0NjAyZjQwMDMyMDU2NGM2MTZhNjQ4M2M5IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.10.1",
+    "at": "2026-12-20T07:47:39.358Z"
+  }
+}
