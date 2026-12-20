@@ -22,16 +22,7 @@ func cleanSDP(answer string, videoPort, audioPort int) string {
 		return ""
 	}
 
-	var b strings.Builder
-	for i, p := range parts[1:] {
-		if i > 0 {
-			b.WriteString("\n")
-		}
-		b.WriteString("m=")
-		b.WriteString(p)
-	}
-
-	out := b.String()
+	out := "m=" + strings.Join(parts[1:], "\nm=")
 	out = reAudioPort.ReplaceAllString(out, fmt.Sprintf("m=audio %d", audioPort))
 	out = reVideoPort.ReplaceAllString(out, fmt.Sprintf("m=video %d", videoPort))
 	return out

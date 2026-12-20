@@ -62,14 +62,13 @@ export default class BaseStation extends RingSocketDevice {
 
     // Set volume level on received MQTT command message
     setVolumeLevel(message) {
-        const volume = message
-        this.debug(`Received set volume level to ${volume}%`)
+        this.debug(`Received set volume level to ${message}%`)
         if (isNaN(message)) {
-                this.debug('Volume command received but value is not a number')
+            this.debug('Volume command received but value is not a number')
         } else if (!(message >= 0 && message <= 100)) {
             this.debug('Volume command received but out of range (0-100)')
         } else {
-            this.device.setVolume(volume/100)
+            this.device.setVolume(message/100)
         }
     }
 

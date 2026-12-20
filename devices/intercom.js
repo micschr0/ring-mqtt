@@ -59,7 +59,7 @@ export default class Intercom extends RingPolledDevice {
             }
         }
         const deviceHealth = await this.getHealth()
-        if (deviceHealth && !(deviceHealth?.network_connection && deviceHealth.network_connection === 'ethernet')) {
+        if (deviceHealth && deviceHealth.network_connection !== 'ethernet') {
             this.entity.wireless = {
                 component: 'sensor',
                 category: 'diagnostic',

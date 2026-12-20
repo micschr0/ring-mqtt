@@ -28,15 +28,10 @@ if [ -v HASSIO_TOKEN ]; then
     console.log(u.username, u.password, u.hostname, u.port || '');
     " "${MQTT_URL}")
 
-    # Check if any component needs service discovery
-    NEEDS_HAMQTTSVC=false
+    # Resolve the MQTT service if the URL uses discovery placeholders
     if [[ "${MQTT_USER}" == "auto_username" ]] || \
        [[ "${MQTT_PASS}" == "auto_password" ]] || \
        [[ "${MQTT_HOST}" == "auto_hostname" ]]; then
-        NEEDS_HAMQTTSVC=true
-    fi
-
-    if [[ "${NEEDS_HAMQTTSVC}" == "true" ]]; then
         set +e +E
         
         # Check if service exists

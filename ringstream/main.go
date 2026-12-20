@@ -379,6 +379,19 @@ collect:
 			cfg.reorderWait, cfg.reorderMax)
 	}
 
+	// Both sinks take completed frames through resync, stamped with the
+	// video capture clock rather than arrival time.
+	writeResynced := func(base func(*rtp.Packet, time.Time) error) func(*rtp.Packet, time.Time) error {
+		return func(pkt *rtp.Packet, _ time.Time) error {
+			for _, p := range resync.push(pkt) {
+				if err := base(p, videoClock.at(p.Timestamp)); err != nil {
+					return err
+				}
+			}
+			return nil
+		}
+	}
+
 	var (
 		pub                    sink
 		writeVideo, writeAudio func(*rtp.Packet, time.Time) error
@@ -465,15 +478,7 @@ collect:
 		// sending meanwhile and pion buffers it, so the wait costs nothing.
 		pub.waitReady(5 * time.Second)
 
-		rawWriteVideo := pub.writeVideo
-		writeVideo = func(pkt *rtp.Packet, _ time.Time) error {
-			for _, p := range resync.push(pkt) {
-				if err := rawWriteVideo(p, videoClock.at(p.Timestamp)); err != nil {
-					return err
-				}
-			}
-			return nil
-		}
+		writeVideo = writeResynced(pub.writeVideo)
 		writeAudio = pub.writeAudio
 
 		// held begins at a parameter set run and carries the keyframe that follows
@@ -493,15 +498,7 @@ collect:
 			videoReorder.seed(held[len(held)-1].SequenceNumber + 1)
 		}
 	} else {
-		rawWriteVideo := relay.writeVideo
-		writeVideo = func(pkt *rtp.Packet, _ time.Time) error {
-			for _, p := range resync.push(pkt) {
-				if err := rawWriteVideo(p, videoClock.at(p.Timestamp)); err != nil {
-					return err
-				}
-			}
-			return nil
-		}
+		writeVideo = writeResynced(relay.writeVideo)
 		writeAudio = relay.writeAudio
 	}
 

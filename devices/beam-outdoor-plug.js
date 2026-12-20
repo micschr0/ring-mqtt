@@ -6,17 +6,17 @@ export default class BeamOutdoorPlug extends RingSocketDevice {
         super(deviceInfo, 'lighting')
         this.deviceData.mdl = 'Outdoor Smart Plug'
 
-        this.outlet1 = this.childDevices.find(d => d.deviceType === RingDeviceType.BeamsSwitch && d.data.relToParentZid === "1"),
+        this.outlet1 = this.childDevices.find(d => d.deviceType === RingDeviceType.BeamsSwitch && d.data.relToParentZid === "1")
         this.outlet2 = this.childDevices.find(d => d.deviceType === RingDeviceType.BeamsSwitch && d.data.relToParentZid === "2")
 
         this.entity.outlet1 = {
             component: (this.outlet1.data.categoryId === 2) ? 'light' : 'switch',
-            name: `${this.outlet1.name}`
+            name: this.outlet1.name
         }
 
         this.entity.outlet2 = {
             component: (this.outlet2.data.categoryId === 2) ? 'light' : 'switch',
-            name: `${this.outlet2.name}`
+            name: this.outlet2.name
         }
 
         this.outlet1.onData.subscribe(() => {

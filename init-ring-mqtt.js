@@ -43,16 +43,13 @@ async function getRefreshToken(systemId) {
 }
 
 const main = async() => {
-    let refresh_token
     let stateData = {}
-    // If running in Docker set state file path as appropriate
-    const stateFile = (fs.existsSync('/etc/cont-init.d/ring-mqtt.sh'))
-        ? '/data/ring-state.json'
-        : dirname(fileURLToPath(new URL(import.meta.url)))+'/ring-state.json'
-
-    const configFile = (fs.existsSync('/etc/cont-init.d/ring-mqtt.sh'))
-        ? '/data/config.json'
-        : dirname(fileURLToPath(new URL(import.meta.url)))+'/config.json'
+    // Docker installs this hook; keep persisted files under /data there.
+    const dataDir = fs.existsSync('/etc/cont-init.d/ring-mqtt.sh')
+        ? '/data'
+        : dirname(fileURLToPath(new URL(import.meta.url)))
+    const stateFile = `${dataDir}/ring-state.json`
+    const configFile = `${dataDir}/config.json`
 
     if (fs.existsSync(stateFile)) {
         console.log('Reading latest data from state file: '+stateFile)
@@ -66,18 +63,16 @@ const main = async() => {
         }
     }
 
-    if (!stateData.hasOwnProperty('systemId') || (stateData.hasOwnProperty('systemId') && !stateData.systemId)) {
-        stateData.systemId = (createHash('sha256').update(randomBytes(32)).digest('hex'))
+    if (!stateData.systemId) {
+        stateData.systemId = createHash('sha256').update(randomBytes(32)).digest('hex')
     }
 
     try {
-        refresh_token = await getRefreshToken(stateData.systemId)
+        stateData.ring_token = await getRefreshToken(stateData.systemId)
     } catch {
         console.log('Please re-run this tool to retry authentication.')
         process.exit(1)
     }
-
-    stateData.ring_token = refresh_token
 
     try {
         await writeFileAtomic(stateFile, JSON.stringify(stateData), { mode: 0o600 })
