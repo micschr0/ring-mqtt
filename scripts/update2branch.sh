@@ -14,9 +14,8 @@ if [ ! -d "/app/ring-mqtt-${BRANCH}" ]; then
     chmod +x ring-mqtt.js scripts/*.sh
 
     # This runs the downloaded version of this script in case there are
-    # additonal component upgrade actions that need to be performed
+    # additional component upgrade actions that need to be performed
     exec "/app/ring-mqtt-${BRANCH}/scripts/update2branch.sh"
-    echo "-------------------------------------------------------"
 else
     # Branch has already been initialized, run any post-update command here
     echo "The ring-mqtt-${BRANCH} branch has been updated."

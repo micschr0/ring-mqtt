@@ -28,7 +28,7 @@ export default class BinarySensor extends RingSocketDevice {
                 break;
             case RingDeviceType.MotionSensor:
                 this.entityName = 'motion'
-                this.deviceData.mdl = 'Motion Sensor',
+                this.deviceData.mdl = 'Motion Sensor'
                 device_class = 'motion'
                 bypass_modes = [ 'Never', 'Always' ]
                 break;
@@ -54,7 +54,7 @@ export default class BinarySensor extends RingSocketDevice {
                 delete this.securityPanel
                 if (this.device.name.toLowerCase().includes('motion')) {
                     this.entityName = 'motion'
-                    this.deviceData.mdl = 'Motion Sensor',
+                    this.deviceData.mdl = 'Motion Sensor'
                     device_class = 'motion'
                 } else {
                     this.entityName = 'binary_sensor'
@@ -82,7 +82,7 @@ export default class BinarySensor extends RingSocketDevice {
             this.updateDeviceState()
         }
 
-        if (this?.securityPanel?.data?.chirps?.[this.device.id]?.type) {
+        if (this.securityPanel?.data?.chirps?.[this.device.id]?.type) {
             this.data.chirp_tone = chirpToMqttState(this.securityPanel.data.chirps[this.device.id].type)
             this.data.published_chirp_tone = false
             this.entity.chirp_tone = {
@@ -93,7 +93,7 @@ export default class BinarySensor extends RingSocketDevice {
                 ]
             }
             this.securityPanel.onData.subscribe(() => {
-                if (this?.securityPanel?.data?.chirps?.[this.device.id]?.type) {
+                if (this.securityPanel?.data?.chirps?.[this.device.id]?.type) {
                     this.data.chirp_tone = chirpToMqttState(this.securityPanel.data.chirps[this.device.id].type)
                 }
                 if (this.isOnline()) {

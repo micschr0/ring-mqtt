@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "pages": {
+    "/openwiki/devices/device-adapters-and-entities.md": {
+      "pageVersion": "sha256:e76708f665909db97ad0e58f312fa74fb105349e828ed361be9da5d2372eef66",
+      "completedBy": "opencode",
+      "completedRunId": "8bc93ce6-b1aa-4332-88fd-02b00667dfdf",
+      "gitHead": "f07c3971ecb469cd8ddba316b516b9d6fc3b762f",
+      "sourceFingerprint": "sha256:b3831cf5e63b0376ac54fe986a15928ed36c29f985cfbb100c8d65faca8bb79a"
+    },
+    "/openwiki/media/camera-media-pipeline.md": {
+      "pageVersion": "sha256:036bb3f117a275e72048daf8ca3601b26a460c8d1905d26eb992027a978721bb",
+      "completedBy": "opencode",
+      "completedRunId": "8bc93ce6-b1aa-4332-88fd-02b00667dfdf",
+      "gitHead": "f07c3971ecb469cd8ddba316b516b9d6fc3b762f",
+      "sourceFingerprint": "sha256:b3831cf5e63b0376ac54fe986a15928ed36c29f985cfbb100c8d65faca8bb79a"
+    },
+    "/openwiki/operations/deployment-and-verification.md": {
+      "pageVersion": "sha256:f4201301fb15116025352e7379484a89460b2c87a5788c513a5a8c600a07cf64",
+      "completedBy": "opencode",
+      "completedRunId": "8bc93ce6-b1aa-4332-88fd-02b00667dfdf",
+      "gitHead": "f07c3971ecb469cd8ddba316b516b9d6fc3b762f",
+      "sourceFingerprint": "sha256:b3831cf5e63b0376ac54fe986a15928ed36c29f985cfbb100c8d65faca8bb79a"
+    },
+    "/openwiki/quickstart.md": {
+      "pageVersion": "sha256:82a14d440508af2067b6cd170428d6806d696a130cb7c9711dd388b4dd88ac3a",
+      "completedBy": "opencode",
+      "completedRunId": "8bc93ce6-b1aa-4332-88fd-02b00667dfdf",
+      "gitHead": "f07c3971ecb469cd8ddba316b516b9d6fc3b762f",
+      "sourceFingerprint": "sha256:b3831cf5e63b0376ac54fe986a15928ed36c29f985cfbb100c8d65faca8bb79a"
+    },
+    "/openwiki/ringstream/ringstream-service.md": {
+      "pageVersion": "sha256:3a9f322c39e35e08f859d394398c159559fa0a13e081fddc5231f0bea90ee2ba",
+      "completedBy": "opencode",
+      "completedRunId": "8bc93ce6-b1aa-4332-88fd-02b00667dfdf",
+      "gitHead": "f07c3971ecb469cd8ddba316b516b9d6fc3b762f",
+      "sourceFingerprint": "sha256:b3831cf5e63b0376ac54fe986a15928ed36c29f985cfbb100c8d65faca8bb79a"
+    },
+    "/openwiki/runtime/configuration-and-state.md": {
+      "pageVersion": "sha256:89e33e4025f9d361ca2172417f35d7bb4acccdf5c72c6748e8c1a3775b33445e",
+      "completedBy": "opencode",
+      "completedRunId": "8bc93ce6-b1aa-4332-88fd-02b00667dfdf",
+      "gitHead": "f07c3971ecb469cd8ddba316b516b9d6fc3b762f",
+      "sourceFingerprint": "sha256:b3831cf5e63b0376ac54fe986a15928ed36c29f985cfbb100c8d65faca8bb79a"
+    },
+    "/openwiki/runtime/mqtt-and-device-lifecycle.md": {
+      "pageVersion": "sha256:dc9167c5091d04216edd5f9ecfa079a8d3bd7493fc211c79babb3ce7f869ef06",
+      "completedBy": "opencode",
+      "completedRunId": "8bc93ce6-b1aa-4332-88fd-02b00667dfdf",
+      "gitHead": "f07c3971ecb469cd8ddba316b516b9d6fc3b762f",
+      "sourceFingerprint": "sha256:b3831cf5e63b0376ac54fe986a15928ed36c29f985cfbb100c8d65faca8bb79a"
+    },
+    "/openwiki/runtime/ring-authentication.md": {
+      "pageVersion": "sha256:9eff258464a5b6c22a2e7b706442bb7266a0359ca7aafd1c50828dc87367cd28",
+      "completedBy": "opencode",
+      "completedRunId": "8bc93ce6-b1aa-4332-88fd-02b00667dfdf",
+      "gitHead": "f07c3971ecb469cd8ddba316b516b9d6fc3b762f",
+      "sourceFingerprint": "sha256:b3831cf5e63b0376ac54fe986a15928ed36c29f985cfbb100c8d65faca8bb79a"
+    }
+  }
+}

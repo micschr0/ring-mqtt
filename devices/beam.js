@@ -41,11 +41,7 @@ export default class Beam extends RingSocketDevice {
     initLightEntity() {
         const savedState = this.getSavedState()
 
-        if (savedState?.beam_duration) {
-            this.data.beam_duration = savedState?.beam_duration
-        } else {
-            this.data.beam_duration = this.device.data.hasOwnProperty('onDuration') ? this.device.data.onDuration : 0
-        }
+        this.data.beam_duration = savedState?.beam_duration || (this.device.data.hasOwnProperty('onDuration') ? this.device.data.onDuration : 0)
 
         this.entity.light = {
             component: 'light',

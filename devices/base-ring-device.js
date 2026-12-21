@@ -14,7 +14,7 @@ export default class RingDevice {
         this.discoveryPublished = false
         this.entity = {}
         this.isOnline = () => {
-            return this.availabilityState === 'online' ? true : false
+            return this.availabilityState === 'online'
         }
 
         this.debug = (message, debugType) => {
@@ -59,6 +59,7 @@ export default class RingDevice {
         const currentTopics = new Set()
         Object.keys(this.entity).forEach(entityKey => {
             const entity = this.entity[entityKey]
+            const isFirstPublish = !entity.hasOwnProperty('published')
             const entityTopic = `${this.deviceTopic}/${entityKey}`
             const requireDisarmCode = entity.component === 'alarm_control_panel' && Boolean(disarmCode)
 
@@ -182,42 +183,42 @@ export default class RingDevice {
 
             const configTopic = `homeassistant/${entity.component}/${this.locationId}/${this.deviceId}_${entityKey}/config`
             currentTopics.add(configTopic)
-            if (!this.entity[entityKey].hasOwnProperty('published')) {
+            if (isFirstPublish) {
                 this.debug(`HASS config topic: ${configTopic}`, 'disc')
                 this.debug(discoveryMessage, 'disc')
             }
             this.mqttPublish(configTopic, JSON.stringify(discoveryMessage), false)
 
             // Record all published topics and, on first publish, store generated topics in entities object and subscribe to command topics
-            const isFirstPublish = !this.entity[entityKey].hasOwnProperty('published')
-            this.entity[entityKey].published = true
-            Object.keys(discoveryMessage).filter(property => property.match('topic')).forEach(topic => {
-                if (!topic.match('command_topic')) {
-                    currentTopics.add(discoveryMessage[topic])
+            entity.published = true
+            const topicProperties = Object.keys(discoveryMessage).filter(property => property.includes('topic'))
+            for (const property of topicProperties) {
+                const isCommandTopic = property.includes('command_topic')
+                if (!isCommandTopic) {
+                    currentTopics.add(discoveryMessage[property])
                 }
-                if (isFirstPublish) {
-                    this.entity[entityKey][topic] = discoveryMessage[topic]
-                    if (topic.match('command_topic')) {
-                        utils.event.emit('mqtt_subscribe', discoveryMessage[topic])
-                        utils.event.on(discoveryMessage[topic], (command, message, source) => {
-                            if (!message) {
-                                this.debug(`Received invalid or null value to command topic ${command}`)
-                                return
-                            }
-                            if (requireDisarmCode && !/^(ARM_HOME|ARM_AWAY)$/i.test(message)) {
-                                try {
-                                    const payload = JSON.parse(message)
-                                    if (payload?.action !== 'DISARM' || payload.code !== disarmCode) return
-                                } catch {
-                                    return
-                                }
-                                message = 'DISARM'
-                            }
-                            this.processCommand(command, message, source)
-                        })
+                if (!isFirstPublish) { continue }
+                entity[property] = discoveryMessage[property]
+                if (!isCommandTopic) { continue }
+                const commandTopic = discoveryMessage[property]
+                utils.event.emit('mqtt_subscribe', commandTopic)
+                utils.event.on(commandTopic, (command, message, source) => {
+                    if (!message) {
+                        this.debug(`Received invalid or null value to command topic ${command}`)
+                        return
                     }
-                }
-            })
+                    if (requireDisarmCode && !/^(ARM_HOME|ARM_AWAY)$/i.test(message)) {
+                        try {
+                            const payload = JSON.parse(message)
+                            if (payload?.action !== 'DISARM' || payload.code !== disarmCode) return
+                        } catch {
+                            return
+                        }
+                        message = 'DISARM'
+                    }
+                    this.processCommand(command, message, source)
+                })
+            }
         })
 
         // Remove any previously published discovery and state topics for entities that no longer exist on this device

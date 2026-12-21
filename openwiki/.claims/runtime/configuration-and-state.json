@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:89e33e4025f9d361ca2172417f35d7bb4acccdf5c72c6748e8c1a3775b33445e",
+  "claims": [
+    {
+      "id": "claim_dff76269d99f4694af733bc4f7d2f20f",
+      "statement": "RUNMODE defaults to standard; Docker loads /data/config.json and requires it to exist, add-on loads /data/options.json, and standard mode loads config.json beside lib/ or a RINGMQTT_CONFIG basename. Missing/unparseable config exits, and defaults are applied for ring_topic, hass_topic, enable_cameras, enable_modes, enable_panic, and empty disarm_code.",
+      "evidence": [
+        {
+          "resource": "repo://config.json#L1-L13",
+          "version": "repo-lines-v1:sha256:3a0bbc3c5ba9be274d1c10f0b37343dccaab539fa420719f751c3a05afd09116:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://lib/config.js#L10-L52",
+          "version": "repo-lines-v1:sha256:51adddc36414913aaff208cce9fd222e228482a036cf8f8d4b48a53fef5e2fec:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MTRlZjliMzk5YzhlMGUxNDY3YTQzYzY1NTkwZGQ5ZmI5MzVmOWNjNDFhOTcwMmZkYzM4MjAxYmQ0YzYwNTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjllZTNhNTQ1MWQ5NjMwMzM0OGI2N2Q0MDY0YWRkYjI4YjQ1M2Q1ZmFmMWYwM2UyZGJjMWJkNmMzMGFkMDIyNjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg4ZjBlYzM5ZTgxNDExOTgyNDYxYzAzODZkNTFmOGM4ZWRmZWQ1M2E4NDNmNDFmODkwYzE0MDY2ZGNhZDQ0ODMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI1M2U1YzI3NjBhYmI1NWM1ZWEwNjU3NTJhOGRhZjNkNTg3OTk3ODBlNTExNGEwZDBhYzZlMDE0MDg5MThiMTIifQ"
+        },
+        {
+          "resource": "repo://lib/config.js#L55-L64",
+          "version": "repo-lines-v1:sha256:ad57dd3adc9ec3ad2e5fdd759c62442bb1d5867757664b88732db290d64148a0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3MTAzYzY2ZjkyZTgwYTgzY2Y0ODBjN2VhYjc4OGRkZWFjODI1Y2Y4ZWUyNGU4MTc2NjBjOTQ4ZGYyY2ZkZTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgyNDM3MGIxZmUyZTg3YmNmZDcwMDg1YzZmNjUxNDVjZDY1ZmEwMDI3OTI5MzBjNDQ5MWI4MDgzNDg2NDY5NGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA1YjA1ZmRiZjA4YWFhYjlmZjZiNDUwOTdhZTdhMzg2ZTU3MDE3OTk4MDEzN2QxMmU1MTI2NzZjM2JlNzk0ZjcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cc912197174848b78a9e49ac343460c1",
+      "statement": "In add-on MQTT discovery, auto_* placeholders are resolved from HAMQTTUSER/HAMQTTPASS/HAMQTTHOST/HAHOSTNAME after deleting HAMQTTUSER and HAMQTTPASS from process.env; host, port, username, and hidden password resolution avoid logging credentials.",
+      "evidence": [
+        {
+          "resource": "repo://lib/config.js#L83-L145",
+          "version": "repo-lines-v1:sha256:53fc558e69e0037a718617ea68850846e9e1958ef294acb7d264c3cd8321f487:eyJzZWxlY3RlZExpbmVDb3VudCI6NjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmOGQxNjgwOTVkMzJlMWQ5OTBhZjNiNDI3YWIzNDQ0YjRhZWQxOWIyMGRhODU5OGVhZWU4YjAzYThlMmRiN2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZmYzc3MWZjNzA2YWJlMzI5YjU0YTJhNWYwZjVkMGI3MDM5NzY4NDgxZGU4Zjk0NDc2YzZkYzEzZTMzNTRlMWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9395e2399f4f45c09e11c300de0b4460",
+      "statement": "configureMqtt parses mqtt_url, removes inline username/password from the stored URL, validates options via mqttOptions, and either keeps explicit option auth or assigns decoded URL credentials to brokerOptions.",
+      "evidence": [
+        {
+          "resource": "repo://lib/config.js#L66-L81",
+          "version": "repo-lines-v1:sha256:4879eb163632ccd7acad18d2d9841134cd16510094beeff5fbce66a0a1f4467e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxNjBkMzY3NDcxZjllYTIxMmViZDRlM2JiMGIyN2YyZGM2M2EwNDMxNTc0ZmE5Zjg5YTIwYzA5NDNiM2RkMDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5OWJkZWZlZWFjYTYzNDBlMDI5MGRjODZlODg5Yzg5ZDVlMTg5YWE1YmE0NGI1ODViM2I3MDczNGY0YTYyZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ3N2FkM2UzNzY0ZDg2ZTFhMDM3ZWI3N2MyNTM1MzRlMmNjOGVmZDAxMDE2NjQ2OWVkMmY1NWY5YmI3MzM1YTgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_def9f2c162424d9a9f36d9f9b4fb1bc8",
+      "statement": "mqttOptions accepts only mqtt/mqtts/ws/wss URLs, parses comma-separated advanced options, rejects positional arguments, disallowed keys and object values, reads TLS key/cert/ca/pfx files synchronously, forces rejectUnauthorized true with a secure context for TLS URLs, and rejects TLS material on non-TLS URLs; tests verify certificate verification and unreadable TLS file failures.",
+      "evidence": [
+        {
+          "resource": "repo://lib/mqtt-options.js#L5-L39",
+          "version": "repo-lines-v1:sha256:853d688e66c21032b4be2df63994fbf9316bea5d1becf1d334c2203abd42a3f9:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjMzhlNzQ3MmNlNDExYzZiNTE5OTdjMTQ2MWVkNzI0MTcwYWY2Y2RjZGVlNDUyY2M5NWI3ZDVkMTQ5NWEzNzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcwYjAxOGU2YjM0OTUwYmI3OWRlNTc4OGFmOTRjM2I4ZTZlNWU4MmVkZmZhZWQyNDdhYmY5ZDQyMGJlOTUyMzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://test/local-compatibility.test.js#L322-L327",
+          "version": "repo-lines-v1:sha256:7ef920990d2d45abd3c4b32ac5d21b4f7fe237b8524a9cf0c190dfb7361bb0d5:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjVkOTQ2ZTI1OGFhNDgzMTAwZjY3ZWExODFmYTgwNGIwMDAzNDk4NTA4ZmY5YmQ1MmRhMzczNmRmYTYxYThmMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODU4MGI3NjUxOGRhZTk3OWZhZWJkMDIzNjdhMjkyOTJhNTBkOTc2MDkyMjUxYTM4YTZjZTMwODgwYmE0MjgyNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjNhOGYyMGIzYmEzZDczNzJlYWI5MGQ1NmZiYmViMjA2ZDdhNWRjODUxOTYwN2Y5NTVmNDcwNjgwN2Y3MWZkNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGRhYzI5NWU2MGM1YTU1ZGQ0NTUxN2VmZWQyYzhlYjAxYmVkZjM3MTAyNDcyYzlkNjQ5MmU3NzMxMzZkZWUwNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ae7135be54b74abeba628bff1c0a1de0",
+      "statement": "State files are opened read-only with O_NOFOLLOW|O_NONBLOCK, must be regular files, are chmodded 0600, and must parse to a JSON object; malformed existing files throw while missing files initialize a random-hash systemId. Existing/rewritten state tests assert private 0600 permissions and legacy device-array normalization.",
+      "evidence": [
+        {
+          "resource": "repo://lib/state.js#L31-L80",
+          "version": "repo-lines-v1:sha256:ad8f35efee56cc4edafaed8faf617925aa9d08ab5a6596e300760dc5b15bd9bc:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZmIxMDdhOGNhMjYxZjU1YjEzN2EzOGI2MGYzMGFiNjQ4MjY0ODM5MGQ0ZmQwYTFkNDdiZDgyZTkxYzc4ODgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5OWJkZWZlZWFjYTYzNDBlMDI5MGRjODZlODg5Yzg5ZDVlMTg5YWE1YmE0NGI1ODViM2I3MDczNGY0YTYyZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjViNDMzYjI4YjE5MTQzZjU0NzUwOTczNjc3MmZmNjJkZDM0N2M4Zjk4MTU0OGU4YzVmMjMzMjZlYjZmMTc5YzkifQ"
+        },
+        {
+          "resource": "repo://test/local-compatibility.test.js#L329-L339",
+          "version": "repo-lines-v1:sha256:0e097809b781bc13d04496511024b406e27f886b828a70c832daa6e2e6ff327c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1NzhjNjNkMmFhN2RkNGUwN2M2NDJiNzI1MzIxYjZlMDBmMDZlNDQ0YTlkY2Q3ZWU3YjczZjE4MThmMzMyN2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1ODBiNzY1MThkYWU5NzlmYWViZDAyMzY3YTI5MjkyYTUwZDk3NjA5MjI1MWEzOGE2Y2UzMDg4MGJhNDI4MjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIxNjQ5ZWVkNmFlZmMyMjEwNmZjYzFhZTc0ZGQ3NzU1MDIwYjEyZjEzOTk3OTliZWQxMTNmMTM5OWJiNmQ1NjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJhMjBhMTkwNzJhOGIyZTdjZjU0YTZlNGYwOGFhODExZTBiYjM2MWUxNmI5YjFjMWFhMGIzZWRhY2U5NWUzYjkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cc7d6caa8ae04f309a8fcd9ca1b23c04",
+      "statement": "State writes use writeFileAtomic with mode 0600 chained through pendingWrite so snapshots include prior completed writes; token updates only mutate in-memory ring_token after disk success and throw StateWriteError on failure. Tests verify a queued device snapshot preserves a new refresh token.",
+      "evidence": [
+        {
+          "resource": "repo://lib/state.js#L82-L99",
+          "version": "repo-lines-v1:sha256:292e89f4aeb0a8a6f9b2ae7e3af3d45cc1bf58f4a6be0663038dec8625eaf473:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjNTk3Y2NhYmQ3ZmM0ZmM2OThjZWQwNDg0ZmNlYWQ2ZjY5MWYxMzViMWU4YzYyN2VhNDVmZmY3MTJiZTc0Y2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlNDAxZjQ3NTU1YmMwM2UzNmE1N2E3ZjdmNjA4ZmIxMTZiNmZiYTU4NDAxMmY1ZWE5OWI3YTZiZjA2YTNlZTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ4NDA2MjdlN2ZiN2I2ZTlhNmVmYWQ3MTEwY2EzYTNmNDdiOWFmZjY3YjIyNmUzZmZkMDNhNmIxMjFkOTMxMzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQyN2M5MGExNDhhNWI4NDJhODliZmNlN2M1ODZiZjBmN2Q0MThiMWEzNzI4MzgyOTU0MGFkMmI5YzllYjQzNDMifQ"
+        },
+        {
+          "resource": "repo://test/login-persistence.test.js#L81-L95",
+          "version": "repo-lines-v1:sha256:df199a8b84219bee8694e55a3b840f36c3471ea323a95ab0d66b91653e529e3f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3NzNiYjVkNWEzMTE0NGI5MjM4OTc5NDFjMmY0M2I4MGQ1NjU1ODFjN2NkMjdjNmY2ZTY2ODcxZDdkM2ZkOGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1ODBiNzY1MThkYWU5NzlmYWViZDAyMzY3YTI5MjkyYTUwZDk3NjA5MjI1MWEzOGE2Y2UzMDg4MGJhNDI4MjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAwMzAzOTVkZmZlOTYwMzc0Zjk5MWEzNzg0NGQ4MGU3ZjE3NGQ2NjJhMTIzOWEyZGRjMmFiMzgyZjIzZmIwNDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ4MGU5YWEyZDdmOWEzZjJiYmQyOTM5ZGJjZmY4OTMwNmI5NmJmZjJlY2QwMTc5NmIzMDcwNjMyZWM5YTMxNzQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3b838d1f2b6441a298b5574edd148dae",
+      "statement": "Device and discovery-topic changes use scheduleSave to debounce bursts into one save after a one-second delay while a write is scheduled, logging scheduled-save failures; discovery-topic writes are skipped when unchanged, and removeDeviceDiscoveryTopics deletes the device entry and schedules a save.",
+      "evidence": [
+        {
+          "resource": "repo://lib/state.js#L102-L142",
+          "version": "repo-lines-v1:sha256:2c75f132a83f732f8b8d2f6d821e3800ab470a998f696bf95d1da53b1fc9a401:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljNWM2Nzc0NTg1YjUxYmNjZThlNmVjNGRmMjhhZjZjNTQ5MjU4N2NjY2FhMTcwMzE1ODU2YjU0NTNiZDI0MTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAwNTYwNmZjMzFiNDM1YjA4MGZjMDQzNTFmYmU0Zjk1ZGNhZDE3MmIwM2JiNjkwMTY4OTg0ZTk5ZGVjMDkwODUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_827c3ee02a6947d293c7e4fead3b8893",
+      "statement": "init-ring-mqtt.js resolves the data directory to /data when the container init hook exists, otherwise the repository directory; it reads existing state, ensures systemId, authenticates interactively with optional 2FA handling, verifies profile ID before accepting the token, writes state atomically mode 0600, and creates a default config file if missing. Login-persistence tests cover 2FA save failure, retry after storage recovery, and cold-start rotation.",
+      "evidence": [
+        {
+          "resource": "repo://init-ring-mqtt.js#L10-L43",
+          "version": "repo-lines-v1:sha256:7c5f549e7e2fc03c7f2011bf17b77d8cca384911a84b1203d4a90c804c56561d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhNTIwZTNmMjhhYTcwNWNlMmUzNzY0OTk0M2U1MWZmOGU4ODE5MTQ0MzEyMTJlOGQ1YjJhMThkMDQ3ZDMzMjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlmYzhmMDA5ZTUxZDk1ZGJiZjk4YzI2NzZkZTBlNWJhNjRjZDRjMzM5YjQxZTFhN2I2OGViNTgzNjQ5MDQ1ZTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA3OWQ2OTE2Zjg5NjkzZjVjOTdiNWIyNDM1N2EwYjg5YTU3YjVkOGI4OGNlZmE4ZGZjNDk4YmEzYTMzY2U3ZTQifQ"
+        },
+        {
+          "resource": "repo://init-ring-mqtt.js#L45-L113",
+          "version": "repo-lines-v1:sha256:080c22e8910a60007212fea5bd33891c38f74bd04fddd31bd94582c95d90cff6:eyJzZWxlY3RlZExpbmVDb3VudCI6NjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExYzA3ZGMxZjA1YjcwZjU2MjVlZTQzNzZkNTRlMjAwNjQxZmE5MDJhNTMzOTc1ZmQyMjgxZDU0YTZmMDZkYTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5ZTc2MzU1Y2YxMTk5NDgwYzNmOTk4MzZiMTQ4NmM4NDFkODkxZmFhZDkwNGM2MDhlMDkzMDIyZDM3NTdhZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBhZGJlYzI1YTllMTFlNDdiM2YyY2RkNjRkNTllMGZlMzhmOGYwNTcyMmQ1YWZiMzI2YmMwNDQxODVkNzk4OGYifQ"
+        },
+        {
+          "resource": "repo://test/login-persistence.test.js#L10-L79",
+          "version": "repo-lines-v1:sha256:183235ce7b978c0edf7acaf1cff61ab51cd3538b2c702d1b447114724a181912:eyJzZWxlY3RlZExpbmVDb3VudCI6NzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ0MjU5NTBmOTI4OGY5MmMwYTY0OGE3YWMyZDdjYTVkZWE3NTVkZTY3NWIzNzEwMjBhNzMzMzE2YzI0MjA3M2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1ODBiNzY1MThkYWU5NzlmYWViZDAyMzY3YTI5MjkyYTUwZDk3NjA5MjI1MWEzOGE2Y2UzMDg4MGJhNDI4MjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFiYTNlOWY5ZjMxNmVhOGIzZjY0ZWJlMWY5YzQ0M2M5NjRhZWY2MDQ4MGZmMjFmZDM0ZDEyZGY3MjZkMWFlMjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY5M2IyM2Y5YmE4OGQwZTk5ODk0ZWUxNjg4YzYzMzUyNTBkNzY1N2U0OTM1MzNjOTY2ZWRkZDU3YzlhN2EzOGMifQ"
+        },
+        {
+          "resource": "repo://test/login-persistence.test.js#L97-L148",
+          "version": "repo-lines-v1:sha256:f838895eac48b46644de8d8282ecd2288a393e1ff18b87329df3acb5e5bcb0b0:eyJzZWxlY3RlZExpbmVDb3VudCI6NTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2ZmE0MzI0M2E2ODQ0NzU2MDI0ZmQwOTA1OTNhNmJlNmQxMWFlYTM4OTdlNzY4NDE1Yzg1OTM3OTNmM2VlZTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1ODBiNzY1MThkYWU5NzlmYWViZDAyMzY3YTI5MjkyYTUwZDk3NjA5MjI1MWEzOGE2Y2UzMDg4MGJhNDI4MjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ0OGUxOGZmOTBhMTRhMjc0NzY1Mzg5ZDdkZTUxOWM2Mzk4OTU0OTA0ZjAwYzE0NDU5ZmI0ODE5YzI0ZmNmYTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.10.1",
+    "at": "2026-12-20T07:47:39.358Z"
+  }
+}

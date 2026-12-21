@@ -1,0 +1,9 @@
+# Generated, vendored, and non-source paths excluded from wiki research.
+node_modules/
+images/
+package-lock.json
+ringstream/go.sum
+docs/CHANGELOG-HIST.md
+docs/agents/
+.opencode/
+.slim/

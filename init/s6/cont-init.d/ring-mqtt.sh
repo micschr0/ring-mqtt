@@ -28,8 +28,8 @@ echo "| For support questions please visit:                 |"
 echo "| https://github.com/tsightler/ring-mqtt/discussions  |"
 echo "-------------------------------------------------------"
 
-if [ -v BRANCH ]; then
-    if [ "${BRANCH}" = "latest" ] || [ "${BRANCH}" = "dev" ]; then
+case "${BRANCH:-}" in
+    latest|dev)
         /app/ring-mqtt/scripts/update2branch.sh
-    fi
-fi
+        ;;
+esac

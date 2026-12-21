@@ -36,6 +36,12 @@ type eventInfo struct {
 
 type activateEventFunc func(path string) (eventInfo, error)
 
+func (i eventInfo) reportState(status string) {
+	if i.state != nil {
+		i.state(status)
+	}
+}
+
 // runEvent plays a recording into the server by having ffmpeg publish it, so a
 // reader consumes an event exactly as it consumes a live camera.
 func (s *streamServer) runEvent(ss *servedStream) {
@@ -108,29 +114,21 @@ func (s *streamServer) runEvent(ss *servedStream) {
 			_ = cmd.Process.Kill()
 		}
 		<-exited
-		if info.state != nil {
-			info.state("inactive")
-		}
+		info.reportState("inactive")
 	}()
 
 	select {
 	case <-ss.done:
 		// ffmpeg announced its tracks and readers can be served.
-		if info.state != nil {
-			info.state("active")
-		}
+		info.reportState("active")
 	case err := <-exited:
 		exited <- err
 		ss.finish(fmt.Errorf("ffmpeg ended before publishing %s: %v", ss.path, err))
-		if info.state != nil {
-			info.state("failed")
-		}
+		info.reportState("failed")
 		return
 	case <-time.After(s.describeWait):
 		ss.finish(fmt.Errorf("ffmpeg did not publish %s in time", ss.path))
-		if info.state != nil {
-			info.state("failed")
-		}
+		info.reportState("failed")
 		return
 	}
 

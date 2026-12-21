@@ -13,6 +13,25 @@ const slugify = (text) => text
     .replace(/[^a-z0-9]+/g, '_')
     .replace(/^_+|_+$/g, '')
 
+const capitalizeWords = (text) => text
+    .replace(/(^\w{1})|(\s+\w{1})/g, letter => letter.toUpperCase())
+
+const parseEventSelection = (state) => {
+    const [eventType, eventNumber, transcoded] = state.split(' ')
+    return {
+        eventType: eventType.toLowerCase().replace('-', '_'),
+        eventNumber,
+        transcoded: transcoded === '(Transcoded)'
+    }
+}
+
+const eventOrdinal = (eventNumber) => {
+    if (eventNumber == 1) return ''
+    if (eventNumber == 2) return '2nd '
+    if (eventNumber == 3) return '3rd '
+    return `${eventNumber}th `
+}
+
 export default class Camera extends RingPolledDevice {
     constructor(deviceInfo, events) {
         super(deviceInfo, 'camera')
@@ -22,14 +41,12 @@ export default class Camera extends RingPolledDevice {
         this.hasBattery1 = Boolean(this.device.data.hasOwnProperty('battery_voltage'))
         this.hasBattery2 = Boolean(this.device.data.hasOwnProperty('battery_voltage_2'))
 
-        this.hevcEnabled = this.device.data?.settings?.video_settings?.hevc_enabled
-            ? this.device.data.settings.video_settings.hevc_enabled
-            : false
+        this.hevcEnabled = this.device.data?.settings?.video_settings?.hevc_enabled || false
 
         this.data = {
             motion: {
                 active_ding: false,
-                duration: savedState?.motion?.duration ? savedState.motion.duration : 180,
+                duration: savedState?.motion?.duration || 180,
                 publishedDuration: false,
                 last_ding: null,
                 last_ding_expires: 0,
@@ -46,7 +63,7 @@ export default class Camera extends RingPolledDevice {
             ...this.device.isDoorbot ? {
                 ding: {
                     active_ding: false,
-                    duration: savedState?.ding?.duration ? savedState.ding.duration : 180,
+                    duration: savedState?.ding?.duration || 180,
                     publishedDuration: false,
                     last_ding: null,
                     last_ding_expires: 0,
@@ -56,7 +73,7 @@ export default class Camera extends RingPolledDevice {
             } : {},
             snapshot: {
                 mode: savedState?.snapshot?.mode
-                    ?  savedState.snapshot.mode.replace(/(^\w{1})|(\s+\w{1})/g, letter => letter.toUpperCase())
+                    ? capitalizeWords(savedState.snapshot.mode)
                     : 'Auto',
                 ding: false,
                 motion: false,
@@ -64,10 +81,8 @@ export default class Camera extends RingPolledDevice {
                 autoInterval: savedState?.snapshot?.autoInterval ?? true,
                 // updateDeviceState() saves the duration as 'interval'
                 intervalDuration: savedState?.snapshot?.interval
-                    ? savedState.snapshot.interval
-                    : savedState?.snapshot?.intervalDuration
-                        ? savedState.snapshot.intervalDuration
-                        : (this.device.operatingOnBattery) ? 600 : 30,
+                    || savedState?.snapshot?.intervalDuration
+                    || (this.device.operatingOnBattery ? 600 : 30),
                 intervalTimerId: null,
                 cache: null,
                 cacheType: null,
@@ -89,15 +104,10 @@ export default class Camera extends RingPolledDevice {
                 }
             },
             video_mode: {
-                mode: savedState?.video_mode?.mode
-                    ? savedState.video_mode.mode
-                    : 'Compatible',
-                publishedMode: null
+                mode: savedState?.video_mode?.mode || 'Compatible'
             },
             event_select: {
-                state: savedState?.event_select?.state
-                    ? savedState.event_select.state
-                    : 'Motion 1',
+                state: savedState?.event_select?.state || 'Motion 1',
                 publishedState: null,
                 pollCycle: 0,
                 recordingUrl: null,
@@ -291,7 +301,7 @@ export default class Camera extends RingPolledDevice {
     async initAttributeEntities() {
          // If device is wireless publish signal strength entity
         const deviceHealth = await this.getHealth()
-        if (deviceHealth && !(deviceHealth?.network_connection && deviceHealth.network_connection === 'ethernet')) {
+        if (deviceHealth && deviceHealth.network_connection !== 'ethernet') {
             this.entity.wireless = {
                 component: 'sensor',
                 category: 'diagnostic',
@@ -380,7 +390,7 @@ export default class Camera extends RingPolledDevice {
         }
 
         // Set some helper attributes for streaming
-        this.data.stream.live.stillImageURL = `https://${stillImageUrlBase}:8123{{ states.camera.${slugify(this.device.name)}_snapshot.attributes.entity_picture }}`,
+        this.data.stream.live.stillImageURL = `https://${stillImageUrlBase}:8123{{ states.camera.${slugify(this.device.name)}_snapshot.attributes.entity_picture }}`
         this.data.stream.live.streamSource = `rtsp://${streamSourceUrlBase}:8554/${this.deviceId}_live`
     }
 
@@ -389,7 +399,7 @@ export default class Camera extends RingPolledDevice {
         this.data.snapshot.motion = Boolean(this.data.snapshot.mode.match(/(motion|^all|auto$)/i))
 
         this.data.snapshot.interval = this.data.snapshot.mode === 'Auto'
-            ? Boolean(!this.device.operatingOnBattery)
+            ? !this.device.operatingOnBattery
             : Boolean(this.data.snapshot.mode.match(/(interval|^all$)/i))
 
         if (this.data.snapshot.interval && this.data.snapshot.autoInterval) {
@@ -420,7 +430,7 @@ export default class Camera extends RingPolledDevice {
 
     // Publish camera capabilities and state and subscribe to events
     async publishState(data) {
-        const isPublish = Boolean(data === undefined)
+        const isPublish = data === undefined
 
         if (isPublish) {
             this.cleanupLegacyVideoCodec()
@@ -524,7 +534,7 @@ export default class Camera extends RingPolledDevice {
         this.debug(`Received ${dingKind} push notification, expires in ${this.data[dingKind].duration} seconds`)
 
         // Is this a new Ding or refresh of active ding?
-        const newDing = Boolean(!this.data[dingKind].active_ding)
+        const newDing = !this.data[dingKind].active_ding
         this.data[dingKind].active_ding = true
 
         // Update last_ding and expire time
@@ -541,7 +551,7 @@ export default class Camera extends RingPolledDevice {
         // If motion ding and snapshots on motion are enabled, publish a new snapshot
         if (dingKind === 'motion') {
             const detectionType = pushData.data?.event?.ding?.detection_type
-            this.data[dingKind].is_person = Boolean(detectionType === 'human')
+            this.data[dingKind].is_person = detectionType === 'human'
             this.data[dingKind].detection_type = (detectionType && detectionType !== 'null') ? detectionType : null
             this.data[dingKind].title = pushData.android_config?.title || null
             this.data[dingKind].description = pushData.android_config?.body || null
@@ -687,7 +697,7 @@ export default class Camera extends RingPolledDevice {
         if (deviceHealth) {
             attributes.firmwareStatus = deviceHealth.firmware
             attributes.lastUpdate = deviceHealth.updated_at.slice(0,-6)+"Z"
-            if (deviceHealth.hasOwnProperty('network_connection') && deviceHealth.network_connection === 'ethernet') {
+            if (deviceHealth.network_connection === 'ethernet') {
                 attributes.wiredNetwork = this.device.data.alerts.connection
             } else {
                 attributes.wirelessNetwork = deviceHealth.wifi_name
@@ -695,24 +705,20 @@ export default class Camera extends RingPolledDevice {
             }
         }
 
-        if (Object.keys(attributes).length > 0) {
-            this.mqttPublish(this.entity.info.state_topic, JSON.stringify(attributes), 'attr', '<camera_info>', false)
-            this.publishAttributeEntities(attributes, false)
-        }
+        this.mqttPublish(this.entity.info.state_topic, JSON.stringify(attributes), 'attr', '<camera_info>', false)
+        this.publishAttributeEntities(attributes, false)
     }
 
     publishSnapshotInterval(isPublish) {
-        if (isPublish) {
-            this.mqttPublish(this.entity.snapshot_interval.state_topic, this.data.snapshot.intervalDuration.toString())
-        } else {
-            // Update snapshot frequency in case it's changed
-            if (this.data.snapshot.autoInterval && this.device.operatingOnBattery && this.device.data.settings.lite_24x7?.enabled && this.data.snapshot.intervalDuration !== this.device.data.settings.lite_24x7.frequency_secs) {
-                this.data.snapshot.intervalDuration = this.device.data.settings.lite_24x7.frequency_secs
-                clearInterval(this.data.snapshot.intervalTimerId)
-                this.scheduleSnapshotRefresh()
-            }
-            this.mqttPublish(this.entity.snapshot_interval.state_topic, this.data.snapshot.intervalDuration.toString())
+        // Update snapshot frequency in case it's changed
+        if (!isPublish && this.data.snapshot.autoInterval && this.device.operatingOnBattery &&
+            this.device.data.settings.lite_24x7?.enabled &&
+            this.data.snapshot.intervalDuration !== this.device.data.settings.lite_24x7.frequency_secs) {
+            this.data.snapshot.intervalDuration = this.device.data.settings.lite_24x7.frequency_secs
+            clearInterval(this.data.snapshot.intervalTimerId)
+            this.scheduleSnapshotRefresh()
         }
+        this.mqttPublish(this.entity.snapshot_interval.state_topic, this.data.snapshot.intervalDuration.toString())
     }
 
     publishSnapshotMode() {
@@ -721,7 +727,6 @@ export default class Camera extends RingPolledDevice {
 
     publishVideoMode() {
         this.mqttPublish(this.entity.video_mode.state_topic, this.data.video_mode.mode)
-        this.data.video_mode.publishedMode = this.data.video_mode.mode
     }
 
     // Resolves the selected mode to the codec actually offered to Ring.  Only
@@ -865,10 +870,7 @@ export default class Camera extends RingPolledDevice {
 
     async updateEventStreamUrl(requestId = Symbol()) {
         this.eventRecordingRequest = requestId
-        const eventSelect = this.data.event_select.state.split(' ')
-        const eventType = eventSelect[0].toLowerCase().replace('-', '_')
-        const eventNumber = eventSelect[1]
-        const transcoded = Boolean(eventSelect[2] === '(Transcoded)')
+        const { eventType, eventNumber, transcoded } = parseEventSelection(this.data.event_select.state)
         const urlExpired = this.data.event_select.recordingUrlExpire < Date.now()
         let selectedEvent
         let recordingUrl = false
@@ -881,12 +883,10 @@ export default class Camera extends RingPolledDevice {
                 const newSelection = selectedEvent.event_id !== this.data.event_select.eventId ||
                     this.data.event_select.transcoded !== transcoded
                 if (!newSelection && !urlExpired) return false
-                if (newSelection) {
-                    if (this.data.event_select.recordingUrl) {
-                        this.debug(`New ${this.data.event_select.state} event detected, updating the recording URL`)
-                    }
-                } else {
+                if (!newSelection) {
                     this.debug(`Previous ${this.data.event_select.state} URL has expired, updating the recording URL`)
+                } else if (this.data.event_select.recordingUrl) {
+                    this.debug(`New ${this.data.event_select.state} event detected, updating the recording URL`)
                 }
                 recordingUrl = await this.getRecordingUrl(selectedEvent, transcoded, requestId)
             } else {
@@ -927,18 +927,19 @@ export default class Camera extends RingPolledDevice {
     async getRecordedEvents(eventType, eventNumber) {
         let events = []
         let paginationKey = false
-        let loop = eventType === 'person' ? 4 : 1
+        const isPerson = eventType === 'person'
+        let loop = isPerson ? 4 : 1
 
         try {
             while (loop > 0) {
                 const history = await this.getDeviceHistory({
                     ...paginationKey ? { pagination_key: paginationKey }: {},
-                    event_types: eventType === 'person' ? 'motion' : eventType,
-                    limit: eventType === 'person' ? 50 : eventNumber
+                    event_types: isPerson ? 'motion' : eventType,
+                    limit: isPerson ? 50 : eventNumber
                 })
 
                 if (Array.isArray(history.items) && history.items.length > 0) {
-                    const newEvents = eventType === 'person'
+                    const newEvents = isPerson
                         ? history.items.filter(i => i.recording_status === 'ready' && i.cv?.person_detected)
                         : history.items.filter(i => i.recording_status === 'ready')
                     events = [...events, ...newEvents]
@@ -1078,7 +1079,7 @@ export default class Camera extends RingPolledDevice {
             case 'on':
             case 'off':
                 this.data.light.setTime = Math.floor(Date.now()/1000)
-                await this.device.setLight(Boolean(command === 'on'))
+                await this.device.setLight(command === 'on')
                 this.data.light.state = command.toUpperCase()
                 this.mqttPublish(this.entity.light.state_topic, this.data.light.state)
                 break;
@@ -1095,7 +1096,7 @@ export default class Camera extends RingPolledDevice {
         switch (command) {
             case 'on':
             case 'off':
-                await this.device.setSiren(Boolean(command === 'on'))
+                await this.device.setSiren(command === 'on')
                 break;
             default:
                 this.debug('Received unknown command for siren')
@@ -1112,7 +1113,7 @@ export default class Camera extends RingPolledDevice {
                 case 'off':
                     await this.device.setDeviceSettings({
                         "motion_settings": {
-                            "motion_detection_enabled": Boolean(command === 'on')
+                            "motion_detection_enabled": command === 'on'
                         }
                     })
                     break;
@@ -1139,10 +1140,10 @@ export default class Camera extends RingPolledDevice {
                 case 'off':
                     await this.device.restClient.request({
                         method: 'PUT',
-                        url: this.device.doorbotUrl(`motion_announcement?motion_announcement=${Boolean(command === 'on')}`)
+                        url: this.device.doorbotUrl(`motion_announcement?motion_announcement=${command === 'on'}`)
                     })
                     this.mqttPublish(this.entity.motion_warning.state_topic, command === 'on' ? 'ON' : 'OFF')
-                    this.data.motion.warning_enabled = Boolean(command === 'on')
+                    this.data.motion.warning_enabled = command === 'on'
                     break;
                 default:
                     this.debug('Received unknown command for motion warning state')
@@ -1204,7 +1205,7 @@ export default class Camera extends RingPolledDevice {
 
     setSnapshotMode(message) {
         this.debug(`Received set snapshot mode to ${message}`)
-        const snapshotMode = message.toLowerCase().replace(/(^\w{1})|(\s+\w{1})/g, letter => letter.toUpperCase())
+        const snapshotMode = capitalizeWords(message.toLowerCase())
 
         if (this.entity.snapshot_mode.options.includes(snapshotMode)) {
             this.data.snapshot.mode = snapshotMode
@@ -1225,7 +1226,7 @@ export default class Camera extends RingPolledDevice {
         } else {
             this.debug(`Received invalid command for snapshot mode`)
         }
-}
+    }
 
     setLiveStreamState(message) {
         const command = message.toLowerCase()
@@ -1308,10 +1309,8 @@ export default class Camera extends RingPolledDevice {
     // Resolve the recording behind the current event selection. The helper plays
     // it back, but only this process can turn a selection into a signed URL.
     async getEventRecording() {
-        const eventSelect = this.data.event_select.state.split(' ')
-        const eventType = eventSelect[0].toLowerCase().replace('-', '_')
-        const eventNumber = eventSelect[1]
-        const ordinal = (eventNumber==1?"":eventNumber==2?"2nd ":eventNumber==3?"3rd ":eventNumber+"th ")
+        const { eventType, eventNumber } = parseEventSelection(this.data.event_select.state)
+        const ordinal = eventOrdinal(eventNumber)
 
         const requestId = Symbol()
         try {

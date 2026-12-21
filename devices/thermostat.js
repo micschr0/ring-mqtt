@@ -7,7 +7,7 @@ export default class Thermostat extends RingSocketDevice {
         super(deviceInfo, 'alarm')
         this.deviceData.mdl = 'Thermostat'
 
-        this.operatingStatus = this.childDevices.find(d => d.deviceType === 'thermostat-operating-status'),
+        this.operatingStatus = this.childDevices.find(d => d.deviceType === 'thermostat-operating-status')
         this.temperatureSensor = this.childDevices.find(d => d.deviceType === RingDeviceType.TemperatureSensor)
 
         this.entity.thermostat = {
@@ -118,7 +118,7 @@ export default class Thermostat extends RingSocketDevice {
                 this.mqttPublish(this.entity.thermostat.temperature_state_topic, 'None')
                 this.mqttPublish(this.entity.thermostat.temperature_low_state_topic, 'None')
                 this.mqttPublish(this.entity.thermostat.temperature_high_state_topic, 'None')
-            } else if (this.entity.thermostat.modes.includes('auto') && mode !== this.data.publishedMode) {
+            } else if (this.entity.thermostat.modes.includes('auto')) {
                 if (mode === 'auto') {
                     this.mqttPublish(this.entity.thermostat.temperature_state_topic, 'None')
                 } else if (this.data.publishedMode === 'auto') {

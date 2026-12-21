@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:dc9167c5091d04216edd5f9ecfa079a8d3bd7493fc211c79babb3ce7f869ef06",
+  "claims": [
+    {
+      "id": "claim_689841e491ed4f30a491dd03376cde10",
+      "statement": "Modules coordinate through the singleton utils.event EventEmitter; mqtt.js starts its client only after ring_api_state connected (after a 2-second delay), validates publish/subscribe topics, publishes with QoS 1 and default retain true, and ignores invalid/empty topics.",
+      "evidence": [
+        {
+          "resource": "repo://lib/mqtt.js#L7-L42",
+          "version": "repo-lines-v1:sha256:a2732b4f70fbf42080163a815b2f6d724e3a93acfc34ecf1f4f6a3502950671f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhjYzFlMzY3MjQ4MWI0NTU2ZDNjYTBmNGE1NjJlMGEyNjcwMGY2OTVlYjliZTM3NGEyNGU5MjhkY2I1OGNiMzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg4ZjBlYzM5ZTgxNDExOTgyNDYxYzAzODZkNTFmOGM4ZWRmZWQ1M2E4NDNmNDFmODkwYzE0MDY2ZGNhZDQ0ODMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU5M2Y2OWU1ZjVkYjFmNDdhNTM3YzgwY2M5N2U2YjVhZjE2OGYyMGEyZmU2NTUyNWM0ZjQ0OGI0MTcyYjk0YzcifQ"
+        },
+        {
+          "resource": "repo://lib/utils.js#L22-L31",
+          "version": "repo-lines-v1:sha256:5714dfef65525fdfd90ab23f1daecf00906a7ed4cc0a218f4839332169ea8849:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzMjI3OWI0NThmNWI5MWRmZDI1NzA3YzFkNGZjMTRkMDg1YmM4ZjllYjJkZDU2ODhkYTgwOGZmOTNlNzkxMDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRjNGJlOWU4ZWM5MjJlYjk1OTY1M2U0MWU3ZjBlOWM4N2NlNGE2MWU1ODhjYTFhYTk0MmRiN2VlMzFlNDFkYTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ2MGZmNGQyOGFhNjRmOGIzNDRjOGQ5Njc3YTlmZDQ2NDY0MGJkYmE3MjkwZmI2ODgyNmU2NDA4NzE4Y2U4MTYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8448130a1f8a4c778d99921eea4a0c25",
+      "statement": "The MQTT client connects with configured brokerOptions plus clean true and resubscribe true, subscribes to hass_topic/hass/status/hassio/status, emits mqtt_state on connect/reconnect/error, routes Home Assistant status messages to ha_status, and emits only non-retained other messages as topic events whose command key is the last two topic segments.",
+      "evidence": [
+        {
+          "resource": "repo://lib/mqtt.js#L44-L102",
+          "version": "repo-lines-v1:sha256:64cdb67618dbbb99b005ea3bd6b440f2d75e4987b4f0c52984b526f5148d425a:eyJzZWxlY3RlZExpbmVDb3VudCI6NTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZmIxMDdhOGNhMjYxZjU1YjEzN2EzOGI2MGYzMGFiNjQ4MjY0ODM5MGQ0ZmQwYTFkNDdiZDgyZTkxYzc4ODgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIyODFmNzZmMGQwZDQzMWFiZWFhNTFhODRkMTIxZGZkODYyODEwZTE5YTU2NTE2YWRiZGJiOTJlNWYyZWFiYzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://test/mqtt-device-state.test.js#L82-L124",
+          "version": "repo-lines-v1:sha256:716dad9c6a05ecad948acf47de2daa7087309a3fe06b06cb3848c2fc8ca42117:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyZTI3MDRlZjdkYTllYTYzNjJiOWU5NTY3Y2UyNDUzNTVjNjllNGEzNmYzZjYwNDdjNTgzYTAwMTc1ZjRiMTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1ODBiNzY1MThkYWU5NzlmYWViZDAyMzY3YTI5MjkyYTUwZDk3NjA5MjI1MWEzOGE2Y2UzMDg4MGJhNDI4MjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAzZDJhNTdmY2U2ZTcwOWJlNGZlYzY5NWQ0MWE2NGMyYTIxNjQzNDhkODY4MTljMDU4NjhlYTZkM2FiN2JkNzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZiM2QwOTA3NWIzMjA5ZTYyOGE1YzgxMjE0MGUwZTUwNzVhYzU5ZDdkNjEwNDVmZmUwZmJkMjlhMDI2MDM5MjIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2ddb0792905e44458f680a1e5a1f3805",
+      "statement": "On mqtt_state connected, ring.js initializes Ring discovery on first connection then cleans inactive device topics and publishes locations; on reconnect it republishes known locations; disconnect clears the connected flag; and ha_status online triggers republishing locations after five seconds.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ring.js#L45-L70",
+          "version": "repo-lines-v1:sha256:34b51cf7a83691729be746caf949eddf5e7ba57b76a37646d3d14819d3c8077e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEwOWQwYWNmOWU5NDI2ZmJhODdmMjdkZjgwYTQ4MzQxMjkxMjM5YzA2ZDAwOWIwYjdmZTcwNTkxM2U0NDlhNGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5YjE5ODJlOGRkNzQ4MTE4MTQ2YjM5YTJkMDA2MmY0MDgxZTM0Nzc5Yjg2NzVjMjM0YzRmYjEyNGRjMzkzOTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU3ZTI4NzQxOGE5N2IyZDlmODBlMjBlZTE4MmUzOWMyNTQ5Nzc1N2ZjM2Q1YzM4ODdmNGE0ZmQ2NTk1M2EwNWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM1NjA2NjBjZmFjMDA4M2ZjZmQ5MjdkMjQxOWY5M2IxNDhmMTQ2ZDM0N2RlODUwODE2YzkzYWZkN2QxMWU5M2EifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_29ce5869fed845778a1780d2bf6600c1",
+      "statement": "initRingData retrieves locations and their devices plus cameras/chimes/intercoms when camera support is enabled, fetches camera offline event history via REST (logging failures), appends a synthetic location.mode device when enabled and supported, deduplicates adapters by deviceId and locationId via getDevice, and calls streamer.init(cameras) when cameras exist.",
+      "evidence": [
+        {
+          "resource": "repo://lib/ring.js#L187-L351",
+          "version": "repo-lines-v1:sha256:c4966c58769287246ce895aa2668f24b8979e7f193dacc37eb5e6078b6a45bc3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTY1LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIxZGFjNDNlNTA1NWVjNWVhN2VjNTAzOGMwMGE4OGZlZmUzZWM3OTA2NzNjMTZmZWZmNTE4Njc1NzRkZGM4NzMwIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0ODkzZjQwZTM3ODFlYjg5NmM4MmQwNDZhMDgwNjdhMTFlMzVjZGYyZjFkZmFmMjZmZWE5MGI4ZGI2Njc2NDEzIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJiMjRlOGI4ZGM5MWVkZGRiOTg0ZGJhZWMyMDdiMDcyN2RjN2QyMTY1ZWU2MjI0OGU0YWQ3MmNjOTM2NThjN2Q0IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIxZDJhZWFlN2IwMmY1ZTk1NWZjOTI2ZGM5MzIwYTlmN2ZhZDE4ZjZhOWI0NDJiNDQ1MmJmOTY1M2YzZjc0ZDA1In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_c74ca264ac9d4fb8aecb086874e157e4",
+      "statement": "Hub-backed locations subscribe once to onConnected: connected transitions publish devices only after a disconnected state, while disconnects wait 30 seconds before marking RingSocketDevice instances offline. publishDevices skips publication unless MQTT is connected and passes location connection state to each adapter's publish().",
+      "evidence": [
+        {
+          "resource": "repo://lib/ring.js#L459-L530",
+          "version": "repo-lines-v1:sha256:64fc2e50ae7f66b82f50f5086e8ce4dc448ad84838625e1c3d01122ea041c3ca:eyJzZWxlY3RlZExpbmVDb3VudCI6NzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2Y2VjZmJmNmI5NjZkMmUwMzkyMDdmYzg3MTM0N2VhYmMzNzE0ZTJlMzQyNTdhNzJmNzFiNjcyN2MyZmE4ODkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQzOWVkNzlhOWY4MzdkZmVlOWYyOGM2ZmRiNTkxMWUxNzlmZDJjYWQzMjNkMzAzMTA2M2QzNWUwOTQzNDBlZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZkODRiMGQwMDMwZTFhOWZmZTViZTI2YThjYmQ0ZTQ5MWQwNDZmODc2MzEyMGU3OWFhMjM3YWY4ZmM1NGE2Y2IifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_862981686ed94c789766615478d05c26",
+      "statement": "Device publication sequences await discovery, wait two seconds, publish online availability, and publish state; socket devices only publish when the location hub is connected, polled devices always run the sequence, and adapters publish state on onData changes only after discovery and while online.",
+      "evidence": [
+        {
+          "resource": "repo://devices/base-polled-device.js#L28-L34",
+          "version": "repo-lines-v1:sha256:e750f19fa2cc5462bbc3bc48fcd38971c68dd67d076790d1bcabb987b1a589f8:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWZjMjBkZmI4NjU1M2UyMjljMTJkYTM2NjFmYzk2Y2YxZTI0YTE0MjQ3ZDVhZjFhYzkyYjg5ODZkZTcyMWJjYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzI1ZWIwYWRiOWZjN2Q0OGNiMzlkMTkwNjE4YjZlYTgwODMwZGVlMTRiZDE4M2ExM2Q5NTkyMzY2OTFhOTVlMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2RkYWJjMTg4NTcxNGJmMDU0YTE0NTFlZTg5MTRmZGMzYmYwNTgzNDgwYjNkN2IxNDM5N2E5ZGJhNDU0Y2UzMSJ9"
+        },
+        {
+          "resource": "repo://devices/base-ring-device.js#L265-L272",
+          "version": "repo-lines-v1:sha256:193d58e857d6d2c2b2287b30d09571bcbeb65ba7dcf691d22e3be7ac1dd3395d:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWJjZmMwMzA1MDUwNDNmNjhlNzE1Mjg4YTQ1ZWJjZmU3NGQyYjc1YzBmZGRhMmIxZTY4NzlhNDczYTNjYWVjMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZiMDQ0OTE0Njk3MjJlODM2M2E5NGU0MDQ0NTM4ZTAxM2EyYTIxN2UzNmIxZTU2OGJhNjBhY2I3YjRjOGYyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzY5ZDhlODQzZDNjYjIyODgxNjRhOTRmZTdjYWY2OTM3NGQ5NmI0NmUzZDg3MDNiZWRjYzZkMGY2NDI5OTgzMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWM4ZjNlZmI3YzJkNmZjMDk0OWJlMWEyNWM2NGUzNjQyOWU1ZTlkNGQ5Njk3NjVjZDUzZmUyY2RiZjEwNmQ4YyJ9"
+        },
+        {
+          "resource": "repo://devices/base-socket-device.js#L22-L31",
+          "version": "repo-lines-v1:sha256:9756f16647ab8097fc84468717817df6a59147c9cd6df23deb82d74c59349068:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2M2VjMTA5MjE2NTE4YmI2YTA1NTk5OTIyMDNkZTFkNGM5M2IxZGYwYWQwOWFiOTRmMjRiYzMxYzhkNjcyMWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImViOWEwOGJjMjlmNmViZWJlOWE1ZjAxOTAzZDk4NDVkYmNiNTg0MmE0NTVmMDdkNWY0MDAyZGFjMzJhNWM2MDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI4ZDVhOTNjNmQ1MTYzODFiOGEzOWU2MTczZDJlNTM1NzY0YWYwZDgxZDBiYzJjYTgxYmZhZjRjNzc5YmYxNmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_aff265fa4e35466dab176f5373cb31fa",
+      "statement": "Device MQTT availability is retained on `<deviceTopic>/status` as online/offline; online() suppresses delayed online publications after shutdown, and discovery command listeners forward non-retained command payloads to processCommand (with disarm-code validation for protected alarm panels).",
+      "evidence": [
+        {
+          "resource": "repo://devices/base-ring-device.js#L194-L220",
+          "version": "repo-lines-v1:sha256:6e49eaf3b254ad84354d77d5530b8e028d39af6784a83168a3e7e3d6a4e84517:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmNTc1NzAyMGZmNjg0YmZhMjAzMjNkNzNmMzFlOTEwYjhjZmIxOTY1YzZmODQ4ZTdiNDJkODU1OTFiYjVhMjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJlMGQ2YjQwZGZlYTQyNmVhNWZiZDE3OWRhNmZlMDBkYjQ3ZjcyYzcxMDczZDU3YzMzYjhlNDA5ODBhOGJhZDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlMGU5MzA2MWY5YTExNDdkMGQzMGRlZTRjZWRlZDYyYzhmNjU1ZDYzNzQ0ZDM5ZmNhYjc1OGI2MzllOWNlM2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc3NDAwYjQ3MzU2ZTRiMzJkYTA4Y2ZhMGNmODhhZWYxYzZhZDZjMWVhZmE5NGNjMmNhYzc0ZmNlOGI0MDM1NDkifQ"
+        },
+        {
+          "resource": "repo://devices/base-ring-device.js#L299-L314",
+          "version": "repo-lines-v1:sha256:4f9d8b40df29b2647d11d3f4726edea84748d1c9cce2df5df2952da3bf1de43b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmNmQ2ZjZhOTRmZjE2MDcwYjYxZTJjNzUzMTcwMjRhN2JmNDI5MWRkOTg3MjQ5NDI2N2M0YjRhZjRmYTg2ODkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzMzliZjg4NjA0YzNlM2FiM2U5YjBiOWU5NjI2YTZkNmY3ZTA0OWRjZWI5N2RiYjZjZjkyMTRmNDE1M2ZmN2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://test/mqtt-device-state.test.js#L13-L80",
+          "version": "repo-lines-v1:sha256:edaf7440d18be97bee55d72a30509055354e2c554f718e0cbe23066355051294:eyJzZWxlY3RlZExpbmVDb3VudCI6NjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM5OTgzMTZmYTVlYjdiNDcyM2M2ZTI3ZTgxYzNjYjFmMGZjYWI1YTdiODczZTQ4NWFjZWE3OWE4NDRjZDgxMTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1ODBiNzY1MThkYWU5NzlmYWViZDAyMzY3YTI5MjkyYTUwZDk3NjA5MjI1MWEzOGE2Y2UzMDg4MGJhNDI4MjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI4MzAyMWRlMDAzNTIzMzAwYzBmZWYyNWJiODI2ZDcyNGIxNmZhMWQzMDdhNmE2YmViMzEyMzEzMTFjM2Y2MGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ2ZWE1MTAzNjU4NTk4MDNmOTc5YjgzMWMwOTQ4ZjY0Y2Y2OGYzNGFkZmMzOTczNDQ0ZDI3ZjM4OGVhODEzM2MifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0ef43c639bed446e934fa6ecc489927d",
+      "statement": "Discovery removes previously persisted entity topics no longer generated for a device, while cleanupInactiveDeviceTopics clears stored MQTT topics and removes discovery-topic inventory for device IDs absent from the active discovered list but preserves saved device settings; tests verify both behaviors.",
+      "evidence": [
+        {
+          "resource": "repo://devices/base-ring-device.js#L224-L234",
+          "version": "repo-lines-v1:sha256:0afe98cf70aaf6ea100ecf6bc25d8dc5e6a9fc09dd19c0896768b48c6f0ad3d9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmNTRhODJlNmYzMzY0NzRlNGEzNTU1ODc3MTc5ZTA0MDg2MjdiOWY2NTgyNzA2M2RkMmE0YzYxNGRlODViMTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdhYzUyYTcwMjM1MWJkNzM4NDhlMjk1NTliMmNhNmI5OTA4ZTY4NzAwNWExZTM0MzkxMWY5Mzc3OWRlOTc4NTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc3NDAwYjQ3MzU2ZTRiMzJkYTA4Y2ZhMGNmODhhZWYxYzZhZDZjMWVhZmE5NGNjMmNhYzc0ZmNlOGI0MDM1NDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZlODk0NzVhOGJkZjJhMmQ0YTZkYzIzOWFiMDcyZmQxOWNkNjU0YjJjOGZiMWVhMjY0YmNlZjMzMzMxYmQwZDgifQ"
+        },
+        {
+          "resource": "repo://lib/ring.js#L501-L514",
+          "version": "repo-lines-v1:sha256:d4e66f0e7c42dfceeeac15a60c04b4de2cb86854cae213ebd332c95c19bf9b51:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1MDIzMzRiZGQ5MDQ4Y2VjOGFlMmMwZjk0ODE5M2NmMWIwYjczMTE3NDQ1ODdkZTAzMDQ2MTdiYjg4MzQ0ZWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5OWJkZWZlZWFjYTYzNDBlMDI5MGRjODZlODg5Yzg5ZDVlMTg5YWE1YmE0NGI1ODViM2I3MDczNGY0YTYyZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE1ZDY1ODhmYjJlOTM5MzViZGJmODdlMDI0NzIzNGNjNzExZmYxNmVmZDYxYjMwMWY3YWJlZDM0NTZlM2U1OWEifQ"
+        },
+        {
+          "resource": "repo://test/mqtt-device-state.test.js#L126-L183",
+          "version": "repo-lines-v1:sha256:676987c8da332e1be99d4420c2a5e2e08c34eb85e4ee93c296113567d7842537:eyJzZWxlY3RlZExpbmVDb3VudCI6NTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2ZGEzYjcxOGFlOWNkOTEyYTk2M2NhNTlhNjE5YjE0NjRjNWFlZDQxODIxNGY3ODkyYTRhOGNiYzhiZTU1ZjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1ODBiNzY1MThkYWU5NzlmYWViZDAyMzY3YTI5MjkyYTUwZDk3NjA5MjI1MWEzOGE2Y2UzMDg4MGJhNDI4MjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFhMjJjNGJjZWRkZGUzNjdhNjZjYzJkNjc1N2ZkNDkzMGU4NmQ4ZGE2MmQwZjk4OWIwMmY1MmJhODNkMjQxZGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4e7160e7d6bc426ca549ce8b1dea5161",
+      "statement": "process-handlers registers exit/SIGINT/SIGTERM shutdown with exit code 0, uncaughtException with code 2, and unhandledRejection logging; processExit stops the streamer, marks currently online devices offline with shutdown set to suppress late online publishes, waits, and exits.",
+      "evidence": [
+        {
+          "resource": "repo://devices/base-ring-device.js#L299-L314",
+          "version": "repo-lines-v1:sha256:4f9d8b40df29b2647d11d3f4726edea84748d1c9cce2df5df2952da3bf1de43b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmNmQ2ZjZhOTRmZjE2MDcwYjYxZTJjNzUzMTcwMjRhN2JmNDI5MWRkOTg3MjQ5NDI2N2M0YjRhZjRmYTg2ODkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzMzliZjg4NjA0YzNlM2FiM2U5YjBiOWU5NjI2YTZkNmY3ZTA0OWRjZWI5N2RiYjZjZjkyMTRmNDE1M2ZmN2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://lib/process-handlers.js#L12-L58",
+          "version": "repo-lines-v1:sha256:d4de26dcc4598d38c7525553605dd87b7b6162aede671fd9e705b4b366c791c6:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5OTA5OTJiZWMxMGQ1ZTFkYTliNWZkNjAwMmQ3MDQ3ZjljNjk2MTJjZjI5YjY3ZTk4MTVmOWE4NDg3ZWRlNGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZiOWNhZDVlZWY5ODhiNzYyODNmNWQyNmRhYjI3MmIxNzYwZjU4MTJjNWY5ZjI1ODk3NWMxZWYzYWIwMTVjZDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.10.1",
+    "at": "2026-12-20T07:47:39.358Z"
+  }
+}

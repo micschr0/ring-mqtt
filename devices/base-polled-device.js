@@ -41,26 +41,27 @@ export default class RingPolledDevice extends RingDevice {
     // this function sets the device status offline.  When polling resumes the heartbeat
     // is set > 0 and this function will set the device back online after a short delay.
     async monitorHeartbeat() {
-        // A device which has never been published has no entity topics yet so it must not be
-        // brought online here, only publish() can make that initial transition.  Devices still
-        // in the 'unpublished' state simply idle until that happens.
-        if (this.availabilityState !== 'unpublished') {
-            if (this.heartbeat > 0) {
-                if (this.availabilityState === 'offline') {
-                    // If device was offline wait 10 seconds and check again, if still
-                    // offline put the device back online.
-                    await utils.sleep(10)
-                    if (this.heartbeat > 0 && this.availabilityState === 'offline') {
-                        await this.online()
+        while (true) {
+            // A device which has never been published has no entity topics yet so it must not be
+            // brought online here, only publish() can make that initial transition.  Devices still
+            // in the 'unpublished' state simply idle until that happens.
+            if (this.availabilityState !== 'unpublished') {
+                if (this.heartbeat > 0) {
+                    if (this.availabilityState === 'offline') {
+                        // If device was offline wait 10 seconds and check again, if still
+                        // offline put the device back online.
+                        await utils.sleep(10)
+                        if (this.heartbeat > 0 && this.availabilityState === 'offline') {
+                            await this.online()
+                        }
                     }
+                    this.heartbeat--
+                } else if (this.availabilityState !== 'offline') {
+                    this.offline()
                 }
-                this.heartbeat--
-            } else if (this.availabilityState !== 'offline') {
-                this.offline()
             }
+            await utils.sleep(20)
         }
-        await utils.sleep(20)
-        this.monitorHeartbeat()
     }
 
     // Device health is only used for optional attributes/entities so a failed

@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:f4201301fb15116025352e7379484a89460b2c87a5788c513a5a8c600a07cf64",
+  "claims": [
+    {
+      "id": "claim_5fdf80f15aff4bad8ad8f608df233857",
+      "statement": "The Dockerfile builds the Go ringstream helper in a pinned Go builder stage for TARGETARCH, copies the repository to /app/ring-mqtt on a pinned Node 24 Alpine runtime with the helper binary, verifies SHA-256 checksums for pinned s6-overlay archives and a pinned bashio commit, copies init/s6 into /etc, installs production npm dependencies with npm ci --omit=dev, creates /data, exposes 8554/tcp and 55123/tcp, and uses /init as entrypoint.",
+      "evidence": [
+        {
+          "resource": "repo://Dockerfile#L1-L7",
+          "version": "repo-lines-v1:sha256:ba8d8f63772262db9ac3fbd601e067127ffb6e914313a9788e270f569aa28396:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTkyNjQzZDFlY2VkNzZkZjA5ZGY3MjM0MzY2YTkzNzJjYTNhNjNkMDE3MWE2YzEzNTcyYjRjMzViYmQ4MGU1MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzQ5ZWQ1NjAxNzU0Y2U0MWVhNGEwNTYzNzNkMjI0Yjc5ZjcxMjNkZjk2NWFjYjYyODgwNWE5MTU4MzAzOGYyMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWRhNmJjYmI3NmM0NzM4YzYxNWExOTFiOWYwYjkxZjZiYWM4Yjc3MWUzMzk4YmZjNmJhZjljODAxMjc2NzM0MyJ9"
+        },
+        {
+          "resource": "repo://Dockerfile#L17-L59",
+          "version": "repo-lines-v1:sha256:f269684a1b77c072dd5b428738117310bf66029501e63b52c049abc566ccd071:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlYjhlMzQ2Y2M2NGMzMzI4MTAyZTk1NThmNDA3MTkxODEwZDM3MGRkZTNmMzhjZWE5YTBmODUwZTJiYzBhMmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ1NjBlMDg2YmJiNGUyYjVlNjFjMzI5ODQ5M2IzN2ZkMDBiZjZkZGQ5NTBmOGI4MmI5NjM2OTNlN2IxNDU4ZjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYzZTczNWU3MDZjYTNhOGI0NzM2OWFkNzMyMmMzYWY5MTJjZjY3NDBjNDlmODA3OGYwYTg5NTg2MzBkYmFlMzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM1ZWYzN2EwMTkxNmJiNWZmZDg3M2NhMzEwNGM5MDhhOTRhOThhYzgwYTczMTQxYWFkYzIyMDMyNWRkNzc0MTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_20716d3f1d04436bb4eac67f1e7c38e7",
+      "statement": "The s6 cont-init hook detects Home Assistant add-on mode via HASSIO_TOKEN, reads the configured branch through bashio in add-on mode, and runs scripts/update2branch.sh only when BRANCH is latest or dev.",
+      "evidence": [
+        {
+          "resource": "repo://init/s6/cont-init.d/ring-mqtt.sh#L11-L35",
+          "version": "repo-lines-v1:sha256:8b3ca6f64846c0b337f17f8a492115bc54edd75a2facc180af8475188296d248:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhNmZjZWFiZjE1Y2FkYWI3NDM2YzQ5ODZjOGNhNzliOGE0YzRmYjFjYTRlYTMyMzU5MDcwMmYzNTUwM2NjZDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM0YTJiZWNmZjhhZmIzNGRiMjYwZGFiYzk2OTE1ZmZlY2ZkZTg0ODkyOTU0MWM2MTkzZGU2ZDE2NGMyMWU4ZGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUyOGQ3ZTFjYmVjYTA5Y2JlYjU4YjQxNTE3MTIyNjAwMDZlMzBiNmNkOWViNWFhMzk0ZmI4YTY2NjMzYzZlMzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_64743367a5714aa1ae2a082247b7925f",
+      "statement": "The s6 service run hook requires mqtt_url in add-on mode, sets RUNMODE=addon and exports bashio branch/debug, resolves auto_* MQTT placeholders by waiting for the Home Assistant MQTT service (retrying every 30 seconds and inspecting/restarting Mosquitto), exports HAMQTT*/HAHOSTNAME/ADDONHOSTNAME, while Docker mode defaults RUNMODE=docker, BRANCH=builtin and DEBUG=ring-*; both then select /app/ring-mqtt-<branch> for latest/dev or /app/ring-mqtt otherwise and exec ./ring-mqtt.js.",
+      "evidence": [
+        {
+          "resource": "repo://init/s6/services.d/ring-mqtt/run#L104-L120",
+          "version": "repo-lines-v1:sha256:35ed5ff91f235b612d362fb68b3295ed576cbbe5d3b4846d799fc6fa2db00f61:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEyYzI2YWEwZjYxZmUxZmRiMDI4OWJjNzBkZjVmMGQzYWRlNGM3Yjg4ZTk4OWI3ZjlkN2VkMDdkZDViMjI5NmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY1NDA4ZjY2YWRlZjFhOTYwNTk0ZDJmMGY1Nzg2YjA3MGY1YTNmYWIwMmZiNWRjZGNiOTE0ZjZkNDY1M2FmMTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkxNGIyNjE1NTkxMjE1ZTQ4ZTM1MzM1YWQ1NTA4ZTg2MzdiYmU2NGI5OWU0MmExZjc3MTExNTAzODUzMjIzZGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://init/s6/services.d/ring-mqtt/run#L14-L102",
+          "version": "repo-lines-v1:sha256:858c3a01a205f144cdfd1612b23a694799c93386fc31d51dcd8acb84d6a921f7:eyJzZWxlY3RlZExpbmVDb3VudCI6ODksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhNmZjZWFiZjE1Y2FkYWI3NDM2YzQ5ODZjOGNhNzliOGE0YzRmYjFjYTRlYTMyMzU5MDcwMmYzNTUwM2NjZDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3NjlkMjM3Y2Q0MjBiOWQzOGI5ODFhMGE0ZjY3NzAxOTBhNGE4M2RjYTFmZTU2YzRmNWJhMWUyY2JjMGVmNzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE1NjQwMTE4M2NjOWRjMDA5MGE1NGU4MmI2NDlhOWM1MTYzMzBjOTI4NmFjZjQxYTI4YzVjYjhhNDEwMjViNTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlkMDQwMmM2ZjdhYTVkMGY1NzFjMzQ2MWUxYjZmMWEzMTFhYjFhNjA0NzU4YWIyNWQ5NTYyYjgzNjYyMjkzZjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cc1a74394498448da3e9afb9e21e9cea",
+      "statement": "The s6 finish hook halts the container supervision tree when the service exits with a status other than 0 or 256.",
+      "evidence": [
+        {
+          "resource": "repo://init/s6/services.d/ring-mqtt/finish#L7-L10",
+          "version": "repo-lines-v1:sha256:c18153bbc5116e3ef24c145b7698622b2059e44e7cb1611bd4842d388e33d3d0:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzhlMzExODNlYzE5OWIwMjNhM2EyYjAwODAxYjE4MTI1ZjVhNjBkNDYwMTMzNDgxNDUwMjZhNjYzMjBmYTY0MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzc2OWQyMzdjZDQyMGI5ZDM4Yjk4MWEwYTRmNjc3MDE5MGE0YTgzZGNhMWZlNTZjNGY1YmExZTJjYmMwZWY3NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2FiMDI0MGUyMjM5MDExYTk1MTYxYWIxOTE0OTU5YTMwOGZiYTUwYzQ0ODAxNmIzMDAzZmIyMjllODhiNjgxZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ae345d7d8a8d484ca11a38676e669314",
+      "statement": "scripts/update2branch.sh clones the latest or dev upstream branch into /app/ring-mqtt-<branch>, installs dependencies, copies the shipped ringstream binary when the source directory matches or builds it from source with a shipped-binary fallback on failure, and replaces /etc/services.d/ring-mqtt/run with the branch hook.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/update2branch.sh#L1-L46",
+          "version": "repo-lines-v1:sha256:ec0b832d563dfaee4c0b0321baa05877f1ce45cc842b175de8e921508b61cc4b:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkOTVmYzA0YTgwYzk1MmY0OWNlNDE4ODYyN2M1M2IwZmJlOGM0NDA0MWI5NTJkNTkyYWNkMWRlOTk4NjE0NjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3NjlkMjM3Y2Q0MjBiOWQzOGI5ODFhMGE0ZjY3NzAxOTBhNGE4M2RjYTFmZTU2YzRmNWJhMWUyY2JjMGVmNzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2bfa2b8cbe214b7fa16f01255d06932d",
+      "statement": "The systemd unit runs Node on /opt/ring-mqtt/ring-mqtt.js as root after network.target with production NODE_ENV, DEBUG=ring-mqtt, log files at /var/log/ring-mqtt.log, Restart=always, and install target multi-user.target.",
+      "evidence": [
+        {
+          "resource": "repo://init/systemd/ring-mqtt.service#L1-L20",
+          "version": "repo-lines-v1:sha256:73b7dda769d07dd8fc21f82a4d6a10d96988868141059dcf45b51eeea3dc1660:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1MTJmZDAxMmRiMmRjMmJhM2M1ZTNhOWY5YWI1Y2EzZGQyMDRhZGZlMmVlZjhhZTZhMGMxODFmNGZmY2RiMTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhMTliNDc5MjdjYWMzYWQ1NDM1MTBlNDEyZTRiMTczNjY4NWExOTVjYzVjN2RhZjIyNDlmNmE4ODE4ZmZhNWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d6b71082d40a4dbcba6686f01a9ff661",
+      "statement": "Configuration defaults RUNMODE to standard; Docker reads /data/config.json, add-on reads /data/options.json, and standard mode reads config.json or RINGMQTT_CONFIG. In add-on MQTT discovery, auto_* URL placeholders are resolved from HAMQTT* environment values, HAMQTTUSER/HAMQTTPASS are deleted from the environment, credentials are stripped from mqtt_url into broker options, and missing ports default by protocol.",
+      "evidence": [
+        {
+          "resource": "repo://lib/config.js#L13-L52",
+          "version": "repo-lines-v1:sha256:dde17062c20ffddf66ad9dcbd8fc676e1ae1325caafa335a28250d7622db70e7:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2MTI0M2MzZGMyMGJkN2NhYzllNjQ1OGVhN2FmNTVhNjMwOGFiMDFiMjU4MzI5ZDFhYzE1M2JmMzYzNWUzZmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjllZTNhNTQ1MWQ5NjMwMzM0OGI2N2Q0MDY0YWRkYjI4YjQ1M2Q1ZmFmMWYwM2UyZGJjMWJkNmMzMGFkMDIyNjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQyOTIxYzNlYWYzNDY1OGI5NjZkYzVmYWUzMjgwNzdkYjM0ZmVmMjYyMmI0NmRhNWEyOTZlN2NlYzFkYTIxOWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI1M2U1YzI3NjBhYmI1NWM1ZWEwNjU3NTJhOGRhZjNkNTg3OTk3ODBlNTExNGEwZDBhYzZlMDE0MDg5MThiMTIifQ"
+        },
+        {
+          "resource": "repo://lib/config.js#L66-L140",
+          "version": "repo-lines-v1:sha256:430405cb9c4910ecb5773a6d12a951e79d381448f77fd07747f59b8af179af56:eyJzZWxlY3RlZExpbmVDb3VudCI6NzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxNjBkMzY3NDcxZjllYTIxMmViZDRlM2JiMGIyN2YyZGM2M2EwNDMxNTc0ZmE5Zjg5YTIwYzA5NDNiM2RkMDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkOGVlNzRkNDVhMWRjZDQyMTJlZDFmYjc2OWQ1MGZjNWVlZTc5MzQ3ZmFlYmY2NDg4ZTBkZTdiYmFiZWU0MDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5OWJkZWZlZWFjYTYzNDBlMDI5MGRjODZlODg5Yzg5ZDVlMTg5YWE1YmE0NGI1ODViM2I3MDczNGY0YTYyZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg4MTAzNjM4ZDE4MjQzNWYzZTQzMDU3N2NkOWY5ODVmZTIyODFlNzc0OTI1NWI4ZDZiMjZiZDAyZmRjYWY2ODUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_eff5056fc1004f9d87c18c5c1b7a19d4",
+      "statement": "CI runs Node checks with npm ci, FFmpeg installation, npx eslint ., Chrome setup for browser tests (setting CHROME_BIN), and node --test; Go checks in ringstream enforce gofmt cleanliness, go vet ./..., and go test -race -count=1 ./...; a separate job runs actionlint. package.json defines npm test as node --test, and ESLint uses recommended rules with Node globals and no-prototype-builtins disabled.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L14-L54",
+          "version": "repo-lines-v1:sha256:e0aa341360a225e6c62fe5b89e7bcf42d56cb9d02fa10625e45110f1c8066263:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyMTJjMDM0ZDQzNjQ4ZDFiMGUzZWNkYjE3ZmQ1ZDJjMjNhYjNkYjRmOTZmNDE0NDBmMjJkY2FiY2FiYmJkOTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxZTM2M2I2ZjdjNDdkOGZjZDYyYTZmN2UxZGM4MjQ5YzllZDdiYTE4MDBjNjQwOWZmZjM3ZWQ3OTYyOGU5ZWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU3M2EyMmFmYjViODg3MjNmNjUwZDE3YWFjNTc1MTQ2NmZmOTNmY2Q3MDFhZDhlOTBiOGE1Yjc3YzQyN2I3ZGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZiYjAxNzdiNzg3OTQ2N2E4MTdhYWI2NjBlM2JiYmY4Mjg3NDk2YTdhYzA4MzVjNmU3NDdiZTBiM2NmZjc1NDkifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/ci.yml#L56-L99",
+          "version": "repo-lines-v1:sha256:ac611faf9bb1cd82eccfed896ac5d2ee47908365354f752b2d6ecc0898a8a039:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkMmIwNGU1N2UxYTgwZWQxZmU3NWJlYjg5MmZiZTQxZjY4OGExMTNmZDkyMmNkOWYyYjE1NzRkNDg3NGVjZWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3MGNiNmEyOGExZWViMDcwMGYzNjNiMWViODM0MzA0NTVkY2YxZGZmMTM0OGZkNmEyMmViYTI0MGJjZDRhYWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhiNDNhNmIzZjczYWYyMjVkMTkyNzFiMGU0YjJkN2QzMTAxNWFlMDYxZTU3N2VlMzY4N2MzY2JkYjRlNWExYjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://eslint.config.js#L1-L17",
+          "version": "repo-lines-v1:sha256:03db4301580a290cfc663ce750cd70eb177b4dee3ad26ac1a1ff6da7fb8e9eff:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4MTE4MTc3MWMyMmIyOGFiMzM0N2IxYjEyMjdlODllMzcyYTU5YmE2MDg0NmMxOTZiNTJiY2M1MTQzMjc0YzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1OGJhM2YyMjIzNzg0ZDgwMGVhMmJhOGRmNzczMzhmNGMwOGNiM2IyYzI4MGVjOGIzMDIwOTI1ZmEyYmM0ZWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://package.json#L30-L33",
+          "version": "repo-lines-v1:sha256:9c7495daab6f1c8046867447152e77d41abe03005f523a4d002a702b9c00d41e:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzQ4MzNkNTk0OWMwM2E0MGNhOTUyNDkxNjEwYTY2NTk2NDRiM2FhNDY2MzYyZjc5OTAyMGRiZjE5ODE1NDdkYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Y2QyZmI0ZjNkZjg4NDUxNTI1NWIzOTUyM2YyZjhiNTQ3MmJlZWE5ZjU2NmZmY2EyMDRkYjgwMjU2MTA0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2I5NWJhMDM3ODliMTAwZDMwMmM4Y2VlOGVhYjMyMWM1NTk3NmQwYTcyNTU2M2IyOWFiZmIzYWEyMjMwODdlNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2EyMjFkZDdhMmY4YjU2YTcxOWE3YzI5Mzc3NjNmNDU2Zjc1NTE2ZjIyNDkwMDFhNTFkZDRhZTllNTZhZjNkZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1210920728784db8b960fc1503bc16f0",
+      "statement": "Node tests focus on login persistence/reauthentication, ingress/2FA security, MQTT TLS and environment credential handling, MQTT device/discovery/disarm-code state, camera recording selection and stale-response handling, browser login behavior, and local compatibility/FFmpeg codec assumptions.",
+      "evidence": [
+        {
+          "resource": "repo://test/local-compatibility.test.js#L22-L350",
+          "version": "repo-lines-v1:sha256:3c3af53daa2441fdde868ee07de56f0ae2894c786f1b6c93c5bcc1006f1b6666:eyJzZWxlY3RlZExpbmVDb3VudCI6MzI5LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI1OWRmYTUzZThmOGE1NDkxMDI1ODJlNDcyMjM4NTMwYzgwNTJlZmFjYWZmOTM0NzdjNzI5MzExZmE2ZGFmNTJkIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI4NTgwYjc2NTE4ZGFlOTc5ZmFlYmQwMjM2N2EyOTI5MmE1MGQ5NzYwOTIyNTFhMzhhNmNlMzA4ODBiYTQyODI1IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI3MzZjMzJmMDgzZjUzODg0NzNkMDMxYzRlMzE0Mjk4MzFiMWEyZjAxMmNhZGY2MDI0YjhiMGJkOTY5NmFhNzgxIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        },
+        {
+          "resource": "repo://test/login-persistence.test.js#L10-L148",
+          "version": "repo-lines-v1:sha256:eee72038d2e59c86e666aa2d9d07a2558abb87a5f79fe641d22b54819de66100:eyJzZWxlY3RlZExpbmVDb3VudCI6MTM5LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJkNDI1OTUwZjkyODhmOTJjMGE2NDhhN2FjMmQ3Y2E1ZGVhNzU1ZGU2NzViMzcxMDIwYTczMzMxNmMyNDIwNzNhIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI4NTgwYjc2NTE4ZGFlOTc5ZmFlYmQwMjM2N2EyOTI5MmE1MGQ5NzYwOTIyNTFhMzhhNmNlMzA4ODBiYTQyODI1IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJhYmEzZTlmOWYzMTZlYThiM2Y2NGViZTFmOWM0NDNjOTY0YWVmNjA0ODBmZjIxZmQzNGQxMmRmNzI2ZDFhZTI3IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        },
+        {
+          "resource": "repo://test/media-environment.test.js#L23-L69",
+          "version": "repo-lines-v1:sha256:43f33d644840afc91ac1a066d94397f490acbaa4429826cfa95d9190892a9345:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhNWEwYmVmMmY5YThiZTlhMDJmNTA0MzVhNWM3MWI1OGJlNmFmOTE2OGQ5MGU4NjM1YzkyMTdiMjQ2YTQ1MjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1ODBiNzY1MThkYWU5NzlmYWViZDAyMzY3YTI5MjkyYTUwZDk3NjA5MjI1MWEzOGE2Y2UzMDg4MGJhNDI4MjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwNjNjNGQxYWY4Y2Q4OWJiMGJkZDc2NTdmZmNiZjY4MDZhNjEwZDc5ZDZjOGQ0YzMwN2MyNDFkZjM5MDA1MjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://test/mqtt-device-state.test.js#L13-L183",
+          "version": "repo-lines-v1:sha256:96ff367c7f860ca24948ffc1af361ea63898fe86e3fdbcc7a817a7055df014c3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcxLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJjOTk4MzE2ZmE1ZWI3YjQ3MjNjNmUyN2U4MWMzY2IxZjBmY2FiNWE3Yjg3M2U0ODVhY2VhNzlhODQ0Y2Q4MTE4IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI4NTgwYjc2NTE4ZGFlOTc5ZmFlYmQwMjM2N2EyOTI5MmE1MGQ5NzYwOTIyNTFhMzhhNmNlMzA4ODBiYTQyODI1IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIyODMwMjFkZTAwMzUyMzMwMGMwZmVmMjViYjgyNmQ3MjRiMTZmYTFkMzA3YTZhNmJlYjMxMjMxMzExYzNmNjBiIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        },
+        {
+          "resource": "repo://test/recording-discovery.test.js#L21-L230",
+          "version": "repo-lines-v1:sha256:ad8f96a91c11c142862794582b3f6966838dbb4be4e15cdeac7e86b7f7a04383:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIyYWVmNzQwNjllZWNjMzY0ZTNjNGExY2NmNmZkN2I4NjcxNjc5ODNkYjU1M2FkMGNlNDhiZDlkYThlOTBiMWMyIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI4NTgwYjc2NTE4ZGFlOTc5ZmFlYmQwMjM2N2EyOTI5MmE1MGQ5NzYwOTIyNTFhMzhhNmNlMzA4ODBiYTQyODI1IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlNDNiMjgyOWU0NGY4MDE0YjE5YmQ5ZDk4MWI2OTFiMWRkZThkYTdkZmU4MTQ3M2M3MTRkNDM3ODc2MmFhODIwIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        },
+        {
+          "resource": "repo://test/runtime-dependencies.test.js#L14-L56",
+          "version": "repo-lines-v1:sha256:857da34d6d9a09120f3df58918ba904fb8b4695b47d5050dd96266a82abce60a:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjMjdhNGMyY2I4MjdhMjZkMDc0NTk1ZjkzYzk4NGNiNDhkZjA4MDFhNDVhMjIxZWEwNDYxMjRkODVhMWU0YjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1ODBiNzY1MThkYWU5NzlmYWViZDAyMzY3YTI5MjkyYTUwZDk3NjA5MjI1MWEzOGE2Y2UzMDg4MGJhNDI4MjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBhMzIzYzBmNDk1OWQwYzU0ODQ3MDQ1NzZjYTU3YmY3MjBiM2MxOWQxMTQyNzUxY2UxODc1OTU0MzZhMTRjMzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://test/web-template.browser.test.js#L14-L105",
+          "version": "repo-lines-v1:sha256:21065e29987b5cc517a890ba0fc898e2f450291a6de05dc089cac191f44fc77a:eyJzZWxlY3RlZExpbmVDb3VudCI6OTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJjZTkyOTRiNWJlOGIyNWZiZjFjNzA2YTU5MzNlMWU4OGJmNGMwZGUwN2U4MDNjM2Q1ZjgwMTI4NzRiODZjYTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1ODBiNzY1MThkYWU5NzlmYWViZDAyMzY3YTI5MjkyYTUwZDk3NjA5MjI1MWEzOGE2Y2UzMDg4MGJhNDI4MjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkzNjE1NWNhYjMxYWU1NWU2ZWE4ZWVhZjdjNzdjYTIxYzNlY2M2NmY0N2FlZGZhMzJiZTAwOGQyODdiNDdkNmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f0ccd95dab61432bbefa43781a19d692",
+      "statement": "Go tests cover control-socket registration/ticket/error flows, RTSP reader/publisher auth and stream pinning, event playback publishing, parameter-set collection, reorder/NACK recovery, keyframe resync/PLI, NTP/RTP clock alignment, session defaults/environment overrides, and panic-safe helpers.",
+      "evidence": [
+        {
+          "resource": "repo://ringstream/auth_test.go#L44-L174",
+          "version": "repo-lines-v1:sha256:bd8868f1ad081303c059a8b60d149ecaa612b36e2e09edeb055fdaeba619027c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMxLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI4MzFlYTY3YTIxNGM1NTI1ZWVjNzVlMDAxNmIyZjYyY2ZjMDM0NzU5M2QyMWZkZWY0ZWQyYzlkMjNjMTNmMzMyIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJmMTUyYjU0M2MyZjdiZmY5MGY2ZmI3YWE4MWExODU5NGJhMTQ1NDE2NTUxOTkyYmU4YjAzYmE5ZGYyYTVjZGUwIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        },
+        {
+          "resource": "repo://ringstream/control_test.go#L68-L213",
+          "version": "repo-lines-v1:sha256:8858ff628e70d629a3b6ce3a3308650e5f530f892867d16e057accc55ef846c4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQ2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIxNWQxNzczYzU3ODlhMGYzMDZhYTNlNGFjMzZhNGI0MzczOTUxYjM5Y2U4MGE3MGJiY2IzMzY3MmRhNzE0YTVmIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJkOGIxZjExYjdkNWQ0ZmYxM2RjNDc2Mjc1N2JmZWVkYmZhOGQzNmY0NjAyZjQwMDMyMDU2NGM2MTZhNjQ4M2M5IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        },
+        {
+          "resource": "repo://ringstream/event_test.go#L32-L108",
+          "version": "repo-lines-v1:sha256:b363bf7bd138d80d437e993fa953710afd937497373a405d84c89b34c705f08f:eyJzZWxlY3RlZExpbmVDb3VudCI6NzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzZGMzNjI4MWM0MGI4YjU0NGFkNGJiYzdlY2M4MzY1ZDE3YmRhYjQ1NWQ0Nzc1MTRiNzliM2EyNTg5YmRkOGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhjNjg4NmMzY2NiMjgzYzNlZjY5MjI4NzgzYTk2MWVhZGEyYTM1OTc2NjM3NjA3ZjA0N2Y0ODZhMmRlNDdkZmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRiZWMyNTNiNGIwMDM4OGRiMGVjYzBhYWI4OTc5ZGJmMzU5OTk1NzRhMTg1MmNkNzQ4MTJmOGEzYmZhMWM3MGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVjYTk3NTljZjg1ZTc1NmNjMTkyNDg2MzMzMzVhOWNkNzY3MWQ2ZGE5ZTQ2NmEyYjYzNDlmYTUwMmNjZDNhNDkifQ"
+        },
+        {
+          "resource": "repo://ringstream/params_test.go#L21-L173",
+          "version": "repo-lines-v1:sha256:05f8d36d9acadf944dbbe6094a38dbd190ab2e328c10cde0d9489218fd3d283b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUzLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIwN2JiNjMyMjRhZmNiYzczZjMwZTJjMWU0YTI2ZTg0MDlkN2QxZDgyNzkxZDY2OWRmMDhlODQ3MjhjZmVlZTE0IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI1MTYyNDNjMjE5ZTI4MWY4OTM3ODcxMjkyNWYwZjQ5Mzg4OTNjMjZhNTEyNjM3MjhhMjkwYTY4NWQ0M2I3MjkwIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        },
+        {
+          "resource": "repo://ringstream/reorder_test.go#L48-L308",
+          "version": "repo-lines-v1:sha256:d54c877fa2d81b096615d3fc00fcbd85bb12f95d73bd5db593123403b251f516:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYxLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIyYzFhM2M4ZTRkOTRjZGE4ZTgwNGVlYTg0N2VhODljZGIyMzFlNDA3NDUyZGE3ZDc4OTg0ZTdkODRiMmE5ZWYwIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI4ZjU2OWY1N2VlZDM1OWJjYTFjNzU3NzlkOTE4MTA4NzNhYTYzNjUwYjMxYTEwN2YwNGJiYzFlMDhmZjk0M2MxIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        },
+        {
+          "resource": "repo://ringstream/resync_test.go#L73-L381",
+          "version": "repo-lines-v1:sha256:192b1664de5045dc0e5fad4de24643827beba21831812c0021b071b1db8c9ac4:eyJzZWxlY3RlZExpbmVDb3VudCI6MzA5LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI0ZDc5N2E1ODUzNGU1YzBhNzg3YWE2ZTU5ZjJlZWYzNjE3ZThjOWE5YzliY2YwOTZhNTVkNmFiZTM2NmZiYjQzIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJmMjk2NDA3OWMzYzVjODE1MjBlZjMzYTJiOWQyZTE1YTFiODRkNzI4MGRiODU5MGRjZDY1NzQ3ZTNlMDEyYTQwIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        },
+        {
+          "resource": "repo://ringstream/rtcpclock_test.go#L11-L76",
+          "version": "repo-lines-v1:sha256:16d471ba390d3fd67c41b6cefb9c488396e233582ec2ef3c97b6344be4f4658f:eyJzZWxlY3RlZExpbmVDb3VudCI6NjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3NmU4ZjdhZWUzMmVhYzFmMWRmODJkZjFiOTE1Zjc5NjlhMTUwMmI0YTFmNThmMDI3MjVhZWQyMzVlMDA4NmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjMjY4OTQxNjRiNmQwOTE0ZmZhMDI4MGJmNGEyZjhiZTZhYTNkOTQ0OWFkMzM5MDg4ODhlMWI5MzY3MzQ4YjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFlZDc5NGZiYzU2MDRhOWQwNzVhYThlNjJkZDRjYmRjNDllODRkZTZlMWQ4MDUxYjVmZTc1ZjczODQzOWVlYjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU3ZjQwNjMzMDAyMzQ2ZDBiOGJlMGFkMjdhMzE1MDlhZDZiOTJiODAwNDY0MWI1NGEwOGM4YTg3YTAzNjY3MmEifQ"
+        },
+        {
+          "resource": "repo://ringstream/safe_test.go#L16-L98",
+          "version": "repo-lines-v1:sha256:5a97bdd8363ba410159140b8e67f26df9036a42837ec3aa3abe56549c7b691d5:eyJzZWxlY3RlZExpbmVDb3VudCI6ODMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1NjhlNGU1Y2RkZWI0OGI2ZWM4NDg3NmY3NzMwYTUyZWQ1ZWQyOTZkOWIzODUwYWEzNmIwNWYzM2U0NGMyZWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNjMjZjMTNjMzYxOGRhODJkYzk1NDUxNTVmYWQ5NWQxYTQ3YjE4Y2Y0YjA0YzZjZjc2NTQ5NDYzOWMzNWNkNjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://ringstream/server_test.go#L42-L229",
+          "version": "repo-lines-v1:sha256:ca12e25f02255bf9b77e01c42fd8f82f574af24f274bf52cd581f524f55e8bbe:eyJzZWxlY3RlZExpbmVDb3VudCI6MTg4LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJlMzIxZGRiZGY2OTZlZjZlMzAxNjEzYjIxZTEyMDkzNjAzYzJmOTBmYThmYjMzZmYyN2IyMjU0N2Q1NDJkMWY3IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJmMjk2NDA3OWMzYzVjODE1MjBlZjMzYTJiOWQyZTE1YTFiODRkNzI4MGRiODU5MGRjZDY1NzQ3ZTNlMDEyYTQwIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        },
+        {
+          "resource": "repo://ringstream/session_defaults_test.go#L11-L36",
+          "version": "repo-lines-v1:sha256:9b0492b542ab5205884a56e08ecdd33d2e6caba5f757353b9d7a523f17d4c89a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmMzEwZWY5MDQ5ZTEyZjU2MWUwMjc4ZWVlYzViN2NkMjgyZWZmZTVmMDI0Y2EzNjM2MDhmYWRjMWRhMjI0ZmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyYmUyYjRmZDZiY2NlNDYwODRhZTBjM2NmMjM0YTEzYWZhNDI2YWI5ZDdmYWRhNDhlOGEwY2MzODM0MGZmZTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVkNjFiOGNiNWQ0MTUyMWFkMTZjYjcyMDQyOWY0OGE1NmZiN2FkMWUzNGI1YjJiMGE2Y2IwYWUwZDM0ODA1NjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFjZTAyYTMzMTllNzU3MzVmOThiZjMxYjBiMTJhYWIzMTU0NzAyOWRkMjlhNGQ5YmIyYzJhNmU1MGY3ZjgwNDMifQ"
+        },
+        {
+          "resource": "repo://ringstream/session_env_test.go#L7-L19",
+          "version": "repo-lines-v1:sha256:3f7184b733377637240203b273bbc981d24c3fd7b8004acde4fab04efd910548:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkNjE4ZjRkMGU2ZDk2ODgzMGMzZjQ1Y2M3NzNjNzQ3NGNkZGNhZDA2ZmYyMWM1ZmNkZDBmOTcyNWIxMjljMjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2ZTJhMzJjZGMwZjFiODhjYjM4Mjk1OTQ0YTExZjQyZDY5NWY0MGE2OTc1MjJhMDBlNDRjNDA4NTM5YTAzMDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJiZjkwNWFkM2MzZGJjZTUzN2FiZDA5NWU1ZDNkNmNlZjNmNTUwNzk4OTMxMjMzZGM5ODgzZDJkNzI1ZjlmOGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYxMzY5NDg0OTFiM2FiZjM3ZGFkNDY1Y2M1YjQxOTA5NTA3YzkwNmY4Yjk1NGIxMTZjNDdmOTBhNmMxMDg2NzYifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.10.1",
+    "at": "2026-12-20T07:47:39.358Z"
+  }
+}
